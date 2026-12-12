@@ -1,5 +1,8 @@
 import { HERO, node, picture, readTime, pageLink, mapLabels, mapComfort, fullMotion } from './main.js';
 
+// What the site opens on. false: straight to All trips. true: Dad's story first, once per visit.
+// Either way the story stays at #/story (or Option-click the logo).
+const OPEN_WITH_STORY = false;
 const sessionKey = 'after-the-whistle:intro';
 let seen = false;
 const home = { center: [-122.3358, 47.6048], pitch: 53, bearing: 19, zoom: 13.65 };
@@ -560,7 +563,7 @@ export function mount(el, ctx) {
   const { signal } = controller;
   try { seen ||= !!sessionStorage.getItem(sessionKey); } catch { /* Storage is optional. */ }
   const show = () => { if (!signal.aborted) overview(el, ctx, signal); };
-  if (ctx.route !== 'story' && (seen || ctx.query?.has('anywhere') || !ctx.cases.some(t => t.id === HERO))) show();
+  if (ctx.route !== 'story' && (!OPEN_WITH_STORY || seen || ctx.query?.has('anywhere') || !ctx.cases.some(t => t.id === HERO))) show();
   else ctx.getCase(HERO).then(trip => {
     if (signal.aborted) return;
     if (!trip.persona.story?.length) return show();

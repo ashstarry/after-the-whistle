@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<!-- Includes @font-face for vendor/fonts/AtkinsonHyperlegibleNext.ttf. -->
+<link rel="stylesheet" href="../../app/web/base.css">
+<style>
+  body { background: transparent; }
+  main {
+    position: fixed;
+    left: 96px;
+    bottom: 96px;
+    max-width: calc(100vw - 192px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 32px 22px 26px;
+    background: var(--cream);
+    color: var(--cocoa);
+    border: 3px solid var(--cocoa);
+    border-radius: var(--radius-xl);
+  }
+  /* Match the small pill-shaped colour swatches on the product's owner tags. */
+  main::before {
+    content: "";
+    width: 40px;
+    height: 18px;
+    margin-top: 14px;
+    border-radius: var(--radius-pill);
+    background: var(--leaf);
+  }
+  main[data-title^="Tavily"]::before { background: var(--sky); }
+  main[data-title^="Claude"]::before { background: var(--persimmon); }
+  h1 { font: 780 40px/46px var(--font); letter-spacing: -.015em; }
+  p { font: 400 28px/35px var(--font); margin-top: 4px; }
+  p:empty { display: none; }
+</style>
+<main>
+  <div><h1></h1><p></p></div>
+</main>
+<script>
+  function showMark({ title, sub }) {
+    const panel = document.querySelector('main');
+    panel.dataset.title = title;
+    panel.querySelector('h1').textContent = title;
+    panel.querySelector('p').textContent = sub;
+    if (panel.getBoundingClientRect().top < 96) throw new Error('Caption exceeds the safe area');
+  }
+</script>
+</html>

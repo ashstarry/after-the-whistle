@@ -9,3 +9,10 @@ tasks/logs/
 *.pyc
 .DS_Store
 app/data/tiles/
+
+# demo video: recordings, voice and renders stay local
+video/clips/
+video/out/
+video/voice/
+video/build/_test/
+video/tasks/*.log

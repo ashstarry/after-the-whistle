@@ -1,0 +1,4 @@
+The flat shapes and fine paper grain held across all three pictures. Dad’s green stripe, moustache and smile read clearly in both the 64 px and 120 px circles.
+I chose the wider stadium view for `hero.png` to keep the full wheelchair in frame and the right third quiet. The tighter first take is `hero_b.png`. The plaid and rust coat carry through to the dusk scene.
+
+Verify from the project root with `app/.venv/bin/python -B -c 'from PIL import Image; from pathlib import Path; d=Path("art/candidates/style/flat"); files=[Image.open(d/(n+".png")) for n in ("portrait","hero","hero_b","arrive","_sheet")]; assert [im.size for im in files]==[(1024,1024)]+[(1536,1024)]*3+[(2304,560)]; assert all(im.format=="PNG" and im.verify() is None for im in files); print("All five PNGs verified")'` and inspect `art/candidates/style/flat/_sheet.png` at 100%.

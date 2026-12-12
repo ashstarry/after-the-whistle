@@ -1,0 +1,51 @@
+{
+  "query": "Lumen Field exit closest to King Street Station accessible route wheelchair",
+  "follow_up_questions": null,
+  "answer": null,
+  "images": [],
+  "results": [
+    {
+      "url": "https://seattle.net/accessibility",
+      "title": "Seattle Accessibility Guide — Wheelchair Transit, ADA Routes, Sensory-Friendly Venues | Seattle.net",
+      "score": 0.47052372,
+      "content": "# Seattle accessibility guide.\n## Accessible Seattle\n### Link Light Rail\nAll Link stations are fully ADA-accessible with elevators, tactile platform strips, and level boarding. Wheelchair spaces on every train.Best option to reach Lumen Field — no parking stress on match days.\n\nADA info →\n\nLumen Field stadium\n\n### Lumen Field\n\nDedicated wheelchair seating throughout with companion seats, accessible restrooms on every level, a sensory room for guests who need a quieter space, and step-free drop-off on Occidental Ave S.\n\nStadium accessibility → [...] Seattle cruise terminal\n\n### Cruise Terminals\n\nPier 91 (Smith Cove) and Pier 66 (Bell Street) both offer step-free embarkation, accessible drop-off zones, and elevator access throughout the terminal buildings. Wheelchair assistance is available at check-in.\n\nPort Seattle info →\n\nACCESS paratransit van",
+      "raw_content": null,
+      "id": "c57cb0-00"
+    },
+    {
+      "url": "https://www.parksy.com/landmarks/us/wa/seattle/lumen-field",
+      "title": "Parking Near Lumen Field, Seattle | Parksy",
+      "score": 0.43176386,
+      "content": "# Parking Near Lumen Field, Seattle\n## King Street Station and Walking to Lumen\nKing Street Station is the nearest station, 0.2 miles from Lumen Field, with a five-minute walk to the stadium. The station provides the clearest rail-to-venue connection for visitors who want to avoid driving into the event area. [...] Sound Transit also identifies Lumen Field as a destination reachable by Link light rail and Sounder service (soundtransit.org). Free parking is available at several Link light rail stations and most Sounder stations (soundtransit.org), allowing drivers to combine a park-and-ride journey with the final walk from King Street Station. [...] \n## Frequently Asked Questions\n### How Far Is King Street Station From the Stadium?\nKing Street Station is 0.2 miles from Lumen Field, with a five-minute walk to the stadium. It provides a clear rail-to-venue connection for visitors who want to avoid driving into the event area. Drivers can combine a park-and-ride journey with the final walk from King Street Station.",
+      "raw_content": null,
+      "id": "3fe3d2-01"
+    },
+    {
+      "url": "https://lotopens.com/leave-lumen-field-after-game",
+      "title": "Leaving Lumen Field: Four Ways In and Only Two Corners Out",
+      "score": 0.4267396,
+      "content": "# Leaving Lumen Field: Four Ways In and Only Two Corners Out\n## King St and Occidental faces north and Royal Brougham and Occidental faces south\nNorth Lot has no such pairing. Its address is 521 Stadium Pl S., read September 2026, while the northern collection corner is King St and Occidental, and the stadium publishes no walking route between the two. [...] \n## The accessible curb at 1st Ave S and S Charles St has no published counterpart for collection\nThe exit side of that record is blank. No accessible collection point appears on the Lumen Field pages read in September 2026, so a passenger set down at a named accessible curb leaves from one of the two general corners or from wherever the car was parked. That is an absence in the published record and not a statement that no help exists. [...] \n## Questions Seattle crowds ask about leaving Lumen Field\nNo accessible collection point appears on the Lumen Field pages read in September 2026. The stadium names an accessible drop off zone at 1st Ave S and S Charles St next to the Pro Shop, and accessible parking in the North Lot, the garage and the Union Station Garage.\n\nDoes a car parked at Lumen Field have more time than the last train?",
+      "raw_content": null,
+      "id": "6f53be-02"
+    },
+    {
+      "url": "https://unanswered.io/guide/lumen-field-located-seattle",
+      "title": "Where is Lumen Field located in Seattle? · Unanswered",
+      "score": 0.42530686,
+      "content": "# Where is Lumen Field located in Seattle?\n## How close is Lumen Field to downtown Seattle?\nWalking is a practical option for people already staying in downtown Seattle. The stadium's position near the southern end of downtown makes it possible to approach on foot rather than arranging a separate vehicle journey.\n\nAnother nearby landmark is King Street Station. The station is just a short walk from Lumen Field, making it particularly useful for people arriving by regional train.[\\[2\\]](#ref-2 \"Source 2: Lumen Field - Visit Seattle\") [...] \n## How to get to Lumen Field\n### Getting there by regional train\nKing Street Station is particularly convenient because it is just a football field away from Lumen Field. This proximity makes regional rail a practical choice for people traveling into Seattle for a game or other stadium event.[\\[2\\]](#ref-2 \"Source 2: Lumen Field - Visit Seattle\")",
+      "raw_content": null,
+      "id": "423374-03"
+    },
+    {
+      "url": "https://www.thestadiumsguide.com/usa/washington/how-to-get-to-lumen-field-a-quick-guide",
+      "title": "How to Get to Lumen Field: Your Efficient Route Guide - The Stadiums Guide",
+      "score": 0.4154916,
+      "content": "# How to Get to Lumen Field: Your Efficient Route Guide\n## Accessibility Options\nLumen Field prioritizes the accessibility needs of its fans and provides various options to make their visit as hassle-free as possible. For those requiring wheelchair assistance, the stadium offers wheelchair services right at the gates. Just inform an Event Staff member, and they will arrange a wheelchair to escort you to your seat and pick you up after the game. [...] For passengers with disabilities or those needing a drop-off point close to the stadium, there is a designated drop-off zone located off the intersection of S Charles St. and Occidental Ave., accessible from 1st Ave. S. Keep in mind that parking isn’t allowed in the drop-off zone, and traffic congestion can occur if you don’t arrive early. [...] In terms of public transportation, Lumen Field is conveniently accessible by Link light rail, ST Express buses, and several Metro routes. You can get off at the Link Stadium or International District/Chinatown stations, which are just a short walk away from the stadium. To plan your trip effectively, you can use the online trip planner and find the best transportation option that suits your needs.",
+      "raw_content": null,
+      "id": "25c9a1-04"
+    }
+  ],
+  "response_time": 0.96,
+  "request_id": "17c4dcc3-8e3e-46d3-bd59-800beabc6016",
+  "auth_mode": "keyed"
+}

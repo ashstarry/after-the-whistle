@@ -1,0 +1,336 @@
+[
+ {
+  "id": "ppm-walk-waterfront",
+  "title": "Can I walk to the Seattle Waterfront?",
+  "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+  "url": "https://www.pikeplacemarket.org/ufaq/can-i-walk-to-the-seattle-waterfront",
+  "read": "2026-12-11T23:41:16-08:00",
+  "via": "both",
+  "quote": "For wheelchair access, take the elevator at the end of the pergola to Level 1.",
+  "finding": "The Market's own step-free way down is the Leland Elevator, across Western Avenue, then the garage elevator at the end of the pergola to Level 1 (Alaskan Way); it sends wheelchair users to that elevator, not down the Overlook Walk.",
+  "flag": "clash",
+  "clashesWith": "city-overlook-walk",
+  "archive": "evidence/ppm-faq-walk-waterfront.html",
+  "pinAt": [
+   -122.3421817,
+   47.6084967
+  ]
+ },
+ {
+  "id": "ppm-walk-leland",
+  "title": "Can I walk to the Seattle Waterfront? (south end route)",
+  "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+  "url": "https://www.pikeplacemarket.org/ufaq/can-i-walk-to-the-seattle-waterfront",
+  "read": "2026-12-11T23:41:16-08:00",
+  "via": "both",
+  "quote": "Take the elevator to Level 1, then proceed across Western Avenue.",
+  "finding": "From the Clock & Sign, the first lift is the Leland Elevator; the Market publishes no hours for it (OpenStreetMap says 8 am to 5 pm, unverified).",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/ppm-faq-walk-waterfront.html",
+  "pinAt": [
+   -122.3411375,
+   47.6087034
+  ]
+ },
+ {
+  "id": "ppm-parking",
+  "title": "Parking & Directions",
+  "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+  "url": "https://www.pikeplacemarket.org/parking-directions",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "Our garage is open from 5 a.m. – 2 a.m. daily.",
+  "finding": "The garage that holds the waterfront elevator is open 5 am to 2 am; its Parking Team is (206) 774-5316 and Market Security is (206) 682-2253.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/ppm-parking.html",
+  "pinAt": [
+   -122.3421817,
+   47.6084967
+  ]
+ },
+ {
+  "id": "ppm-stroller",
+  "title": "Visitor FAQ",
+  "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+  "url": "https://www.pikeplacemarket.org/about-pike-place-market/market-visitor-faq",
+  "read": "2026-12-11T23:41:16-08:00",
+  "via": "both",
+  "quote": "Most buildings and shops are accessible to strollers and wheelchairs.",
+  "finding": "The Market says strollers are fine in most places and points to elevators, but gives no lift sizes, hours or status.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/ppm-visitor-faq.html",
+  "pinAt": [
+   -122.3406591,
+   47.6085383
+  ]
+ },
+ {
+  "id": "ppm-elevator-2022",
+  "title": "Elevator Upgrade Begins on Waterfront Expansion (posted September 28, 2022)",
+  "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+  "url": "https://www.pikeplacemarket.org/elevator-upgrade-begins-on-waterfront-expansion",
+  "read": "2026-12-11T23:40:33-08:00",
+  "via": "both",
+  "quote": "Construction on this project will run through May of 2023.",
+  "finding": "A 2022 page saying the waterfront elevator is closed for construction is still live and was a top Tavily hit for 'elevator out of service December 2026'; it promises updates that were never added.",
+  "flag": "clash",
+  "clashesWith": "ppm-walk-waterfront",
+  "archive": "evidence/ppm-elevator-upgrade-2022.html",
+  "pinAt": [
+   -122.3421817,
+   47.6084967
+  ]
+ },
+ {
+  "id": "ppm-visit",
+  "title": "Plan Your Visit",
+  "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+  "url": "https://www.pikeplacemarket.org/visit",
+  "read": "2026-12-11T23:40:34-08:00",
+  "via": "both",
+  "quote": "From October through March 31, 2026,",
+  "finding": "The Market's visit page still describes last winter's street rules (cars and walkers sharing Pike Place until March 31, 2026); it has not been updated for this December.",
+  "flag": "clash",
+  "clashesWith": null,
+  "archive": "evidence/ppm-visit.html",
+  "pinAt": [
+   -122.3406591,
+   47.6085383
+  ]
+ },
+ {
+  "id": "city-accessibility",
+  "title": "Accessibility - Waterfront",
+  "publisher": "seattle.gov (Office of the Waterfront and Civic Projects)",
+  "url": "https://www.seattle.gov/waterfront/about-the-waterfront/accessibility",
+  "read": "2026-12-11T23:41:14-08:00",
+  "via": "both",
+  "quote": "Seattle Aquarium Ocean Pavilion, connecting the Park Promenade and Overlook Walk.",
+  "finding": "The city lists four public elevators to the waterfront but gives hours for only one (Union St, 6 am to 11 pm) and no status for any.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/city-waterfront-accessibility.html",
+  "pinAt": [
+   -122.3429,
+   47.60818
+  ]
+ },
+ {
+  "id": "city-overlook-walk",
+  "title": "Overlook Walk - Waterfront",
+  "publisher": "seattle.gov (Office of the Waterfront and Civic Projects)",
+  "url": "https://www.seattle.gov/waterfront/projects/overlook-walk",
+  "read": "2026-12-11T23:41:14-08:00",
+  "via": "both",
+  "quote": "People can walk, use strollers, or wheelchairs on the elevated pathway from Pike Place Market to the waterfront without ever crossing the new Alaskan Way.",
+  "finding": "The city promises a stroller-friendly way to the water with no street crossing, but that only holds if the Ocean Pavilion elevator is running.",
+  "flag": "clash",
+  "clashesWith": "fwp-overlook-ramps",
+  "archive": "evidence/city-overlook-walk.html",
+  "pinAt": [
+   -122.34275,
+   47.60861
+  ]
+ },
+ {
+  "id": "fwp-overlook-ramps",
+  "title": "Visit Overlook Walk",
+  "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+  "url": "https://waterfrontparkseattle.org/overlook-walk",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "ADA ramps are available along the upper portion of Overlook Walk that connects to Pike Place Market.",
+  "finding": "Ramps cover only the upper part of the Overlook Walk; the lower part is stairs (Salish Steps) or the Ocean Pavilion elevator. Open daily 7 am to 10 pm.",
+  "flag": "ok",
+  "clashesWith": "city-overlook-walk",
+  "archive": "evidence/fwp-overlook-walk.html",
+  "pinAt": [
+   -122.34275,
+   47.60861
+  ]
+ },
+ {
+  "id": "fwp-elevator-se",
+  "title": "Visit Overlook Walk (Accessibility)",
+  "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+  "url": "https://waterfrontparkseattle.org/overlook-walk",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "An accessible elevator is available at the southeast corner of the Ocean Pavilion.",
+  "finding": "Friends places the Ocean Pavilion elevator at the southeast corner.",
+  "flag": "clash",
+  "clashesWith": "sdot-elevator-sw",
+  "archive": "evidence/fwp-overlook-walk.html",
+  "pinAt": [
+   -122.34266,
+   47.60783
+  ]
+ },
+ {
+  "id": "sdot-elevator-sw",
+  "title": "Overlook Walk opens October 4 (SDOT Blog, 2024-10-03)",
+  "publisher": "sdotblog.seattle.gov (Seattle Department of Transportation)",
+  "url": "https://sdotblog.seattle.gov/2024/10/03/waterfront-seattle-overlook-walk-a-new-landmark-and-grand-connection-between-the-waterfront-and-downtown-opens-october-4-hope-to-see-you-there-at-430-pm/",
+  "read": "2026-12-11T23:41:37-08:00",
+  "via": "both",
+  "quote": "a new elevator at the Seattle Aquarium Ocean Pavilion on the southwest side",
+  "finding": "The city's opening post puts the same elevator on the southwest side; OpenStreetMap does not map it at all.",
+  "flag": "clash",
+  "clashesWith": "fwp-elevator-se",
+  "archive": "evidence/sdot-blog-overlook-opening.html",
+  "pinAt": [
+   -122.34307,
+   47.60808
+  ]
+ },
+ {
+  "id": "fwp-elevator-east",
+  "title": "Visit Waterfront Park (Roll and Stroll)",
+  "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+  "url": "https://waterfrontparkseattle.org/visit-waterfront-park",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "take the elevator located on the east side of the Ocean Pavilion rooftop down to the Waterfront Promenade",
+  "finding": "A third wording from Friends: the east side of the rooftop.",
+  "flag": "clash",
+  "clashesWith": "sdot-elevator-sw",
+  "archive": "evidence/fwp-visit.html",
+  "pinAt": [
+   -122.34249,
+   47.60789
+  ]
+ },
+ {
+  "id": "fwp-elevator-owner",
+  "title": "Accessibility at Waterfront Park (FAQ)",
+  "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+  "url": "https://waterfrontparkseattle.org/accessibility",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "Any closure or maintenance of the Ocean Pavilion elevators are managed to the Seattle Aquarium.",
+  "finding": "The public elevator in the middle of the city's park route is run by the Aquarium; the number Friends gives for it is (206) 693-6139.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/fwp-accessibility.html",
+  "pinAt": [
+   -122.3429,
+   47.60818
+  ]
+ },
+ {
+  "id": "fwp-no-guarantee",
+  "title": "Accessibility at Waterfront Park",
+  "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+  "url": "https://waterfrontparkseattle.org/accessibility",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "we do not directly maintain these facilities and cannot guarantee their condition or availability at any given time",
+  "finding": "The park's own friends group says it cannot vouch for the elevators; the City and Seattle Center maintain them.",
+  "flag": "ok",
+  "clashesWith": "fwp-visitor-updates",
+  "archive": "evidence/fwp-accessibility.html",
+  "pinAt": null
+ },
+ {
+  "id": "fwp-visitor-updates",
+  "title": "Waterfront Park Visitor Updates",
+  "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+  "url": "https://waterfrontparkseattle.org/waterfront-park-visitor-updates/",
+  "read": "2026-12-11T23:41:37-08:00",
+  "via": "both",
+  "quote": "No access updates at this time",
+  "finding": "The only park access-updates page says nothing is closed, but it is run by the group that does not track the elevators; no Market, City or Aquarium page shows lift status.",
+  "flag": "clash",
+  "clashesWith": "fwp-no-guarantee",
+  "archive": "evidence/fwp-visitor-updates.html",
+  "pinAt": null
+ },
+ {
+  "id": "seattle-center-park",
+  "title": "Waterfront Park",
+  "publisher": "seattlecenter.com (Seattle Center, City of Seattle)",
+  "url": "https://www.seattlecenter.com/explore/waterfront-park",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "Waterfront Park is open daily from 7am-10pm unless posted otherwise.",
+  "finding": "Seattle Center runs the promenade and Overlook Walk; its page has no lift status and an undated line that a restroom 'will be opening in March'.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/seattlecenter-waterfront.html",
+  "pinAt": [
+   -122.34212,
+   47.6076
+  ]
+ },
+ {
+  "id": "aquarium-santa",
+  "title": "Diving Santa",
+  "publisher": "seattleaquarium.org (Seattle Aquarium)",
+  "url": "https://www.seattleaquarium.org/?p=4756",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "Dives at 11:30am and 2:30pm",
+  "finding": "Diving Santa swims at Pier 59 on December 12 and 13 at 11:30 am and 2:30 pm. Tavily's extract of this page dropped the dive times; the direct copy has them.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/aquarium-diving-santa.html",
+  "pinAt": [
+   -122.3421216,
+   47.6073502
+  ]
+ },
+ {
+  "id": "aquarium-line",
+  "title": "Plan Your Visit",
+  "publisher": "seattleaquarium.org (Seattle Aquarium)",
+  "url": "https://www.seattleaquarium.org/visit/plan-your-visit",
+  "read": "2026-12-11T23:41:14-08:00",
+  "via": "both",
+  "quote": "be prepared to wait up to 30 minutes outside",
+  "finding": "Walk-up ticket buyers may wait up to 30 minutes outside Pier 59; timed tickets bought online skip that line. Open 9:30 am to 6 pm, last entry 5 pm.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/aquarium-plan-visit.html",
+  "pinAt": [
+   -122.3421216,
+   47.6073502
+  ]
+ },
+ {
+  "id": "aquarium-dropoff",
+  "title": "Accessibility",
+  "publisher": "seattleaquarium.org (Seattle Aquarium)",
+  "url": "https://www.seattleaquarium.org/accessibility",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "The accessible drop-off area is located in the loading zone in front of the Seattle Aquarium on the west (southbound) side of Alaskan Way.",
+  "finding": "If a lift is out, a car can drop the family at the Aquarium's own door on the water side of Alaskan Way.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/aquarium-accessibility.html",
+  "pinAt": [
+   -122.3421216,
+   47.6073502
+  ]
+ },
+ {
+  "id": "st-westlake",
+  "title": "Westlake Station",
+  "publisher": "soundtransit.org (Sound Transit)",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station",
+  "read": "2026-12-11T23:46:30-08:00",
+  "via": "direct",
+  "quote": "Accessible: Yes",
+  "finding": "Westlake Link station is listed as accessible and the live lift-alert feed (23:41) has no Westlake outage; the Monorail stop on the same page says 'Accessible: Unknown'.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-westlake-station.html",
+  "pinAt": [
+   -122.3365408,
+   47.6119208
+  ]
+ }
+]

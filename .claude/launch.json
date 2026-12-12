@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prototype",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4173",
+        "--directory",
+        "prototype"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "app",
+      "runtimeExecutable": "zsh",
+      "runtimeArgs": [
+        "-c",
+        "cd app && .venv/bin/uvicorn server.main:app --host 127.0.0.1 --port 4174 --reload --reload-dir server"
+      ],
+      "port": 4174
+    }
+  ]
+}

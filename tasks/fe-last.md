@@ -1,0 +1,8 @@
+# Task: fe-last (three small fixes, last change before the demo freeze)
+Read `tasks/_common.md`, `tasks/_fe-common.md`, and the "Could fix if there is time" section of `tasks/notes/qa-freeze.md` (C1, C4, C5 only; C2 and C3 are already done by the lead). You may edit only `app/web/reading.js`, `app/web/reading.css`, `app/web/stage.js`; notes in `tasks/notes/fe-last.md`. Keep each change as small as possible: the app is otherwise frozen, and nothing that works at the default text size at 1440x900 and 1280x720 may look different afterwards.
+
+- C1 (reading.css / reading.js): on the reading screen with comfort text at Largest (`?comfort=text-xl` before the `#`), the quote on each of the two Disagree cards collapses to an empty `“…”`. A quote line is never shown with fewer than about four words of the quote: at Largest text let the quote wrap up to three lines (the page may scroll there), and wherever the quote still has no room, hide the quote line whole and keep the check line ("✓ word for word on …").
+- C4 (reading.js): a shortened quote must not end in a period, comma, colon or a dangling short fragment before the "…" (seen: `…In effect: Dec.…`). Cut at the last whole word, strip trailing punctuation, and if the cut leaves a label such as "In effect:" at the end with nothing after it, cut before that label.
+- C5 (stage.js): when the ending card swaps to the miss card (and back), the card's own scroll position resets to the top, so the heading is visible.
+
+Done means: notes say what changed and where; `node --test app/web/engine.test.js` green and `node --check` on the two JS files (Node 22 on PATH).

@@ -1,0 +1,13 @@
+{
+  "date": "December 12, 2026",
+  "tool": "axe-core 4.14, WCAG 2.2 A and AA",
+  "screens": 26,
+  "clean": 26,
+  "notes": [
+    "Screens checked at 1440 x 900, at phone width, and at Largest text with high contrast, including the card in Arabic.",
+    "Every dialog keeps keyboard focus inside, closes with Escape and returns focus to its button.",
+    "Every control is at least 44 x 44 points. No sideways scrolling at 320 points wide or at 200% zoom.",
+    "With Reduce Motion on, nothing animates and the trip still plays.",
+    "Not yet tested with people who use screen readers every day. Automated checks cannot replace that."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "query": "Seattle GIS open data accessible pedestrian signals APS dataset SDOT ArcGIS",
+  "follow_up_questions": null,
+  "answer": null,
+  "images": [],
+  "results": [
+    {
+      "url": "https://catalog.data.gov/dataset/sdot-gis-datasets",
+      "title": "City of Seattle - SDOT GIS Datasets",
+      "content": "Return to search results\n\n# SDOT GIS Datasets\n\nThe City of Seattle Transportation GIS Datasets | Lifecycle status: Production | Purpose: to enable open access to SDOT GIS data. This website includes over 60 transportation-related GIS datasets from categories such as parking, transit, pedestrian, bicycle, and roadway assets. | PDDL: | The City of Seattle makes no representation or warranty as to its accuracy. The City of Seattle has created this service for our GIS Open Data website. [...] \n## Find Related Datasets\n### Complete Metadata\nkeyword\n```\n[ \"accidents\", \"areaways\", \"arterial classification\", \"beacon\", \"beacons\", \"bicycle\", \"bike master plan\", \"bike rack\", \"block number\", \"blockface\", \"car\", \"circle\", \"collisions\", \"crash\", \"crosswalk\", \"curbspace\", \"direction\", \"existing bike facilities\", \"first hill\", \"flow\", \"garage\", \"gis\", \"greenways\", \"guardrails\", \"intersections\", \"its\", \"lanes\", \"one-way\", \"parking\", \"parking pay stations\", \"pavement condition\", \"pay stations\", \"peak hour restrictions\", \"pedestrian\", \"percent [...] slope\", \"racks\", \"radar speed signs\", \"restrictions\", \"sdot\", \"seattle\", \"sharrows\", \"sidewalk\", \"signals\", \"signs\", \"south lake union\", \"speed limit\", \"stairs\", \"stairways\", \"street names\", \"streetcar\", \"streets\", \"surface type\", \"surface width\", \"traffic\", \"traffic cameras\", \"traffic detectors\", \"traffic flow counts\", \"traffic lanes\", \"transit\", \"transit classification\", \"transportation\", \"trees\", \"vehicle\", \"wa\" ]",
+      "score": 0.5898936,
+      "raw_content": null,
+      "id": "a965a5-00"
+    },
+    {
+      "url": "https://data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::sdot-street-signs-2/about",
+      "title": "SDOT Street Signs",
+      "score": 0.5694337,
+      "content": "# Explore\n*   Data\n*   Documents\n*   Apps & Maps\n*   Recent Downloads\nSeattle.gov\n\nToggle navigation\n*   Seattle GeoData\n*   Seattle Open Data Portal\n*   Public Records Request\n*   Tech Talk Blog\nAdd to Favorites  Download \n\n Translate \n\nImage 1: SDOT Street Signs thumbnail\n\nSDOT Street Signs\n\n Authoritative \n\nImage 2\n\nSDOT Production\n\n City of Seattle ArcGIS Online \n\nView Map Download \n\n More\n*   Open in ArcGIS Map Viewer\n*   Open in ArcGIS StoryMaps [...] \nSummary\n\nDisplays signs maintained by the Seattle Department of Transportation\n\nDisplays the locations and attributes of SDOT street signs on block faces throughout the City by sign category.\n\nRefresh Cycle: Daily Refresh\n\nFeature Class: V_SIGNS\n\nStreet Sign Definition Query:\n\nTo view the INSVC, or PLNRECON, or ' ' status, use\n\nCURRENT_STATUS = 'INSVC' OR CURRENT_STATUS ='PLNRECON' OR CURRENT_STATUS = ' '\n\n Read More\n*   Common Data Layers\n*   SDOT (Transportation)\n*   Layers [...] \nEsri, HERE, Garmin, USGS, EPA, NPS | Esri, HERE, NPS Powered by Esri\n\nI want to...\n\nCreate a Map Start a map with this data\n\nCreate a Story\n\nOpen in ArcGIS StoryMaps\n\nView API Resources\n\nTry out the API Explorer\n\nView Data Source Select to open in a new tab\n\nView All Metadata Select to open in a new tab\n\nOpen in ArcGIS Online Select to open in a new tab\n\nSee this Dataset in action\n\nYou may be interested in\n\nTags\n*   SDOT\n*   TRANSPORTATION\n*   STREET\n*   SIGN\n*   Seattle GIS Open Data",
+      "raw_content": null,
+      "id": "dd23da-01"
+    },
+    {
+      "url": "https://catalog-old.data.gov/dataset/sdot-gis-datasets-e011c",
+      "title": "SDOT GIS Datasets - Catalog",
+      "score": 0.5647587,
+      "content": "# Data Catalog\nThis is a Non-Federal dataset covered by different Terms of Use than Data.gov.\n\n# SDOT GIS Datasets\n\nMetadata Updated: January 31, 2025\n\n  \n\nThe City of Seattle Transportation GIS Datasets | Lifecycle status: Production | Purpose: to enable open access to SDOT GIS data. This website includes over 60 transportation-related GIS datasets from categories such as parking, transit, pedestrian, bicycle, and roadway assets. | PDDL: [...] Street Signs, Street Use Permits Use Addresses, Streetcar Lines, Streetcar Stations, Traffic Beacons, Traffic Cameras, Traffic Circles, Traffic Detectors, Traffic Lanes, Traffic Signals, Transit Classification, Trees.\n\n### Access & Use Information\n\nPublic: This dataset is intended for public access and use. Non-Federal: This dataset is covered by different Terms of Use than Data.gov.   License: No license information was provided. [...] \n## Other Data Resources\nView this on Geoplatform\n* pedestrian\n* percent-slope\n* racks\n* radar-speed-signs\n* restrictions\n* sdot\n* seattle\n* sharrows\n* sidewalk\n* signals\n* signs\n* south-lake-union\n* speed-limit\n* stairs\n* stairways\n* street-names\n* streetcar\n* streets\n* surface-type\n* surface-width\n* traffic\n* traffic-cameras\n* traffic-detectors\n* traffic-flow-counts\n* traffic-lanes\n* transit\n* transit-classification\n* transportation\n* trees\n* vehicle\n* wa",
+      "raw_content": null,
+      "id": "7112af-02"
+    },
+    {
+      "url": "https://catalog.data.gov/dataset/sdot-collisions-all-years",
+      "title": "City of Seattle - SDOT Collisions All Years",
+      "score": 0.4609561,
+      "content": "# SDOT Collisions All Years\n## Resources\nLanding Page\n  \n  LINK\n  \n  Visit Page\n\n## Find Related Datasets\n\n### Search by Tags\n\nClick any tag below to search for similar datasets\n\naccidents bicycle collisions collisions all years pedestrian sdot seattle gis open data traffic\n\nvehicle\n\n\\+ 1 more\n\n## Complete Metadata\n\n@type dcat:Dataset \n\naccessLevel public [...] distribution\n```\n  },\n  {\n    \"@type\": \"dcat:Distribution\",\n    \"title\": \"Feature Collection\",\n    \"mediaType\": \"text/plain\",\n    \"downloadURL\": \"https://data-seattlecitygis.opendata.arcgis.com/api/download/v1/items/5b98ff2b96b34af5b1e774cd9ec1f202/featureCollection?layers=0\"\n  },\n  {\n    \"@type\": \"dcat:Distribution\",\n    \"title\": \"File Geodatabase\",\n    \"mediaType\": \"application/zip\", [...] keyword\n```\n[\n  \"accidents\",\n  \"bicycle\",\n  \"collisions\",\n  \"collisions all years\",\n  \"pedestrian\",\n  \"sdot\",\n  \"seattle gis open data\",\n  \"traffic\",\n  \"vehicle\"\n]\n```",
+      "raw_content": null,
+      "id": "41330c-03"
+    },
+    {
+      "url": "https://data-seattlecitygis.opendata.arcgis.com/search?tags=transportation",
+      "title": "Seattle GeoData - ArcGIS Online",
+      "content": "Displays traffic signal assemblies maintained by the Seattle Department of Transportation. Type: Feature Service. Date updated: 12/10/2026.",
+      "score": 0.3712506,
+      "raw_content": null,
+      "id": "401057-04"
+    },
+    {
+      "url": "https://catalog.data.gov/dataset/sdot-v-su-permit-use-impact-diss",
+      "title": "City of Seattle - SDOT.V_SU_PERMIT_USE_IMPACT_DISS",
+      "score": 0.36082682,
+      "content": "# SDOT.V\\_SU\\_PERMIT\\_USE\\_IMPACT\\_DISS\nAny Questions or Concerns contact the SDOT Street Use Data and GIS Team: Craig Moore/Bryan Bommersbach\n\n## Resources\n\n12 resources available\n- CSV\nCSV\n- Excel\nXLS\n- Feature Collection\nTXT\n- File Geodatabase\nZIP\n- GeoPackage\nGEOP\n- GeoJSON\nGEO\n- KML\nKML\n- Shapefile\nZIP\n- SQLite Geodatabase\nGEOP\n- ArcGIS Hub Dataset\nHTML\n- ArcGIS GeoService\nJSON\n- Landing Page [...] \n## Find Related Datasets\n### Complete Metadata\ndistribution\n```\n\"Feature Collection\", \"mediaType\": \"text/plain\", \"downloadURL\": \"https://data-seattlecitygis.opendata.arcgis.com/api/download/v1/items/bdacbaee95f549b59561dd6d93bfca7e/featureCollection?layers=1\" }, { \"@type\": \"dcat:Distribution\", \"title\": \"File Geodatabase\", \"mediaType\": \"application/zip\", \"downloadURL\": \"https://data-seattlecitygis.opendata.arcgis.com/api/download/v1/items/bdacbaee95f549b59561dd6d93bfca7e/filegdb?layers=1\" }, { \"@type\": \"dcat:Distribution\", \"title\": [...] keyword\n```\n[ \"permit data model\", \"sdot\", \"seattle gis open data\", \"street use\" ]\n```",
+      "raw_content": null,
+      "id": "f9bbb6-05"
+    },
+    {
+      "url": "https://data.seattle.gov/Transportation/SDOT-GIS-Datasets/jyjy-n3ap/about_data",
+      "title": "SDOT GIS Datasets | City of Seattle Open Data portal",
+      "score": 0.35599875,
+      "content": "Skip to main content Open Data Program Public Records Requests Search Search Sign In Menu Menu Close Open Data Program Public Records Requests Sign In Search",
+      "raw_content": null,
+      "id": "d6ee7c-06"
+    },
+    {
+      "url": "https://data-seattlecitygis.opendata.arcgis.com/search?bbox=-122.54194291966675%2C+47.073483631309365%2C+-121.06318815285695%2C+47.788349222942394&collection=dataset",
+      "title": "Dataset - Seattle GeoData - ArcGIS Online",
+      "content": "Displays DotMaps Pavement Moratorium data maintained by Seattle Department of Transportation. Type: Feature Service. Date updated: 11/12/",
+      "score": 0.335242,
+      "raw_content": null,
+      "id": "8919da-07"
+    },
+    {
+      "url": "https://finance.yahoo.com/news/polara-launches-revolutionary-wireless-pedestrian-140000803.html",
+      "title": "Polara Launches Revolutionary Wireless Pedestrian System for Accessible Crosswalks in the Transportation Industry",
+      "content": "# Polara Launches Revolutionary Wireless Pedestrian System for Accessible Crosswalks in the Transportation Industry\nDeveloped to support cities in meeting the PROWAG (Public Right of Way Accessibility Guidelines) requirements, this groundbreaking product enables rapid, cost-effective installation of Accessible Pedestrian Signals (APS) at intersections, making crosswalks accessible for visually disabled pedestrians without the need for extensive construction. [...] This means cities can retrofit intersections with APS quickly—turning a multi-month project into an afternoon's work. The solution minimizes disruption to traffic flow and existing infrastructure, saving up to 65% in labor and construction costs. [...] By offering an innovative, wireless solution, the WPS allows traffic engineers to install APS push buttons that provide visual, audible, and vibrotactile feedback, which communicates the pedestrian signal state, ensuring visually disabled pedestrians can safely align themselves with the crosswalk.",
+      "score": 0.15636237,
+      "raw_content": null,
+      "id": "2a52ce-08"
+    },
+    {
+      "url": "https://finance.yahoo.com/news/polara-unveils-bulk-remote-firmware-130000318.html",
+      "title": "Polara Unveils Bulk Remote Firmware Management for Accessible Pedestrian Signals",
+      "content": "- Best last-minute Christmas gifts. - Google Holiday 100 Christmas gifts. - Best non-toxic cutting boards. - Best high-yield savings accounts. ### New on Yahoo. # Yahoo Finance. This is a paid press release. Contact the press release distributor directly with any inquiries. # Polara Unveils Bulk Remote Firmware Management for Accessible Pedestrian Signals. **GREENVILLE, Texas, April 09, 2025**--(BUSINESS WIRE)--Polara is streamlining Accessible Pedestrian Signal (APS) maintenance with the launch of **Polara Updater**, a powerful and free software utility that enables agencies to update APS firmware remotely, in bulk, and on schedule—eliminating the need for manual updates at each intersection. **Effortless Updates for Polara’s 2-wire APS Products: iNS and iDS**. The Polara Updater ensures agencies can:. * Maintain APS on the latest or a controlled firmware version. * Update all networked intersections simultaneously. \"Firmware updates are crucial for APS reliability and evolving standards,\" said Ryan Macias, Vice President, Applications Engineering at Polara’s parent company, Synapse ITS. \"With Polara Updater, agencies can now update an entire network effortlessly, ensuring pedestrians have access to the safest and most advanced APS technology available.\". \"The Updater software marks a key milestone in our mission to simplify and modernize field operations,\" said Josh LittleSun, Chief Technology Officer at Synapse ITS. \"This launch—and everything we have planned—aims to make maintenance easier and more efficient for the people who rely on our technology every day.\". Polara designs and manufactures the most technologically advanced and durable ADA-compliant and pedestrian-friendly crosswalk devices on the market. With hundreds of thousands of Accessible Pedestrian Signals (APS) and push buttons installed across North America, Polara is one of the most trusted names in pedestrian safety. Uniting industry-leading brands Polara Enterprises, Carmanah Technologies, Eberle Design (EDI), Diablo Controls, and Availed Technologies, Synapse ITS is a comprehensive transportation technology platform focused on increasing roadway safety, accessibility, and efficiency through innovative infrastructure. From intersections to highways, crosswalks to parking areas, Synapse ITS products leverage durable, dependable hardware alongside state-of-the-art software and data collection to provide agencies with intelligent solutions to complex transportation challenges. For more information, visit synapse-its.com. View source version on businesswire.com:. For more information, please contact:.",
+      "score": 0.12538631,
+      "raw_content": null,
+      "id": "577fa9-09"
+    }
+  ],
+  "response_time": 1.51,
+  "request_id": "8dfc41fa-3620-44cd-8980-c308700864a9",
+  "auth_mode": "keyed"
+}

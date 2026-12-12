@@ -1,0 +1,343 @@
+[
+ {
+  "id": "cpa-event",
+  "title": "Seattle Kraken vs. Nashville Predators",
+  "publisher": "climatepledgearena.com",
+  "url": "https://climatepledgearena.com/event/seattle-kraken-vs-nashville-predators-4/",
+  "read": "2026-12-11T23:42:24-08:00",
+  "via": "both",
+  "quote": "Saturday, December 12, 2026 / 7 PM",
+  "finding": "The game is Saturday, December 12, puck drop 7:00 pm, doors 5:30 pm; the page gives no end time.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/cpa-event-kraken-predators-2026-12-12.html",
+  "pinAt": [
+   -122.354041,
+   47.622121
+  ]
+ },
+ {
+  "id": "cpa-accessibility",
+  "title": "Accessibility Guide",
+  "publisher": "climatepledgearena.com",
+  "url": "https://climatepledgearena.com/accessibility",
+  "read": "2026-12-11T23:40:49-08:00",
+  "via": "both",
+  "quote": "Guests who require additional assistance because of a limitation in mobility can request a wheelchair transport from the entry doors to the Arena to their seating location.",
+  "finding": "Arena help runs between the entry doors and the seat; it stops at the doors.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/cpa-accessibility.html",
+  "pinAt": [
+   -122.353272,
+   47.621457
+  ]
+ },
+ {
+  "id": "cpa-wheelchair-limits",
+  "title": "Accessibility Guide: wheelchair assistance",
+  "publisher": "climatepledgearena.com",
+  "url": "https://climatepledgearena.com/accessibility",
+  "read": "2026-12-11T23:40:49-08:00",
+  "via": "both",
+  "quote": "This service is unable to stop at merchandise, restrooms, or concessions.",
+  "finding": "The escort is first come, first served, and arena wheelchairs cannot stay with a guest during the event.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/cpa-accessibility.html"
+ },
+ {
+  "id": "cpa-transportation",
+  "title": "Transportation",
+  "publisher": "climatepledgearena.com",
+  "url": "https://climatepledgearena.com/transportation/",
+  "read": "2026-12-11T23:41:54-08:00",
+  "via": "both",
+  "quote": "From the Seattle Center station it is just a short walk to Climate Pledge Arena.",
+  "finding": "The arena calls the Monorail walk short and names nobody who helps on it; mapped, it is 421 m from Entry 8.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/cpa-transportation.html",
+  "pinAt": [
+   -122.35147,
+   47.6221
+  ]
+ },
+ {
+  "id": "cpa-rideshare",
+  "title": "Transportation: rideshare after the event",
+  "publisher": "climatepledgearena.com",
+  "url": "https://climatepledgearena.com/transportation/",
+  "read": "2026-12-11T23:41:54-08:00",
+  "via": "both",
+  "quote": "For 45 minutes post-event, all rideshare vehicles will be prohibited from picking up riders on 1st Ave N.",
+  "finding": "Fallback: post-event rideshare pickups are at MoPOP and the Space Needle (Broad St), not at the arena door.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/cpa-transportation.html"
+ },
+ {
+  "id": "sc-accessibility",
+  "title": "Seattle Center accessibility",
+  "publisher": "seattlecenter.com",
+  "url": "https://www.seattlecenter.com/visitor-info/accessibility",
+  "read": "2026-12-11T23:45:38-08:00",
+  "via": "both",
+  "quote": "please contact Seattle Center customer service ten (10) business days in advance at (206) 684-7200 to allow for your personal assistance to be arranged.",
+  "finding": "The campus between arena and Monorail is Seattle Center's, and its personal assistance needs ten business days' notice: too late for Saturday.",
+  "flag": "alert",
+  "clashesWith": null,
+  "archive": "evidence/seattle-center-accessibility.html",
+  "pinAt": [
+   -122.35147,
+   47.6221
+  ]
+ },
+ {
+  "id": "sc-detour",
+  "title": "Seattle Center pedestrian detour notice",
+  "publisher": "seattlecenter.com",
+  "url": "https://www.seattlecenter.com/visitor-info/accessibility",
+  "read": "2026-12-11T23:45:38-08:00",
+  "via": "both",
+  "quote": "the 3rd Avenue N pathway between Harrison Street and August Wilson Way is blocked until Spring 2027.",
+  "finding": "A campus path is closed until spring 2027; the mapped route crosses its south end at Harrison Street but does not use it, and OSM does not record the closure.",
+  "flag": "alert",
+  "clashesWith": null,
+  "archive": "evidence/seattle-center-accessibility.html",
+  "pinAt": [
+   -122.35143,
+   47.6227
+  ]
+ },
+ {
+  "id": "monorail-hours",
+  "title": "Seattle Center Monorail: hours of operation",
+  "publisher": "seattlemonorail.com",
+  "url": "https://www.seattlemonorail.com/accessibility",
+  "read": "2026-12-11T23:40:47-08:00",
+  "via": "both",
+  "quote": "Saturday 8:30am-11:00pm",
+  "finding": "On Saturday the Monorail runs until 11:00 pm; December 12 is not in its extended-hours list, so 11:00 pm is the deadline.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/monorail-accessibility.html",
+  "pinAt": [
+   -122.349994,
+   47.62113
+  ]
+ },
+ {
+  "id": "monorail-ada",
+  "title": "Physical Accessibility",
+  "publisher": "seattlemonorail.com",
+  "url": "https://www.seattlemonorail.com/accessibility",
+  "read": "2026-12-11T23:40:47-08:00",
+  "via": "both",
+  "quote": "Monorail staff direct passengers using mobility assistance devices as well as passengers with large strollers to board through these specific platform edge doors.",
+  "finding": "Monorail staff help on the two platforms (doors 2 and 7); same-day requests go to the operator, who may need a supervisor.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/monorail-accessibility.html",
+  "pinAt": [
+   -122.337013,
+   47.612046
+  ]
+ },
+ {
+  "id": "monorail-faq-frequency",
+  "title": "Monorail FAQ: how often it runs",
+  "publisher": "seattlemonorail.com",
+  "url": "https://www.seattlemonorail.com/faq",
+  "read": "2026-12-11T23:40:47-08:00",
+  "via": "both",
+  "quote": "During peak event service, the Monorail departs every 4 minutes.",
+  "finding": "The FAQ promises a train every 4 minutes after events, which needs both trains.",
+  "flag": "clash",
+  "clashesWith": "monorail-construction",
+  "archive": "evidence/monorail-faq.html"
+ },
+ {
+  "id": "monorail-construction",
+  "title": "Seattle Center Monorail station reconfiguration project",
+  "publisher": "seattlemonorail.com",
+  "url": "https://www.seattlemonorail.com/monorail-construction/",
+  "read": "2026-12-11T23:41:36-08:00",
+  "via": "both",
+  "quote": "However, there will be times when only one train will be available.",
+  "finding": "The Seattle Center station is under construction until late 2027; one train runs throughout and departures are every 8 to 10 minutes.",
+  "flag": "clash",
+  "clashesWith": "monorail-faq-frequency",
+  "archive": "evidence/monorail-construction.html",
+  "pinAt": [
+   -122.34969,
+   47.621252
+  ]
+ },
+ {
+  "id": "sc-renovation-news",
+  "title": "Seattle Center and Seattle Monorail Services preparing major renovation of historic Monorail station",
+  "publisher": "seattlecenter.com",
+  "url": "https://www.seattlecenter.com/connect/news/seattle-center-and-seattle-monorail-services-preparing-major-renovation-of-historic-monorail-station",
+  "read": "2026-12-11T23:45:28-08:00",
+  "via": "both",
+  "quote": "The renovation will transform the station into a fully accessible facility consistent with ADA Title II standards.",
+  "finding": "The city says the station becomes fully accessible only after the work; the release carries no date and promises a smaller platform gap later.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/seattle-center-monorail-renovation-news.html"
+ },
+ {
+  "id": "monorail-faq-westlake",
+  "title": "Monorail FAQ: accessibility and getting to Link",
+  "publisher": "seattlemonorail.com",
+  "url": "https://www.seattlemonorail.com/faq",
+  "read": "2026-12-11T23:40:47-08:00",
+  "via": "both",
+  "quote": "Yes, at Westlake Center, you can access the platform from the elevator located on 5th & Pine Street.",
+  "finding": "The Monorail says its Westlake platform is step-free by one elevator at 5th and Pine, which also goes down to Link.",
+  "flag": "clash",
+  "clashesWith": "st-westlake-station",
+  "archive": "evidence/monorail-faq.html",
+  "pinAt": [
+   -122.336859,
+   47.611874
+  ]
+ },
+ {
+  "id": "st-westlake-station",
+  "title": "Westlake Station",
+  "publisher": "soundtransit.org",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station",
+  "read": "2026-12-11T23:40:50-08:00",
+  "via": "both",
+  "quote": "Accessible: Unknown",
+  "finding": "Sound Transit lists every Westlake stop as accessible except the Monorail, which it marks Unknown.",
+  "flag": "clash",
+  "clashesWith": "monorail-faq-westlake",
+  "archive": "evidence/st-westlake-station.html",
+  "pinAt": [
+   -122.337013,
+   47.612046
+  ]
+ },
+ {
+  "id": "st-alerts",
+  "title": "Sound Transit service alerts feed",
+  "publisher": "soundtransit.org",
+  "url": "https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json",
+  "read": "2026-12-11T23:40:20-08:00",
+  "via": "direct",
+  "quote": "King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage.",
+  "finding": "At 11:40 pm Friday no Westlake lift was out; the feed covers Sound Transit's lifts, not the Monorail's.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-alerts-feed.json",
+  "pinAt": [
+   -122.336488,
+   47.611776
+  ]
+ },
+ {
+  "id": "sc-westlake-elevator-2025",
+  "title": "Elevator Out of Service at Westlake Center (2025)",
+  "publisher": "seattlecenter.com",
+  "url": "https://www.seattlecenter.com/Documents/VisitorInfo/Monorail/SC-Westlake-Elevator-Maintenance-4.30.25.pdf",
+  "read": "2026-12-11T23:41:35-08:00",
+  "via": "both",
+  "quote": "For Monorail passengers requiring elevator access at Westlake Center Station: Call 1-206-396-5490 to request shuttle bus service",
+  "finding": "When this lift was last out (April 2025) the notice came from Seattle Center as a PDF, with stairs, a mall escalator or a shuttle as the only ways up.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/sc-westlake-elevator-2025.pdf",
+  "pinAt": [
+   -122.336859,
+   47.611874
+  ]
+ },
+ {
+  "id": "sanders-easement",
+  "title": "Sanders v. City of Seattle (Wash. 2007)",
+  "publisher": "caselaw.findlaw.com",
+  "url": "https://caselaw.findlaw.com/wa-supreme-court/1298762.html",
+  "read": "2026-12-11T23:43:49-08:00",
+  "via": "tavily",
+  "quote": "Westlake Center owns a boarding platform that connects the station to the shopping center.",
+  "finding": "The city owns the Monorail station, the private mall owns the platform and its elevator, and the city holds an easement through them (as of 2007).",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/sanders-v-city-of-seattle-2007.txt",
+  "pinAt": [
+   -122.337514,
+   47.612042
+  ]
+ },
+ {
+  "id": "westlake-center-hours",
+  "title": "Visit Westlake Center",
+  "publisher": "westlakecenter.com",
+  "url": "https://www.westlakecenter.com/en/visit",
+  "read": "2026-12-11T23:41:23-08:00",
+  "via": "both",
+  "quote": "The hours for Westlake Center are Monday-Friday 11AM-7PM and Saturday 12pm-7pm.",
+  "finding": "The mall closes at 7 or 8 pm on Saturday (its FAQ and its live hours disagree), long before the final horn.",
+  "flag": "clash",
+  "clashesWith": null,
+  "archive": "evidence/westlake-center-visit.html",
+  "pinAt": [
+   -122.337514,
+   47.612042
+  ]
+ },
+ {
+  "id": "westlake-center-security",
+  "title": "Visit Westlake Center: security",
+  "publisher": "westlakecenter.com",
+  "url": "https://www.westlakecenter.com/en/visit",
+  "read": "2026-12-11T23:41:23-08:00",
+  "via": "both",
+  "quote": "Yes, Westlake Center offers safety escorts. Please contact Security 206.802.0911 for assistance.",
+  "finding": "Mall security is the only party that offers escorts inside the building; nothing says whether that covers the Monorail lift after closing.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/westlake-center-visit.html",
+  "pinAt": [
+   -122.337514,
+   47.612042
+  ]
+ },
+ {
+  "id": "st-1line-schedule",
+  "title": "1 Line schedule, Sept. 30, 2026 to March 26, 2027",
+  "publisher": "soundtransit.org",
+  "url": "https://www.soundtransit.org/sites/default/files/documents/schedule-link-1-line.pdf",
+  "read": "2026-12-11T23:43:03-08:00",
+  "via": "direct",
+  "quote": "12:03 a.m. 12:07 a.m. 12:13 a.m. 12:18 a.m. 12:24 a.m. 12:27 a.m. 12:34 a.m.",
+  "finding": "The last Saturday-night 1 Line train south leaves Westlake at 12:34 am; late trains run every 12 to 16 minutes.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-1line-schedule.pdf",
+  "pinAt": [
+   -122.336488,
+   47.611776
+  ]
+ },
+ {
+  "id": "st-columbia-city",
+  "title": "Columbia City Station",
+  "publisher": "soundtransit.org",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/columbia-city-station",
+  "read": "2026-12-11T23:47:37-08:00",
+  "via": "both",
+  "quote": "There are no alerts for this station.",
+  "finding": "The home station is listed as accessible, has no Sound Transit parking and had no alerts on Friday night.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-columbia-city-station.html",
+  "pinAt": [
+   -122.2927115,
+   47.5597468
+  ]
+ }
+]

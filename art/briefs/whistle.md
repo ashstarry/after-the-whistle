@@ -1,0 +1,5 @@
+# whistle: scenes
+Characters: Dad, about 70, grey moustache, navy knit hat with a bright green stripe, olive green jacket, in a manual wheelchair with a plaid blanket; his grown daughter, about 40, auburn hair in a loose bun, rust-red coat. Same two people, same clothes, in every picture.
+- hero: late afternoon in a big open-air football stadium after rain; the two of them at a wheelchair platform high in the stands, the field and the crowd below, the city and water far behind; he is beaming, she has a hand on his shoulder. Hopeful.
+- gap: outside the stadium on a wide wet sidewalk under street trees at golden hour, she pushes him toward a red-brick railway station with a tall clock tower in the distance (blank clock face); the stadium's arched roof behind them; a lowered kerb with a yellow tactile strip ahead; the two of them small in a big quiet space, long shadows.
+- arrive: on a railway platform at dusk beside a waiting commuter train with its doors open and warm light inside (no markings), a station worker in a plain blue vest walking beside them; he is laughing, she looks relieved.

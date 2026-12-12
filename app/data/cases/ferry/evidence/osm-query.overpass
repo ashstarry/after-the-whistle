@@ -1,0 +1,19 @@
+[out:json][timeout:120];
+(
+  way["highway"~"^(footway|path|pedestrian|steps|service|living_street|residential|crossing|tertiary|secondary|primary|unclassified|corridor|elevator|cycleway)$"](47.5975,-122.3460,47.6070,-122.3275);
+  node["kerb"](47.5975,-122.3460,47.6070,-122.3275);
+  node["barrier"](47.5975,-122.3460,47.6070,-122.3275);
+  node["highway"~"^(elevator|crossing|traffic_signals)$"](47.5975,-122.3460,47.6070,-122.3275);
+  node["entrance"](47.5975,-122.3460,47.6070,-122.3275);
+  node["railway"~"subway_entrance|station|stop"](47.5975,-122.3460,47.6070,-122.3275);
+  node["public_transport"](47.5975,-122.3460,47.6070,-122.3275);
+  way["building"]["name"~"Colman|Ferry|Terminal|Pioneer|Pier 52",i](47.5975,-122.3460,47.6070,-122.3275);
+  way["amenity"="ferry_terminal"](47.5975,-122.3460,47.6070,-122.3275);
+  node["amenity"="ferry_terminal"](47.5975,-122.3460,47.6070,-122.3275);
+  way["railway"~"subway|light_rail|platform"](47.5975,-122.3460,47.6070,-122.3275);
+  way["public_transport"="platform"](47.5975,-122.3460,47.6070,-122.3275);
+  way["route"="ferry"](47.5975,-122.3460,47.6070,-122.3275);
+  way["man_made"="pier"](47.5975,-122.3460,47.6070,-122.3275);
+  way["building"](47.6005,-122.3425,47.6045,-122.3380);
+);
+out body geom;

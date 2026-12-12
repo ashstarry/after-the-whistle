@@ -1,0 +1,12 @@
+# Task: fe-city-r3 (third round on the shell, the overview and the reading screen)
+Read `tasks/_common.md`, `tasks/_fe-common.md`, `docs/SPEC.md` (both addenda), your notes `tasks/notes/fe-city-r2.md`, and the QA report `tasks/notes/qa-round2.md`: sections "reading.js / reading.css", "city.js / city.css", "main.js / shell.css", item 27 (spelling in your strings), and "Top three changes", items 1 and 3. Screenshots are in `tasks/_probe/qa/`. Same files as before except `app/web/anywhere.js`, which now belongs to another builder: do not edit it (keep calling it the same way). Notes in `tasks/notes/fe-city-r3.md`.
+
+Fix every "should fix" in your sections, polish items if time allows. On top of the report:
+1. Reading screen as the opening punch: as each page is read the camera eases to that page's pin (calm, about 1 s), the row lights up, and when the stream is done the judge's headline appears large (display size, in the footer and briefly over the map), for example "Nothing changed: Elevator 1 at King Street is still out, yet the listing says accessible." That sentence is live output from Claude: never hard-code it. Pins must not stack: offset or fan out pins that share a place, and cluster labels when two are within 40 px.
+2. The cross-check note is a feature: when a `crosscheck` event says Tavily's stored copy is older than the page, show it on the row with a small "caught" mark, and count such catches in the summary line ("7 pages, 6 read live just now, 1 older copy caught").
+3. Overview proves the headline: for every trip draw its unowned stretch on the map (fetch each case once; the first leg whose owner kind is none, hazard line) with a small tag from `case.gap` ("246 m, no one"), next to the portrait. Cards larger and quieter per the report; the hero card first.
+4. "Watch this trip": on the reading screen, a switch "Keep watching until we leave" that re-reads the pages every 10 minutes while the screen is open (and shows a countdown "Next check in 9 min", "Checked 3 times, nothing changed since 12:41 am", or what changed), with a "Check now" button. It uses the same stream endpoint. Off by default; state in sessionStorage.
+5. American spelling in every string you own; owner kind none always "No one".
+6. Sources page order: hero trip first, then the overview order.
+
+Done means: every item of your QA sections is answered in your notes; console clean on every route.

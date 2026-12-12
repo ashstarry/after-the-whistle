@@ -1,0 +1,25 @@
+file	http	bytes	fetched	url
+st-pioneer-square.html	200	151355	2026-12-11T23:41:28-0800	https://www.soundtransit.org/ride-with-us/stops-stations/pioneer-square-station
+st-service-alerts.html	200	189914	2026-12-11T23:41:28-0800	https://www.soundtransit.org/ride-with-us/service-alerts
+sdot-first-hill-streetcar.html	200	319004	2026-12-11T23:41:28-0800	https://www.seattle.gov/transportation/getting-around/transit/streetcar/first-hill-line
+sdot-streetcar-accessibility.html	200	319665	2026-12-11T23:41:28-0800	https://www.seattle.gov/transportation/getting-around/transit/streetcar/accessibility
+kcm-access.html	200	87418	2026-12-11T23:41:28-0800	https://kingcounty.gov/en/dept/metro/travel-options/accessible-services/access-transportation
+vm-patient-visitors.html	200	104649	2026-12-11T23:41:28-0800	https://www.vmfh.org/our-hospitals/virginia-mason-medical-center/patient-visitors
+st-alerts-feed.json	200	15869	2026-12-11T23:41:28-0800	https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json
+vm-directions.html	200	69400	2026-12-11T23:41:28-0800	https://www.vmfh.org/our-hospitals/virginia-mason-medical-center/patient-visitors/virginia-mason-medical-center-maps-and-directions
+kcm-access-rideguide.pdf	200	3927268	2026-12-11T23:41:28-0800	https://cdn.kingcounty.gov/-/media/king-county/depts/metro/documents/travel-options/accessible-services/access-ride-guide.pdf?rev=db3ea210b2cf4d7096ac1a813e9a3cdd&hash=4E01317C23493CFA6B2C06F4A602FCF2
+swedish-fh-map.pdf	200	810157	2026-12-11T23:41:28-0800	https://www.swedish.org/-/media/project/psjh/swedish/files/first-hill/first-hill-campus-map.pdf?rev=fff88098b88b4a438388baaf54f06989&hash=46CAF1FFB1F3FEF5BA8BE0B1F25FE0F4
+st-capitol-hill.html	200	143755	2026-12-11T23:41:28-0800	https://www.soundtransit.org/ride-with-us/stops-stations/capitol-hill-station
+swedish-fh-directions.html	200	240228	2026-12-11T23:41:29-0800	https://www.swedish.org/locations/first-hill-campus/patients-and-visitors/campus-map-directions-and-parking
+kcm-alert-fhs-20260909.html	200	7362	2026-12-11T23:49:07-0800	https://content.govdelivery.com/accounts/WAKING/bulletins/429559f
+uw-harborview.tavily.txt	tavily	-	2026-12-11T23:41:59-0800	https://www.uwmedicine.org/locations/harborview-medical-center (direct fetch refused with 403; Tavily advanced extract kept)
+uw-stroke-clinic-harborview.tavily.txt	tavily	-	2026-12-11T23:42:36-0800	https://www.uwmedicine.org/locations/stroke-harborview
+uw-harborview-ed.tavily.txt	tavily	-	2026-12-11T23:42:36-0800	https://www.uwmedicine.org/locations/emergency-department-harborview
+kcm-access.tavily.txt	tavily	-	2026-12-11T23:41:59-0800	https://kingcounty.gov/en/dept/metro/travel-options/accessible-services/access-transportation
+kcm-access-rideguide.txt	tavily	-	2026-12-11T23:42:36-0800	Access RideGuide PDF (text via Tavily advanced extract; PDF itself also saved)
+st-capitol-hill.tavily.txt	tavily	-	2026-12-11T23:48:45-0800	https://www.soundtransit.org/ride-with-us/stops-stations/capitol-hill-station
+sdot-streetcar-accessibility.tavily.txt	tavily	-	2026-12-11T23:48:45-0800	https://www.seattle.gov/transportation/getting-around/transit/streetcar/accessibility
+sdot-first-hill-streetcar.tavily.txt	tavily	-	2026-12-11T23:48:42-0800	https://www.seattle.gov/transportation/getting-around/transit/streetcar/first-hill-line
+vm-patient-visitors.tavily.txt	tavily	-	2026-12-11T23:41:59-0800	https://www.vmfh.org/our-hospitals/virginia-mason-medical-center/patient-visitors
+usgs-elevation-terrace-to-njb.json	derived	-	2026-12-11T23:47:00-0800	USGS EPQS (epqs.nationalmap.gov, 1 m 3DEP) sampled every 15 m along the OSM step-free path; [metres along path, lon, lat, elevation m]
+osm-routes-stepfree.json	derived	-	2026-12-11T23:46:00-0800	Shortest step-free paths computed on ../osm.json (footway/crossing/path only)

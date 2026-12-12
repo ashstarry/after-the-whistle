@@ -1,0 +1,12 @@
+# Task: fe-stage-r3 (third round on the playable stage)
+Read `tasks/_common.md`, `tasks/_fe-common.md`, `docs/SPEC.md` (both addenda), your notes `tasks/notes/fe-stage-r2.md`, and the QA report `tasks/notes/qa-round2.md`: section "stage.js / stage.css", item 27 (spelling in your strings), and "Top three changes", item 2. Screenshots the reviewer took are in `tasks/_probe/qa/` (open the ones named in your items). Same files as before; notes in `tasks/notes/fe-stage-r3.md`.
+
+Fix every blocker and every "should fix" in your section, and the polish items if time allows. On top of the report:
+1. The two blockers first: the left evidence panel must never cut text mid-line (size the picture down, tighten, and if content still overflows show a clear fade and a "More" affordance that scrolls; test with market, encore, clinic, dimsum, airport); at Largest text the bottom rail must stay on screen (wrap to two rows, shrink the track, move dials behind "More guesses").
+2. Time display per SPEC addendum: real clock times when `clock.zeroClock` exists, words otherwise. Flags on the rail likewise.
+3. The cinematic beat for the unowned stretch: when playback enters a leg whose owner kind is none, ease the camera lower and closer along the stretch and show the scene title large over the map for about 2.5 seconds (for the first trip: "No one is responsible for the next 246 meters"), with the hazard pattern, then let it settle into the side panel. Skipped under `motion-calm` (the panel alone changes). Never blocks the controls.
+4. The ending as a real moment: a large centred card (about 720 px wide at 1440) over a softly dimmed map: `art/<id>/arrive.jpg` on top, the traveler's portrait overlapping its edge, the line from `card.closing` in display size, one sentence with the outcome in real terms (from the verdict), then "Get the plan for the trip" and "Play again". The vehicle keeps moving away for a few seconds behind it. On a miss: no picture of arrival; the fallback plainly, the `gap.jpg` picture small, same buttons.
+5. American spelling in every string you own (traveler, meters, curb); owner kind none always shown as "No one".
+6. Keep `node --test app/web/engine.test.js` green with all eight cases; cases are being edited by other builders right now (adding `clock.zeroClock`, `gap`, new labels): read fields defensively.
+
+Done means: every item of your QA section is answered in your notes (fixed / not fixed and why).

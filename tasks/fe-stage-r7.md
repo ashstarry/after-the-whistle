@@ -1,0 +1,12 @@
+# Task: fe-stage-r7 (changes from the judge's-eye review)
+Read `tasks/_common.md`, `tasks/_fe-common.md` (front-end jobs), `docs/SPEC.md` (with addenda), your latest notes, and `tasks/notes/judge-critique.md` (a judge's-eye review; sections 3-5; screenshots in `tasks/_probe/judge/`). The demo is in a few hours. Build exactly what is listed below, as small as possible; nothing else on the approved screens may change; nothing may regress at 1440x900 or 1280x720. Scene picture crops live in `app/web/art.css` (lead's file): do not touch.
+
+Your latest notes: `tasks/notes/fe-stage-r6.md`. You own: stage.js / stage.css (engine.js only if needed, with a test); notes in `tasks/notes/fe-stage-r7.md`. Write nothing else.
+
+1. **The ending card admits the guess and offers the other ending** (critique change 1). On the success ending of a trip that has a deadline, find the trip's deciding guess: the dial marked as a guess whose worst allowed value turns the verdict to "miss" while the other dials stay where they are (if several, the one with the largest effect; if none, show nothing new). Under the verdict line add one quiet sentence built from that dial: "That is if <dial label, lower-cased naturally> takes <current value>. <Publisher> doesn't publish that number." Use the publisher only if the case data names it for that dial or its unknown; otherwise "Nobody publishes that number." Then a secondary button: "What if it takes <worst value>?".
+   Pressing it sets that dial to its worst value and shows the existing miss ending for that state (with its fallback, e.g. bus 594), with the same kind of button back: "Back to <previous value>". Focus stays on the pressed button's replacement; the change is announced once in the live region. The rail and dials behind the card must show the new value too.
+   Whistle must read: "That is if the detour with staff takes 10 min. Sound Transit doesn't publish that number." + "What if it takes 25 min?" -> "Misses the last train" card with bus 594 -> "Back to 10 min". Check ferry and airport read naturally; if a dial is not a duration (a switch, a pace), phrase with its own option label or skip that dial.
+   Layout: the card must still fit at 1280x720 with "Get the card", "Play again" and "The last word" visible; make "The last word" share a row with the new button if needed.
+2. The engine has tests: add one for "deciding guess" selection.
+
+Done means: each item answered in notes; `node --test app/web/engine.test.js` green (Node 22 on PATH).

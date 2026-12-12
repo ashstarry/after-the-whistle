@@ -1,0 +1,363 @@
+[
+ {
+  "id": "wl-tours",
+  "title": "Tours",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/tours",
+  "read": "2026-12-11T23:42:20-08:00",
+  "via": "both",
+  "quote": "Limited to 15 guests per tour and offered on a first-come, first-served basis. Phone reservations are not available.",
+  "finding": "The Historic Hotel Tour takes 15 people, first come first served, and you cannot book a place by phone.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wingluke-tours.html",
+  "pinAt": [
+   -122.32262,
+   47.59828
+  ]
+ },
+ {
+  "id": "wl-tours-dates",
+  "title": "Tours: schedule and availability",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/tours",
+  "read": "2026-12-11T23:42:20-08:00",
+  "via": "both",
+  "quote": "Both tours are unavailable on: November 21 and December 12.",
+  "finding": "No hotel tours on Saturday, December 12; Tavily's copy of this page (23:49) still listed only November 21, so the live page was trusted.",
+  "flag": "alert",
+  "clashesWith": null,
+  "archive": "evidence/wingluke-tours.html",
+  "pinAt": [
+   -122.32262,
+   47.59828
+  ]
+ },
+ {
+  "id": "wl-visit-times",
+  "title": "Visitor's Guide: included with your ticket",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/visit",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "Wednesday—Sunday at 10:30 AM & 3:30 PM. Unavailable 11/21/26 and 12/12/26 due to museum events.",
+  "finding": "Sunday's last hotel tour starts at 3:30 pm; the museum closes at 5 pm.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wingluke-visit.html",
+  "pinAt": [
+   -122.32262,
+   47.59828
+  ]
+ },
+ {
+  "id": "wl-visit-daily",
+  "title": "Visitor's Guide: during your visit",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/visit",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "Our Historic Hotel Tours run daily.",
+  "finding": "The same page says tours run daily and Wednesday to Sunday; its tour-calendar link returned 404 tonight.",
+  "flag": "clash",
+  "clashesWith": "wl-visit-times",
+  "archive": "evidence/wingluke-visit.html",
+  "pinAt": null
+ },
+ {
+  "id": "wl-access-wheelchair",
+  "title": "Accessibility: wheelchairs",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/accessibility",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "guests can borrow a wheelchair with a 22” clearance at the front desk at the museum for the tour and your visit.",
+  "finding": "Grandpa can borrow a narrow wheelchair at the front desk for the tour; lifts reach all three floors.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wingluke-accessibility.html",
+  "pinAt": [
+   -122.32262,
+   47.59828
+  ]
+ },
+ {
+  "id": "wl-access-entrance",
+  "title": "Accessibility: drop-off and loading zones",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/accessibility",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "The entrance to the museum faces South King Street on the corner of South King Street and 8th Avenue.",
+  "finding": "The door is at the top (east) end of the block, at King and 8th, the highest point of the walk from the station.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wingluke-accessibility.html",
+  "pinAt": [
+   -122.32262,
+   47.59828
+  ]
+ },
+ {
+  "id": "wl-access-phone",
+  "title": "Accessibility: tour accommodations",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/accessibility",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "direct",
+  "quote": "CALL 206.623.5124 EXT 133",
+  "finding": "The accessibility page sends tour questions to extension 133; the tours page says call extension 202 on the day.",
+  "flag": "clash",
+  "clashesWith": "wl-tours",
+  "archive": "evidence/wingluke-accessibility.html",
+  "pinAt": null
+ },
+ {
+  "id": "wl-visit-transit",
+  "title": "Visitor's Guide: public transportation",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/visit",
+  "read": "2026-12-11T23:41:15-08:00",
+  "via": "both",
+  "quote": "The Link Light Rail Chinatown-International District station exits onto S King Street or S Jackson Street approximately 4 blocks west of the museum.",
+  "finding": "The museum gives the distance from the station but says nothing about the climb.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wingluke-visit.html",
+  "pinAt": null
+ },
+ {
+  "id": "wl-events",
+  "title": "Events",
+  "publisher": "Wing Luke Museum",
+  "url": "https://www.wingluke.org/events",
+  "read": "2026-12-11T23:49:44-08:00",
+  "via": "direct",
+  "quote": "2026 C-ID Santa",
+  "finding": "Saturday, December 12, noon to 3 pm, is a museum event day, which is why there are no tours that day; nothing is listed for Sunday.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wingluke-events.html",
+  "pinAt": null
+ },
+ {
+  "id": "st-idc",
+  "title": "International District/Chinatown Station",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/international-district-chinatown-station",
+  "read": "2026-12-11T23:41:38-08:00",
+  "via": "both",
+  "quote": "There are no alerts for this station.",
+  "finding": "Both Link platforms are listed as accessible and no lift alert is posted tonight; the page carries no date.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-idc-station.html",
+  "pinAt": [
+   -122.328005,
+   47.598321
+  ]
+ },
+ {
+  "id": "st-idc-streetcar",
+  "title": "International District/Chinatown Station: stops",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/international-district-chinatown-station",
+  "read": "2026-12-11T23:41:38-08:00",
+  "via": "both",
+  "quote": "5th & Jackson Stop # 1651 Accessible: No First Hill Streetcar",
+  "finding": "Sound Transit lists both First Hill Streetcar stops at 5th & Jackson (1651 and 1652) as not accessible.",
+  "flag": "clash",
+  "clashesWith": "sdot-streetcar-access",
+  "archive": "evidence/st-idc-station.html",
+  "pinAt": [
+   -122.326878,
+   47.599193
+  ]
+ },
+ {
+  "id": "st-alerts",
+  "title": "Sound Transit service alerts (live feed)",
+  "publisher": "Sound Transit",
+  "url": "https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json",
+  "read": "2026-12-11T23:41:13-08:00",
+  "via": "direct",
+  "quote": "King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage.",
+  "finding": "The only lift outage nearby is at King Street Station, west of the tracks, since Fri 6:59 pm; it is not on the walk into Chinatown.",
+  "flag": "alert",
+  "clashesWith": null,
+  "archive": "evidence/st-alerts-feed.json",
+  "pinAt": [
+   -122.329463,
+   47.59757
+  ]
+ },
+ {
+  "id": "st-idc-old-alert",
+  "title": "Elevator and Escalator upgrades at Int'l Dist/Chinatown Station (old copy)",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/service-alerts/elevator-escalator-upgrades-intl-dist-chinatown-station-3",
+  "read": "2026-12-11T23:41:39-08:00",
+  "via": "tavily",
+  "quote": "In effect: Nov. 23, 7:26 p.m.",
+  "finding": "Tavily's search index still held an old copy of the station page with a lift-and-escalator works alert, written before the 2 Line extension opened; that alert address now redirects to the general list, so the live page was trusted.",
+  "flag": "clash",
+  "clashesWith": "st-idc",
+  "archive": "evidence/tavily/q-idc-station.json",
+  "pinAt": null
+ },
+ {
+  "id": "st-level-path",
+  "title": "Your accessible path to the match",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/blog/platform/your-accessible-path-to-match",
+  "read": "2026-12-11T23:41:40-08:00",
+  "via": "both",
+  "quote": "This station offers a level, smooth pathway that avoids the steep grades and heaviest crowds you will find at Pioneer Square and Stadium stations.",
+  "finding": "\"Level\" describes the way west to the stadium (March 2026); the way east to the museum climbs about 17 m.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-blog-accessible-path.html",
+  "pinAt": null
+ },
+ {
+  "id": "sdot-streetcar-access",
+  "title": "Seattle Streetcar: Accessibility",
+  "publisher": "Seattle Department of Transportation",
+  "url": "https://www.seattle.gov/transportation/getting-around/transit/streetcar/accessibility",
+  "read": "2026-12-11T23:42:30-08:00",
+  "via": "both",
+  "quote": "The Seattle Streetcar is accessible and easy to board for all users.",
+  "finding": "The city says every streetcar stop has a high platform and a ramp at the press of a blue button; undated.",
+  "flag": "clash",
+  "clashesWith": "st-idc-streetcar",
+  "archive": "evidence/sdot-streetcar-accessibility.html",
+  "pinAt": null
+ },
+ {
+  "id": "sdot-fhl",
+  "title": "First Hill Line",
+  "publisher": "Seattle Department of Transportation",
+  "url": "https://www.seattle.gov/transportation/getting-around/transit/streetcar/first-hill-line",
+  "read": "2026-12-11T23:42:30-08:00",
+  "via": "both",
+  "quote": "18 – 25 minutes",
+  "finding": "Page updated April 12, 2023: on Sundays the streetcar runs 10 am to 8 pm, every 18 to 25 minutes.",
+  "flag": "clash",
+  "clashesWith": "sdot-blog-2026",
+  "archive": "evidence/sdot-first-hill-line.html",
+  "pinAt": [
+   -122.323357,
+   47.599201
+  ]
+ },
+ {
+  "id": "sdot-blog-2026",
+  "title": "Seattle streetcar ridership on the rise",
+  "publisher": "SDOT Blog",
+  "url": "https://sdotblog.seattle.gov/2026/05/28/streetcar-ridership/",
+  "read": "2026-12-11T23:42:20-08:00",
+  "via": "direct",
+  "quote": "Every 15 minutes on weekends and from 9 AM to 4 PM on weekdays",
+  "finding": "A May 2026 city post says every 15 minutes on weekends; the line page says 18 to 25 on Sundays; the streetcar home page says 10 to 15.",
+  "flag": "clash",
+  "clashesWith": "sdot-fhl",
+  "archive": "evidence/sdot-blog-streetcar-2026.html",
+  "pinAt": null
+ },
+ {
+  "id": "sdot-streetcar-home",
+  "title": "Seattle Streetcar",
+  "publisher": "Seattle Department of Transportation",
+  "url": "https://www.seattle.gov/transportation/getting-around/transit/streetcar",
+  "read": "2026-12-11T23:42:16-08:00",
+  "via": "direct",
+  "quote": "Streetcars run every 10-15 minutes.",
+  "finding": "A third frequency for the same line, with no day given.",
+  "flag": "clash",
+  "clashesWith": "sdot-fhl",
+  "archive": "evidence/sdot-streetcar.html",
+  "pinAt": null
+ },
+ {
+  "id": "sdot-sidewalks",
+  "title": "Sidewalk Repair Program",
+  "publisher": "Seattle Department of Transportation",
+  "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/maintenance-and-paving/sidewalk-repair-program",
+  "read": "2026-12-11T23:43:25-08:00",
+  "via": "both",
+  "quote": "the Seattle Municipal Code requires that adjacent property owners keep their sidewalks in good repair and safe for public travel.",
+  "finding": "The sidewalks on S King Street between the station and the museum are each shop's or owner's job; no one offers help along them.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/sdot-sidewalk-repair.html",
+  "pinAt": [
+   -122.3255,
+   47.59827
+  ]
+ },
+ {
+  "id": "parks-hing-hay",
+  "title": "Hing Hay Park",
+  "publisher": "Seattle Parks and Recreation",
+  "url": "https://www.seattle.gov/parks/allparks/hing-hay-park",
+  "read": "2026-12-11T23:47:16-08:00",
+  "via": "direct",
+  "quote": "Terrace-like stairs lead down from the Maynard Street side of the park",
+  "finding": "The halfway park has seating and cafe tables (open 6 am to 10 pm), but stairs on the Maynard side; a step-free way in is not stated.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/parks-hing-hay.html",
+  "pinAt": [
+   -122.326022,
+   47.598553
+  ]
+ },
+ {
+  "id": "usgs-elev",
+  "title": "Elevation Point Query Service (3DEP, 1 m)",
+  "publisher": "U.S. Geological Survey",
+  "url": "https://epqs.nationalmap.gov/v1/json",
+  "read": "2026-12-11T23:46:36-08:00",
+  "via": "direct",
+  "quote": "\"value\":\"31.004388809\"",
+  "finding": "Ground rises from 14.1 m at the station's King Street entrance to 31.0 m at the museum door: 17 m over 461 m, steepest sampled 40 m about 5.7 percent.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/usgs-epqs-elevations.json",
+  "pinAt": [
+   -122.32262,
+   47.59828
+  ]
+ },
+ {
+  "id": "osm-stops",
+  "title": "OpenStreetMap: 5th & Jackson streetcar stops",
+  "publisher": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/node/3404819553",
+  "read": "2026-12-11T23:44:03-08:00",
+  "via": "direct",
+  "quote": "wheelchair=yes",
+  "finding": "OSM marks the 5th & Jackson streetcar stops wheelchair=yes and maps no lift at the Link station; neither is surveyed by us.",
+  "flag": "clash",
+  "clashesWith": "st-idc-streetcar",
+  "archive": "osm.json",
+  "pinAt": [
+   -122.326809,
+   47.599226
+  ]
+ },
+ {
+  "id": "st-beacon-hill",
+  "title": "Beacon Hill Station",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/beacon-hill-station",
+  "read": "2026-12-11T23:49:00-08:00",
+  "via": "direct",
+  "quote": "No Sound Transit parking is available at this station.",
+  "finding": "Origin side: no alerts tonight, both platforms listed accessible, no parking, no restrooms; the page does not describe its lifts.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-beacon-hill-station.html",
+  "pinAt": null
+ }
+]

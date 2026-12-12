@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+node_modules/
+tasks/_probe/
+tasks/logs/
+*.pyc
+.DS_Store
+app/data/tiles/

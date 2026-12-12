@@ -1,0 +1,1093 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head id="Head1">
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KJKSCVK');</script>
+    <!-- End Google Tag Manager -->
+
+    <title>
+	WSDOT - Ferries - Seattle Ferry Terminal
+</title><meta http-equiv="X-UA-Compatible" content="IE=Edge" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="robots" content="index" />
+    <!-- 2018.06.27 - Dong Tran - Apply https (replaced http:// by //) -->
+    <link media="screen" rel="Stylesheet" href="https://www.wsdot.wa.gov/media/styles/styles.css" /><link media="print" rel="Stylesheet" href="https://www.wsdot.wa.gov/media/styles/print.css" /><link rel="stylesheet" type="text/css" media="print" href="media/styles/vesselwatch.css" /><link rel="stylesheet" href="//fonts.googleapis.com/css?family=Lato:400italic,700italic,900italic,400,700,900" /><link rel="shortcut icon" href="https://wsdot.wa.gov/sites/default/files/favicon.ico" />
+    <script type="text/javascript" src="//serverapi.arcgisonline.com/jsapi/arcgis/?v=2.0compact"></script>
+    <script src="js/jquery-1.7.2.min.js"></script>
+    <script src="js/lightbox.js"></script>
+    <link rel="stylesheet" type="text/css" href="//serverapi.arcgisonline.com/jsapi/arcgis/2.0/js/dojo/dijit/themes/tundra/tundra.css" />
+    <link href="css/lightbox.css" rel="stylesheet" />
+    
+    <style type="text/css">
+        @media only screen and (max-device-width : 768px) {
+            #vslwatchviewsddcontainer {
+                display: none !important;
+            }
+
+            #termviewsddcontainer {
+                display: inline !important;
+                padding-left: 16px;
+            }
+
+                #termviewsddcontainer select {
+                    margin-bottom: 8px;
+                    font-size: 1.0em;
+                }
+        }
+
+        @media only screen and (max-device-width : 768px) and (max-width : 320px) {
+            #termviewsddcontainer select {
+                margin-top: 10px;
+            }
+        }
+    </style>
+    <script type="text/javascript" src="TerminalDetail.js?v=9"></script>
+    <script type="text/javascript">
+        terminalID = '7';
+        $(document).ready(function () {
+
+            if (terminalID == 7) {
+                $("#divTermStatusCondition").show();
+                //$("#divTermStatusCondition").css({ 'display': 'block'});
+
+                var today = new Date();
+                var lastday = new Date("1/21/2020");
+                if (today <= lastday)
+                    $("#divTermStatusNews").show();
+                else
+                    $("#divTermStatusNews").hide();
+
+            }
+            else {
+
+                $("#divTermStatusCondition").hide();
+                $("#divTermStatusNews").hide();
+                //$("#divTermStatusCondition").css({ 'display': 'none'});
+            }
+
+        });
+
+    </script>
+    <style type="text/css">
+        .leftcolumn .contentbox {
+            width: 598px;
+        }
+
+        #realtimecontent td {
+            padding: 4px;
+        }
+
+        #tclegend {
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+            #tclegend li {
+                list-style: none !important;
+                background-image: none !important;
+                padding: 0 !important;
+                display: inline;
+                float: left;
+                margin-right: 16px;
+                margin-bottom: 10px;
+            }
+
+                #tclegend li:first-child {
+                    margin-left: 0px;
+                }
+
+                #tclegend li div {
+                    margin-right: 4px;
+                    float: left;
+                    width: 20px;
+                    height: 20px;
+                }
+    </style>
+
+    <script type="text/javascript" src="api.js"></script>
+    <meta name="title" content="Washington State Ferries Homepage" /><meta name="description" /><meta name="keywords" /><meta name="subjects" content="Ferries" />
+        <script type="text/javascript" src="//www.wsdot.wa.gov/media/scripts/analytics.js"></script>     
+    
+    <!-- 2015.09.22 - Dong Tran - Apply Google tag services -->
+    <!-- /90447967/WSDOT:desktop:ferries:728x90  -->
+    <!-- 2021.07.21 - Replace '/90447967/WSDOT:' with '/22447621233/WSDOT:'  -->
+    <script type='text/javascript'>
+            var googletag = googletag || {};
+            googletag.cmd = googletag.cmd || [];
+            (function () {
+                var gads = document.createElement('script');
+                gads.async = true;
+                gads.type = 'text/javascript';
+                var useSSL = 'https:' == document.location.protocol;
+                gads.src = (useSSL ? 'https:' : 'http:') +
+                    '//www.googletagservices.com/tag/js/gpt.js';
+                var node = document.getElementsByTagName('script')[0];
+                node.parentNode.insertBefore(gads, node);
+            })();
+            googletag.cmd.push(function () {
+                googletag.defineSlot('/22447621233/WSDOT:desktop:ferries:728x90', [728, 90], 'div-gpt-ad-1441075619928-0').addService(googletag.pubads());
+                googletag.pubads().enableSingleRequest();
+                googletag.enableServices();
+            });
+    </script>
+<meta name="title" content="WSDOT - Ferries - Seattle Ferry Terminal" /><meta http-equiv="content-language" content="en-us" /></head>
+
+<!-- 2016.02.12 - Dong Tran - Apply Google tag services 
+     This script will allow a software called “crazy egg” to provide us with heat map reports to let us better define how people are using the site.
+-->
+<script type="text/javascript">
+    setTimeout(function () {
+        var a = document.createElement("script");
+        var b = document.getElementsByTagName("script")[0];
+        a.src = document.location.protocol + "//script.crazyegg.com/pages/scripts/0032/9349.js?" + Math.floor(new Date().getTime() / 3600000);
+        a.async = true; a.type = "text/javascript"; b.parentNode.insertBefore(a, b)
+    }, 1);
+</script>
+
+
+<body >
+    
+    
+    
+    
+    
+    
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJKSCVK"
+            height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <form method="post" action="./terminaldetail.aspx?terminalid=7" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="aeZ+prylgYXDRDbAVMBoBbR6qFH9vjItvXEYMZPJpIIe7pQ1UvdEJ7hRGtDRkTLg2MpeqGJuEtN7xS1pv6g9Z6R6+OTbJPNdPt/3pIBsF8o=" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="F6967A3C" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="sIYatbEkjYNfILvDs29UX2QaaDdHjEvrLoL4+Xnz6cQ086xSVbPyK4W432LGj9HG+x1ut05sqcl3hf976u9yeGonkle9h6aOImGC/aRhyx6uhvVYeMbKs+gDv074WSg+ceKdzaOT3/l+P0rLskfbismzjqRmp6KH6HpnnfWdz7cew454T6oQ57wXtsxPhSL4fLQdXCy9WTne4rhRTozXaLNn/QfMhkgk+4lzMPKqfEnq4ia5IeOTIBoqaZ9mnbtI7vIEggLVXUPFYuz9xtR8ig24Oeg+aAU8hqbZIknw0C7frRNrgFavR+Olowp6dybA4HhLt/lioJ8JyAvY+AAFfns1TWw0PSQdm7SZVO0XH54cdfJV3lzDcH7YJvLb25BkTCl3SkMNc7iw8t7pXp4XkIvtI6o7hHuOdOSJwE1pZYJjjTp2K5PN1OHmEql54sBLGooTi73ZF10Rev51a9CJHMNd2IvwMpw4kHGOmrtX4wfdD+yR5m7H5+OFVK+NG4DlKXcWmBA/Oas8EUb/YFwIFSrWv2GRRQ6VsNZf7j2ngbkXUdzL2funtBD4ebMXwHc8VASfoJb134hr0HML1kEcl6iJ5ubvMY2pBWc1bnpQWVf7bLqH/EQ5nx7YtBdqTAZCNxwsM5h+2ZAWmTwzcMO7XV0tdszixX7rU3uqPAAQ/1NTtrpuYMOXHmhejlPt/cShL7uySKr4tzjNpcu9NYg6YlyF1mZIyN6srDic2x2RhZuSOdLdvPlO6YXLra2ChNyf0mFse5Sfut/pYSmw/MB9ZASb66KtU7RegueCrppk3CK8oZLAJYg5bt7K9wZdnlWyPd8Wz244I0EF8in3k52NmOz6OTAvCXVNDwjGgLU9GVG2TR9kOWWjSCemTmkgQpY4WdY2eL+qlNVgWhHjB7Fre32ekyrY2o1kEvvwrUw++yGvgOWmmjZ3sqfNPCYHfF5YBKiIWyosquKMruj9XZR98VLPY/AF+DqL+/tB+w6ry4A=" />
+</div>
+        <a href="#skipnav" class="skip">Skip Top Navigation</a> <a href="#skiptocontent" class="skip">Skip to Content</a> <a name="top"></a>
+        <div id="header">
+            <div class="topban">
+                <ul class="topnav">
+                    <li>
+                        <span id="lblSolutionEnvironmentDisplay" style="color: White;"></span></li>
+                    <li><a href="https://www.wsdot.wa.gov/">WSDOT Home</a></li>
+                    <li><a href="https://www.wsdot.wa.gov/contact/">Contact Us</a></li>
+                    <li><a href="https://www.wsdot.wa.gov/goodtogo/">Good To Go!</a></li>
+                    <li><a href="https://www.wsdot.wa.gov/employment/">Employment</a></li>
+                    <li class="first"><a href="https://www.wsdot.wa.gov/news/">News</a></li>
+                </ul>
+            </div>
+            <div class="logo">
+                <h1><a href="https://www.wsdot.wa.gov">WSDOT</a></h1>
+                <div class="emailupdates"><a href="https://wsdot.wa.gov/Ferries/RouteAlerts/" onclick="window.open('https://wsdot.wa.gov/Ferries/RouteAlerts/','Popup','width=780,height=780,toolbar=no,scrollbars=yes,resizable=yes'); return false" title="Sign up for email/text updates">Email/Text Updates</a></div>
+            </div>
+            <div class="mainban">
+                <div class="mainnav">
+                    <ul>
+                        <li><a href="https://wsdot.wa.gov/traffic/" title="Statewide Traveler Information">Traffic &amp; Cameras</a></li>
+                        <li><a href="https://www.wsdot.wa.gov/projects/" title="Highway, Ferry and Rail Construction Projects">Projects</a></li>
+                        <li><a href="https://www.wsdot.wa.gov/business/" title="Information on Doing Business with WSDOT">Business</a></li>
+                        <li><a href="https://www.wsdot.wa.gov/environment/" title="What does WSDOT do for the environment?">Environment</a></li>
+                        <li><a href="https://www.wsdot.wa.gov/mapsdata.htm" title="Maps, Publications and Transportation Data">Maps &amp; Data</a></li>
+                    </ul>
+                    <div class="search">
+                        <input type="text" name="q" id="query-field" class="search-text" />
+                        <input type="submit" name="ctl00$btnSearch" value="Search" id="btnSearch" class="searchButton" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="divbreadcrumbs" class="breadcrumbs">You are Here: <a href="https://wsdot.com">Home</a> &gt; <a href="/ferries">Ferries</a> &gt; <a href="https://wsdot.com/ferries/terminals/">Ferries and Terminals</a> &gt; <a href="/ferries/vesselwatch">Real-time Map</a> &gt; <a href="/ferries/vesselwatch/terminaldetail.aspx?terminalid=7">Seattle Terminal</a></div>
+        
+        <div id="wrapper">
+            <!--PAGEWATCH CODE=""-->
+            <div id="LeftNavColumn" class="leftnav">
+                <!-- Begin: Left navigation box -->
+                <style type="text/css">
+        .labelLayer {font-size: 1.2em; height: 17px; display: block; padding-left: 15px; padding-bottom: 2px; text-indent: -15px; cursor: hand; vertical-align:top;}
+        .disabled {color: #cac8bb}
+        .inputLayer {width: 13px; padding: 0; margin:0; position: relative; top: 2px;}
+        .vslLstRow{padding-left:3px; padding-right:3px; padding-top:1px; padding-bottom:3px;}        
+        .vslLstRow:hover{background-color:#eeeeee;} 
+        .OOSvslLstRow{width:766px;}   
+        .INSvslLstRow{width:inherit;}
+         /* below style added to over ride hover color for header row in vessel list */           
+        .vslLstHeaderRow{width:770px;}
+        .vslLstHeaderRow:hover{background-color:transparent;}
+           
+        .vslLstRowAlt{padding-left:3px; padding-right:3px; padding-top:1px; padding-bottom:3px; width:100%; background-color:#f5f5f5;}         
+        .vslLstRowAlt:hover{background-color:#eeeeee;} 
+        
+        .OOSvesselListDiv{background-color:#f5f5f5; border:solid 1px #979797; margin-top:7px; padding-bottom:4px; width:772px;}
+        #OOSPanel{padding:0px; width:100%;}
+        .OOSHeader{font-size:1.3em; color:#494949; font-weight:bold; margin-bottom:4px; padding:4px; border-bottom:solid 1px #979797;}
+
+        #CMContainier{background-color:#f5f5f5; border:solid 1px #979797; margin-bottom: 10px; padding-bottom:4px; width:99%;}
+        #CMMessage{padding:5px; width:100%; color:#b71f1f;}
+        #CMHeader{font-size:1.3em; color:#b71f1f; font-weight:bold; margin-bottom:4px; padding:4px; border-bottom:solid 1px #979797;}
+        
+        .vslLstLabel{float:left; margin-right: 2px; width:24px; font-size:.85em;}
+        .vslLstLabelImg{z-index: 1; left: 0px; top: 2px; position: relative; font-size:.85em;}
+        .vslLstDate{float:right; width:70px; text-align: right; font-size:.85em; color: #9a9a9a;}    
+        .vslLstPos{float:right; margin-right: 2px; width: 25px; text-align:center; font-weight:bold; color:#979797; font-size:.85em;} 
+        .vslLstRoute{float:right; margin-right: 2px; width:60px; text-align: right; font-size:.85em;} 
+        .vslLstAterm{float:right; margin-right: 3px; width:110px; text-align: left; padding-left:5px; font-size:.85em;}  
+        .vslLstLastdock{float:right; margin-right: 2px; width:110px; text-align: right; font-size:.85em;}  
+        .vslLstSpeed{float:right; margin-right: 5px; width:30px; text-align: right; font-size:.85em;}
+        .vslLstDepart{float:right; margin-right: 5px; width:50px; text-align: center; font-size:.85em;}  
+        .vslLstSchedDepart{float:right; margin-right: 5px; width:50px; text-align: center; font-size:.85em;}
+        .vslLstETA{float:right; margin-right: 5px; width:50px; text-align: center; font-size:.85em;}  
+        .vslListVesselIcon{float: right; width: 24px; height: 15px; margin-left: 5px; background-repeat:no-repeat; background-position:center center; font-size:.85em;}
+        
+        .vslLegendRow{margin-bottom: 3px; font-size:1.2em;}
+        .vslLegendDesc{padding:2px; width: 120px; padding-left:4px;}
+        .vslLegendString{padding:2px; width: 16px; padding-left:2px; vertical-align: top; width: 16px;}
+        .vslLegendIcon{margin-bottom: 3px; padding:2px; margin-right: 2px; background-repeat:no-repeat; background-position:-3px -3px; width: 16px;}
+
+        .popTitle{color: #919191; font-family:Verdana; font-weight:bold;}
+        .popTitle img{left: 0px; top: 3px; float: right; position: relative;}
+        .popTitle div{float: right; padding-top: 2px; font-size:.8em; font-weight:normal; padding-right: 2px; font-family:Verdana;}
+        #vslPopContainer{color: #919191; line-height:15px; font-size: 11px; padding:1px; font-family:Verdana;}
+        .vslPopModRow{background-color:#f8f8f8;}
+        .vslPopLat{color: #919191;}
+        .vslPopLon{color: #919191;}
+        #vslPopContainer div div{margin-left: 1px; float: right;}   
+        
+        /* modify sprite CSS */
+        .infowindow .sprite { background-image:url(images/infowindow.png); width:1000px; height:1000px; _background-image:none; _filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(enabled='true', sizingMethod='crop', src='images/infowindow.png'); }
+        .tundra .infowindow .sprite { background-image:url(images/infowindow.png); width:1000px; height:1000px; _background-image:none; _filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(enabled='true', sizingMethod='crop', src='images/infowindow.png'); }
+        .nihilo .infowindow .sprite { background-image:url(images/infowindow.png); width:1000px; height:1000px; _background-image:none; _filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(enabled='true', sizingMethod='crop', src='images/infowindow.png'); }
+        .soria .infowindow .sprite { background-image:url(images/infowindow.png); width:1000px; height:1000px; _background-image:none; _filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(enabled='true', sizingMethod='crop', src='images/infowindow.png'); }         
+    
+        /* styles added for terminals */
+        a.infolink {font-weight:bold; text-decoration:underline; font-style:normal; cursor:pointer;}
+        a.infolink:hover {text-decoration: none;}
+        a.infolinkactive {font-weight: bold; text-decoration: none; font-style: italic; cursor: pointer;}
+        div.infolayer {display: none;}
+        div.infolayeractive {display: inline;}  
+        
+        /* It turns out this style has to be overridden in order for the x button to show up in the esri infowindow */
+        .hide {display: inline;}                    
+    </style>
+                <!-- Begin: Left navigation box -->
+                
+    <div id="LeftNavContentPlaceHolderTop_pnlCamColumn">
+	
+        <div class="leftnavbox">
+            <div id="cameraContent" style="padding-top: 0px; margin-top: 20px;">
+            </div>
+        </div>
+    
+</div>
+
+    <div class="leftnavbox">
+        <h4 class="header greyBg">
+            <a href="Terminals.aspx">Terminals</a></h4>
+
+
+        <div class="content">
+            
+                    <ul>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl01$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_0" value="1" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_0" href="TerminalDetail.aspx?terminalid=1">Anacortes</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_0" href="TerminalDetail.aspx?terminalid=1"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_0" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl02$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_1" value="3" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_1" href="TerminalDetail.aspx?terminalid=3">Bainbridge Island</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_1" href="TerminalDetail.aspx?terminalid=3"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_1" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl03$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_2" value="4" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_2" href="TerminalDetail.aspx?terminalid=4">Bremerton</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_2" href="TerminalDetail.aspx?terminalid=4"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_2" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl04$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_3" value="5" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_3" href="TerminalDetail.aspx?terminalid=5">Clinton</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_3" href="TerminalDetail.aspx?terminalid=5"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_3" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl05$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_4" value="11" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_4" href="TerminalDetail.aspx?terminalid=11">Coupeville </a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_4" href="TerminalDetail.aspx?terminalid=11"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_4" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl06$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_5" value="8" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_5" href="TerminalDetail.aspx?terminalid=8">Edmonds</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_5" href="TerminalDetail.aspx?terminalid=8"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_5" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl07$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_6" value="9" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_6" href="TerminalDetail.aspx?terminalid=9">Fauntleroy</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_6" href="TerminalDetail.aspx?terminalid=9"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_6" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl08$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_7" value="10" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_7" href="TerminalDetail.aspx?terminalid=10">Friday Harbor</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_7" href="TerminalDetail.aspx?terminalid=10"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_7" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl09$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_8" value="12" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_8" href="TerminalDetail.aspx?terminalid=12">Kingston</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_8" href="TerminalDetail.aspx?terminalid=12"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_8" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl10$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_9" value="13" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_9" href="TerminalDetail.aspx?terminalid=13">Lopez Island</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_9" href="TerminalDetail.aspx?terminalid=13"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_9" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl11$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_10" value="14" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_10" href="TerminalDetail.aspx?terminalid=14">Mukilteo</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_10" href="TerminalDetail.aspx?terminalid=14"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_10" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl12$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_11" value="15" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_11" href="TerminalDetail.aspx?terminalid=15">Orcas Island</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_11" href="TerminalDetail.aspx?terminalid=15"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_11" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl13$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_12" value="16" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_12" href="TerminalDetail.aspx?terminalid=16">Point Defiance</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_12" href="TerminalDetail.aspx?terminalid=16"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_12" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl14$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_13" value="17" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_13" href="TerminalDetail.aspx?terminalid=17">Port Townsend</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_13" href="TerminalDetail.aspx?terminalid=17"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_13" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl15$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_14" value="7" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_14" href="TerminalDetail.aspx?terminalid=7" style="font-style:italic;">Seattle</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_14" href="TerminalDetail.aspx?terminalid=7"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_14" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl16$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_15" value="18" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_15" href="TerminalDetail.aspx?terminalid=18">Shaw Island</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_15" href="TerminalDetail.aspx?terminalid=18"></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl17$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_16" value="19" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_16" href="TerminalDetail.aspx?terminalid=19">Sidney B.C.</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_16" href="TerminalDetail.aspx?terminalid=19"></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl18$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_17" value="20" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_17" href="TerminalDetail.aspx?terminalid=20">Southworth</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_17" href="TerminalDetail.aspx?terminalid=20"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_17" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl19$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_18" value="21" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_18" href="TerminalDetail.aspx?terminalid=21">Tahlequah</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_18" href="TerminalDetail.aspx?terminalid=21"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_18" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    <input type="hidden" name="ctl00$LeftNavContentPlaceHolderTop$rprTermNav$ctl20$hfTerminalID" id="LeftNavContentPlaceHolderTop_rprTermNav_hfTerminalID_19" value="22" />
+                    <li>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTerm_19" href="TerminalDetail.aspx?terminalid=22">Vashon Island</a>
+                        <a id="LeftNavContentPlaceHolderTop_rprTermNav_hylTermImg_19" href="TerminalDetail.aspx?terminalid=22"><img id="LeftNavContentPlaceHolderTop_rprTermNav_imgCam_19" src="Images/camera_square.png" style="height:12px;width:12px;" /></a>
+                    </li>
+                
+                    </ul>
+                
+        </div>
+    </div>
+
+                <!-- End: Left navigation box -->
+                <!-- Begin: Left navigation box -->
+                <div class="leftnavbox" id="WSFMostRequested" style="display: inline;">
+                    <h4 class="header greyBg">Ferries and Terminals</h4>
+                    <div class="content">
+                        <ul>
+                            <li><a href="https://www.wsdot.wa.gov/ferries/schedule/bulletin.aspx">Travel alerts</a></li>
+                            <li><a href="https://www.wsdot.wa.gov/ferries/vesselwatch/terminals.aspx ">Loading cameras by terminal</a></li>
+                            <li><a href="https://wsdot.wa.gov/ferries/terminals/our-fleet/">About our fleet</a></li>
+                            <li><a href="https://www.wsdot.com/ferries/vesselwatch/">Real-time map</a></li>
+                            <li><a href="https://wsdot.wa.gov/ferries/terminals/other-ferries/">Other ferry systems</a></li>
+
+                        </ul>
+                        
+                    </div>
+                </div>
+                <!-- End: Left navigation box -->
+                <!-- Begin: Left navigation box -->
+                
+                
+                <!-- End: Left navigation box -->
+            </div>
+            <div id="main">
+                
+                
+                <div id="refreshRateTool" style="float: right; font-size: 1em; line-height: 15px; text-align: right; width: 300px;">
+                    <div style="float: right; font-size: 1.2em; line-height: 15px; text-align: right;" id="mapTimeStamp"></div>
+                    <div style='float: right; font-size: 1em; width: 100%;' id="notmapTimeStamp">
+                        
+                        <span class="refreshratelabel">Refresh <span id="ratelabel">Rate:</span></span>
+                        <select id="ddlist_r" onchange="refreshChange(this.selectedIndex,true);" style="margin-top: 1px; font-size: 1em; text-decoration: none; vertical-align: middle; height: 17px;">
+                            <option value='{"layerRefreshList":[{"myFunction":"refreshVessels","myRefreshRate":86400000},{"myFunction":"refreshTerminals","myRefreshRate":86400000},{"myFunction":"refreshCameras","myRefreshRate":86400000}]}'>Never</option>
+                            <option value='{"layerRefreshList":[{"myFunction":"refreshVessels","myRefreshRate":600000},{"myFunction":"refreshTerminals","myRefreshRate":600000},{"myFunction":"refreshCameras","myRefreshRate":600000}]}'>10 min</option>
+                            <option value='{"layerRefreshList":[{"myFunction":"refreshVessels","myRefreshRate":300000},{"myFunction":"refreshTerminals","myRefreshRate":300000},{"myFunction":"refreshCameras","myRefreshRate":300000}]}'>5 min</option>
+                            <option value='{"layerRefreshList":[{"myFunction":"refreshVessels","myRefreshRate":120000},{"myFunction":"refreshTerminals","myRefreshRate":120000},{"myFunction":"refreshCameras","myRefreshRate":300000}]}'>2 min</option>
+                            <option value='{"layerRefreshList":[{"myFunction":"refreshVessels","myRefreshRate":60000},{"myFunction":"refreshTerminals","myRefreshRate":60000},{"myFunction":"refreshCameras","myRefreshRate":300000}]}'>1 min</option>
+                            <option value='{"layerRefreshList":[{"myFunction":"refreshVessels","myRefreshRate":30000},{"myFunction":"refreshTerminals","myRefreshRate":30000},{"myFunction":"refreshCameras","myRefreshRate":300000}]}'>30 sec</option>
+                            <option value='{"layerRefreshList":[{"myFunction":"refreshVessels","myRefreshRate":15000},{"myFunction":"refreshTerminals","myRefreshRate":15000},{"myFunction":"refreshCameras","myRefreshRate":300000}]}' selected="selected">15 sec</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="PageHeaderDiv">
+                    <h2 id="PageHeader" class="header" style="height: 35px; margin-bottom: 0px;">Seattle<span id="termandcameraverbiage"> Terminal and Cameras</span></h2>
+                    <div id="vslwatchviewsddcontainer" style="display: none;">
+                        <select id="selVslwatchViews" onchange="mobileChangeVWView(this.selectedIndex);">
+                            <option value="anasjsid">Ana. / San Juan / Sidney</option>
+                            <option value="sji">San Juan Inter-Island</option>
+                            <option value="ptkey">P. Townsend / Coup.</option>
+                            <option value="mukcl">Mukilteo / Clinton</option>
+                            <option value="edking">Edmonds / Kingston</option>
+                            <option value="seabi">Seattle / Bainbridge</option>
+                            <option value="sea" selected>Seattle</option>
+                            <option value="fvs">Faunt. / Vashon / South.</option>
+                            <option value="ptdtal">Pt. Defiance / Tahlequah</option>
+                        </select>
+                    </div>
+                    <div id="termviewsddcontainer" style="display: none;">
+                        <select name="ctl00$ddlSelectTerminals" id="ddlSelectTerminals" onchange="mobileChangeTermView(this.selectedIndex);">
+	<option value="1">Anacortes</option>
+	<option value="3">Bainbridge Island</option>
+	<option value="4">Bremerton</option>
+	<option value="5">Clinton</option>
+	<option value="11">Coupeville </option>
+	<option value="8">Edmonds</option>
+	<option value="9">Fauntleroy</option>
+	<option value="10">Friday Harbor</option>
+	<option value="12">Kingston</option>
+	<option value="13">Lopez Island</option>
+	<option value="14">Mukilteo</option>
+	<option value="15">Orcas Island</option>
+	<option value="16">Point Defiance</option>
+	<option value="17">Port Townsend</option>
+	<option selected="selected" value="7">Seattle</option>
+	<option value="18">Shaw Island</option>
+	<option value="19">Sidney B.C.</option>
+	<option value="20">Southworth</option>
+	<option value="21">Tahlequah</option>
+	<option value="22">Vashon Island</option>
+
+</select>
+                    </div>
+                </div>
+                <!--Start Right Column Content -->
+                <div id="RightContentColumn" class="rightcolumn" style="clear: both; padding-right: 5px; margin-top: 0;">
+
+                    
+    <div id="RightContentPlaceHolder_pnlLocation">
+	
+        <div class="leftnavbox">
+            <h4 class="header greyBg" style="margin-top: 3px;">Location</h4>
+            <p>
+                <span id="RightContentPlaceHolder_lblAddressLineOne">801 Alaskan Way Pier 52</span>
+                <span id="RightContentPlaceHolder_lblAddressLineTwo"></span><br />
+                <span id="RightContentPlaceHolder_lblCity">Seattle</span>,
+                <span id="RightContentPlaceHolder_lblState">WA</span>
+                <span id="RightContentPlaceHolder_lblZipCode">98104</span>
+            </p>
+            <ul>
+                <li><a href="#directions">Directions</a></li>
+                <li id="RightContentPlaceHolder_liMapLink">
+                    <a id="RightContentPlaceHolder_hylMapLink" href="https://www.google.com/maps/place/Seattle+Ferry+Terminal,+Seattle,+WA+98104/@47.6024947,-122.3379935,17z/data=!3m1!4b1!4m2!3m1!1s0x54906aafeb00215f:0xa65ee9f3967fdb4e%0d%0a%0d%0a&lt;/p>" target="_blank">Map Link</a></li>
+                <li id="RightContentPlaceHolder_liChamberOfCommerce">
+                    <a id="RightContentPlaceHolder_hylChamberOfCommerce" href="http://seattlechamber.com" target="_blank">Chamber of Commerce</a></li>
+            </ul>
+            <br />
+        </div>
+    
+</div>
+    <div id="RightContentPlaceHolder_pnlImpLinks">
+	
+        <div class="leftnavbox">
+            <h4 class="header greyBg">Important Links</h4>
+            <ul>
+                <li><a href="Default.aspx" id="RightContentPlaceHolder_aVesselWatchLink">Real-time Map</a></li>
+                
+                <li><a href="https://www.wsdot.wa.gov/ferries/schedule" id="RightContentPlaceHolder_a1">Best Travel Times</a></li>
+                <li><a href="#bulletin">Ferry Alert Bulletins</a></li>
+                
+                <li><a href="#security">Security</a></li>
+                <li><a href="#fac">FAC</a></li>
+                <li><a href="#transportation">Tourist Information</a></li>
+                <li><a href="#features">Terminal Features</a></li>
+                <li><a href="#adainfo">ADA Info</a></li>
+                <li><a href="#farediscounts">Fare Discounts</a></li>
+                
+                <li><a href="#transit">Transit</a></li>
+                <li><a href="#construction">Construction</a></li>
+                <li><a href="#lostandfound">Lost &amp; Found</a></li>
+                <li><a href="#additionalinfo">Additional Info</a></li>
+                <p>
+                    <a class="twitter" href="http://twitter.com/wsferries/">Twitter</a>
+                </p>
+            </ul>
+            <br />
+        </div>
+    
+</div>
+
+                </div>
+                <!--End Right Column Content -->
+                <div id="leftcolumn" class="leftcolumn" style="padding-top: 0px; margin-top: 0px;">
+                    
+    <div id="terminaldetail">
+        <a href="#" id="top"></a>
+        <div id="divTermStatusCondition"  class="contentbox">
+
+
+            <p style="margin-left:10px;">Colman Dock, the Seattle ferry terminal, is located on the Seattle Waterfront at Pier 52. This is where you access Washington State Ferries to Bainbridge Island and Bremerton. The <a href="https://wsdot.wa.gov/construction-planning/search-projects/ferries-seattle-multimodal-terminal-colman-dock-project" target="_blank">Colman Dock Project</a> completed major new elements in summer 2023, including the entry building along Alaskan Way and the elevated pedestrian connector for ticketing and terminal building access. Additional and final improvements will be completed in 2024—including removal of the temporary walkway. Please be alert to final construction activities while entering and exiting Colman Dock. </p>
+        </div>
+        <div id="divTermStatusNews" class="contentbox" style="margin-bottom: 3px;">
+            <h4 class="header blueBg" style="color: #494949;">Project News</h4>
+            <p style="margin-left:10px;"><b>Temporary schedule for two weeks:</b> All trips between the Seattle terminal, Bainbridge Island, and Bremerton will follow a temporary sailing schedule beginning on Saturday, Jan. 4 through Jan. 20, 2020. Find out more about the <a href="https://www.wsdot.wa.gov/projects/ferries/colmanmultimodalterminal/what-to-expect-during-construction" target="_blank">temporary sailing schedule</a> and ways to plan ahead.</p>
+
+        </div>
+        <div id="cphPageTemplate_pnlTerminalConditions">
+	
+            <input name="ctl00$cphPageTemplate$hdnvrsLink" type="hidden" id="cphPageTemplate_hdnvrsLink" value="https://secureapps.wsdot.wa.gov/Ferries/Reservations/Vehicle/SailingSchedule.aspx?VRSTermId=7" />
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <a href="#" id="terminalconditions"></a>
+                <h4 class="header blueBg" style="color: #494949;">Terminal Status</h4>
+                <div class="emailupdates"><a href="mailto:WSFRealTimeFeedback@wsdot.wa.gov?subject=Real-Time Terminal Conditions Page">Provide Feedback</a></div>
+                <div class="content" style="font-size: 1.1em;">
+                    <p>
+                        <span id="cphPageTemplate_spTermStatusFaresCollected">
+                            <strong>Approximate Vehicle Spaces Available in Holding Area</strong><br /><em>Note: Vehicles in line that have not been processed through a tollbooth are not counted here.</em>
+                            <em>Please <a href="cameradetail.aspx?terminalid=7" id="cphPageTemplate_ViewCamerasLnk" style="font-weight: bold;">view cameras</a> for vehicles queued outside the tollbooths, which will subtract from the listed available space.</em>
+                        </span>
+                        
+                        <div id="realtimecontent" style="font-size: 1.2em;"></div>
+                        <div>
+                            <p id="tclegendheader"><strong>Space Availability Legend</strong></p>
+                            <ul id="tclegend">
+                                <li>
+                                    <div style="background-color: #00FF00;"></div>
+                                    60%-100%</li>
+                                <li>
+                                    <div style="background-color: #FFFF00;"></div>
+                                    10%-60%</li>
+                                <li>
+                                    <div style="background-color: #FF0000;"></div>
+                                    &lt; 10%</li>
+                                <li>
+                                    <div style="background-color: #888888;"></div>
+                                    Cancelled / Unavailable</li>
+                            </ul>
+                        </div>
+                    </p>
+                </div>
+            </div>
+        
+</div>
+        
+
+        <div id="cphPageTemplate_pnlBulletin">
+	
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <a href="#" id="bulletin"></a>
+                <h4 class="header blueBg clearmobileheader" style="color: #494949;">Ferry Alert Bulletins</h4>
+                <div class="content">
+                    <p id="bulletinContent"></p>
+                </div>
+            </div>
+            <p><a href="#top">Top</a></p>
+            <br />
+        
+</div>
+
+        
+
+        <div id="cphPageTemplate_pnlMoreInfo">
+	
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <a href="#" id="directions"></a>
+                <h4 class="header blueBg clearmobileheader" style="color: #494949;">Directions and Transportation Connections</h4>
+                <p class="mobileaddress content" style="display: none;">
+                    <a href="https://www.google.com/maps/place/Seattle+Ferry+Terminal,+Seattle,+WA+98104/@47.6024947,-122.3379935,17z/data=!3m1!4b1!4m2!3m1!1s0x54906aafeb00215f:0xa65ee9f3967fdb4e
+
+</p>" id="cphPageTemplate_aMobileMapLnk" target="_blank">
+                        <span id="cphPageTemplate_lblMobileAddressLineOne">801 Alaskan Way Pier 52</span>
+                        <span id="cphPageTemplate_lblMobileAddressLineTwo"></span><br />
+                        <span id="cphPageTemplate_lblMobileCity">Seattle</span>,
+                        <span id="cphPageTemplate_lblMobileState">WA</span>
+                        <span id="cphPageTemplate_lblMobileZipCode">98104</span>
+                    </a>
+                </p>
+                <ul>
+                    <li id="cphPageTemplate_liDirections">
+                        <span id="cphPageTemplate_lblDirections"><b>Driving</b><br>
+
+From I-5 northbound (SeaTac Airport)<br>
+• Take I-5 N <br>
+• Take exit 164B for Edgar Martinez Drive South<br>
+• Turn right onto Edgar Martinez Drive South<br>
+• Turn right onto 1st Avenue South<br> 
+• Veer to the left onto South Dearborn Street<br>
+• Turn right onto Alaskan Way to enter the two left turn lanes into Colman Dock from I-5 Southbound (Everett area)<br>
+<br>
+From I-5 southbound (Everett area)<br>
+• Take I-5 South <br>
+• Take exit 164 to I-90 East/Bellevue<br>
+• Keep left, heading toward Bellevue/Portland<br>
+• Keep right<br>
+• Take exit for 4th Avenue South/Ferries<br>
+• Take right onto ramp for Edgar Martinez Drive South<br>
+• Take right onto Edgar Martinez Drive South<br>
+• Take First Avenue South<br>
+• Turn left onto South Dearborn Street<br>
+• Turn right onto Alaskan Way to enter the two left turn lanes into Colman Dock<br>
+<br>
+<b>Entering Colman Dock and the ferries in a vehicle</b><br>
+• Enter terminal from two northbound lanes on Alaskan Way at Yesler Way. Please watch for signage to queue for Bainbridge Island or Bremerton.<br>
+• Drivers will be directed to the toll booth for ticketing before loading onto the vessels.<br>
+• There is significant congestion along the busy Seattle waterfront, especially with the <a href="https://waterfrontseattle.org/" class="content_text">Waterfront Seattle Project</a>. Check traffic conditions and be prepared to add up to 30 minutes of additional travel time to reach Colman Dock.<br>
+
+<br>
+<b>Leaving Colman Dock after disembarking a ferry in a vehicle</b>
+• When there is heavy vehicle traffic in downtown Seattle or at the terminal, we may alternate traffic between the Yesler Way exit and the Marion Street exit to keep traffic flowing out of the terminal. 
+• From the Yesler Way exit you can turn left, right or go straight to reach other local streets.<br>
+• From the Marion Street exit you can turn left, go straight or turn right – with the exception of large trucks – which must exit by Yesler Way.<br>
+
+<br>
+<li><b>Walking</b><br>
+<b>Colman Dock Location:</b> on Pier 52, at 801 Alaskan Way between Marion and Columbia Streets.<br>
+<b>Access to terminal building:</b> Customers have several options to enter and exit the new passenger building:<br>
+1. The Marion Street Bridge passes over Alaskan way and leads to the elevated pedestrian connector and ticketing. From the elevated level you can reach the passenger building.<br>
+2. There are three stairways at the south, center and north areas of the new entry building along Alaskan Way. All of these stairs lead to the elevated pedestrian connector for ticketing and access to the terminal building.<br>
+3. There are two elevators at Colman Dock:<br>
+<br>
+• One is at the entry building along Alaskan Way<br>
+• The second is adjacent to the Passenger Only Ferry where the King County Water Taxi and Kitsap Fast Ferry terminal are located<br>
+• Passenger pick-up/drop off is located in front of the terminal on Alaskan Way. .<br>
+
+<br>
+<b>Tickets</b><br>
+• To save time, you may purchase tickets in advance <a href="https://wave2go.wsdot.com/webstore/landingPage?cg=21&c=76">online</a><br>
+• A staffed ticket booth and self-serve kiosks are located in the enclosed walkway that leads into the passenger building. There is an additional self-serve kiosk within the passenger building.<br>
+• The staffed ticket booth is the only place to purchase tickets with cash.<br>
+
+<br>
+<b>Tips for walk-on passengers</b><br>
+• There are now over 350 seats available in the completed terminal building. Please arrive about 15 minutes before your scheduled sailing. You’ll also find plenty of seating on the ferry, with accommodations of 1,500 to 2,500 passengers depending on the vessel.<br>
+• The only time we approach full walk-on capacity is during major events such as a sports team playoff or series championship games. <br>
+
+<br>
+<b>Leaving Colman Dock after disembarking a ferry as a walk-on passenger</b><br>
+• There are several ways to travel upon leaving the ferries:<br> 
+<br>
+1. Passengers can cross the elevated pedestrian connector to take stairs or elevators to Alaskan Way.<br>
+2. Passengers can use the Marion Street Bridge over Alaskan Way.<br>
+3. Passengers can also travel across the pedestrian bridge that connects to the passenger only ferry that leads to Alaskan Way and Yesler Way. Both stairs and elevators are available to reach ground level.<br>
+
+<br>
+<li><b>Bicycles</b><br>
+<b>Getting to Colman Dock and onto the ferries</b><br>
+• There are designated bicycle holding lanes going to either Bainbridge Island or Bremerton. Please watch for signs or speak with staff to ensure you queue in the correct holding lane.<br>
+• Bremerton cyclists will enter at the regular vehicle toll booths and queue for slip 1—same as previously.<br>
+• Bainbridge cyclists will enter via two options depending on time of day:<br>
+1. There is a dedicated bike entrance with turnstile and covered waiting area that leads to slip 3. Access is from Alaskan Way to the north of the Marion Street ext. The bike tollbooth will be open from 2:15 p.m. to 6:30 p.m. weekdays. An attendant will scan Orca cards or tickets during these hours.<br>
+2. Bainbridge bikes will be able to enter from the regular toll booth and ride across the trestle lanes to enter the bike holding lane on the north end of the trestle.<br>
+• For your safety, it is critical that bicycle riders follow all signs and stay in designated holding lanes and bicycle pathways when traveling to and from the ferry. We appreciate your cooperation and patience.<br>
+• Bicycles receive priority access to all sailings, and pay the round-trip passenger fare on the Seattle-side at Colman Dock only.<br>
+• For general bicycle route information, you can check out the city of Seattle’s <a href="https://www.seattle.gov/transportation/projects-and-programs/programs/bike-program/bike-web-map">bicycle routes map</a>.<br>
+
+<br>
+<b>Leaving Colman Dock after disembarking a ferry on a bicycle</b><br>
+• Disembark ferry in three separate groups, depending on preference: at the beginning, middle or end of the vehicle offloading process.<br>
+• All bicycles will be directed to either the Yesler Way or Marion Street exits depending on construction activities.<br>
+• You can access the <a href="https://waterfrontseattle.org/waterfront-projects/park-promenade-bike-path">Waterfront Seattle bike path</a> from either of the Colman Dock exits.<br>  
+• Please do not cut across the holding lanes or exit through the toll plaza.<br></span></li>
+                </ul>
+            </div>
+            <p><a href="#top">Top</a></p>
+            <br />
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <div id="cphPageTemplate_pnlSecurityInfo" style="padding-top: 0px; margin-top: 0px;">
+		
+                    <a href="#" id="security"></a>
+                    <h4 class="header blueBg" style="color: #494949;">Security</h4>
+                    <p>
+                        <span id="cphPageTemplate_lblSecurityInfo">WSF has implemented a U.S. Coast Guard approved security plan, for more information please visit our <a href="https://wsdot.wa.gov/ferries/rider-information/safety" class="content_text"><strong>Safety and Security</a></strong> page.</span></p>
+                    <p><a href="#top">Top</a></p>
+                    <br />
+                
+	</div>
+            </div>
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <div id="cphPageTemplate_pnlFacInfo" style="margin-top: 0px; padding-top: 0px;">
+		
+                    <a href="#" id="fac"></a>
+                    <h4 class="header blueBg" style="color: #494949;">Ferry Advisory Committee (FAC)</h4>
+                    <ul>
+                        <li>
+                            <span id="cphPageTemplate_lblFacInfo">Contact the <a href="https://wsdot.wa.gov/ferries/about-us/community-participation" class="content_text">Ferry Advisory Committee</a> chair representing your community with suggestions or concerns about ferry service.</span></li>
+                    </ul>
+                    <p><a href="#top">Top</a></p>
+                    <br />
+                
+	</div>
+            </div>
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <div id="cphPageTemplate_pnlTransportationInfo" style="margin-top: 0px; padding-top: 0px;">
+		
+                    <a href="#" id="transportation"></a>
+                    <h4 class="header blueBg" style="color: #494949;">Tourist Information</h4>
+
+                    <div id="cphPageTemplate_pnlParkingInfo" style="padding-top: 0px; margin-top: 0px;">
+			
+                        <p>
+                            <strong>Parking</strong>
+                            <br />
+                            <span id="cphPageTemplate_lblParkingInfo">Customers planning to park and walk on the ferry can find parking information for Seattle's Pioneer Square and waterfront neighborhoods here: <a href="http://www.downtownseattleparking.com/"class=content_text">Downtown Seattle Parking</a>. </span>
+                        </p>
+                    
+		</div>
+                    
+                    
+                    
+                    <div id="cphPageTemplate_pnlMotorcycleInfo" style="padding-top: 0px; margin-top: 0px;">
+			
+                        <p>
+                            <strong>Motorcycles</strong>
+                            <br />
+                            <span id="cphPageTemplate_lblMotorcycleInfo">While motorcycles are not, by Washington Administrative Code (WAC 468-300-700), a preferential loading category of users, they are often loaded prior to automobiles for operational and staging purposes. Arrival at the dock after vehicle load has commenced requires motorcycles to wait until all cars have been loaded for the next motorcycle loading opportunity. Motorcycles should proceed, while on the dock, at no more than 10 mph. Use caution when car decks are wet. The following information details specific staging for this terminal:<br /><br />
+<li><b>Motorcycle Fare Purchase/Redemption:</b> Purchase tickets at the auto tollbooths, at the passenger booth, at the kiosk inside the terminal waiting room, or online in advance.<br>
+<li><b>Motorcycle Entry/Staging:</b> Use booth #4 (right lane), if pre-ticketed, during commuter hours. May turn right into the toll plaza from southbound Alaskan Way or left from northbound Alaskan Way.<br>
+-<b>Bremerton</b> staging in lane #4.<br>
+-<b>Bainbridge</b> staging in lane #38.<br>
+<li><b>Motorcycle Loading:</b> Loading order: Bicycles, motorcycles, vehicles, late arriving motorcycles as space permits.</span>
+                        </p>
+                    
+		</div>
+                    <div id="cphPageTemplate_pnlTruckInfo" style="padding-top: 0px; margin-top: 0px;">
+			
+                        <p>
+                            <strong>Trucks</strong>
+                            <br />
+                            <span id="cphPageTemplate_lblTruckInfo"><li>WSF requires trucks with a gross vehicle weight of over 80,000 lbs and/or over 8’6” wide to have “travel approval” before crossing any of our routes. Vessels on this route have a limited height clearance and trucks may be loaded out of sequence.<br>
+<li>Trucks that have a gross vehicle weight of over 80,000 lbs but are hauling less than 80,000 lbs will need to provide a weight slip.<br>
+<li>Please fill out our <A HREF="https://wsdot.wa.gov/ferries/rider-information/trucks" class="content_text">Oversized/Overweight Vehicle Travel</A> form and email it to wsfinfo@wsdot.wa.gov. Please allow three business days for completion and approval. You can contact us at anytime for status updates at (206)464-6400.<br></span>
+                        </p>
+                    
+		</div>
+                    
+                    <div id="cphPageTemplate_pnlTrainInfo" style="padding-top: 0px; margin-top: 0px;">
+			
+                        <p>
+                            <strong>Train</strong>
+                            <br />
+                            <span id="cphPageTemplate_lblTrainInfo">Amtrak is located at 3rd and King St., 
+303 S. Jackson Street
+Seattle, WA 98104
+(206) 382-4125 or 1-800-USA-RAIL <a href=" http://www.amtrakcascades.com/" class="content_text">Amtrak.</a><br /><br />
+The train station is approximately 7 blocks from the ferry terminal and is within walking distance. Taxis are readily available in front of the ferry terminal or across the street.<br /><br />
+ Please check <a  Information</a> at (206) 553-3000, TTY users call (206) 684-1739, online at <a href="http://tripplanner.kingcounty.gov/">Trip Planner.</a> For the scheduled departure times of regular bus service at bus stops, call Bus Time (automated schedule information) at (206) 287-8463.</span>
+                        </p>
+                    
+		</div>
+                    
+                    <div id="cphPageTemplate_pnlHovInfo" style="padding-top: 0px; margin-top: 0px;">
+			
+                        <p>
+                            <strong>HOV</strong>
+                            <br />
+                            <span id="cphPageTemplate_lblHovInfo">When traveling to Pier 52, carpool/vanpool drivers may turn right onto the ferry terminal during peak commute hours when other vehicles cannot. Carpool/Vanpools must be ticketed and in line 10 minutes before scheduled sailing time to receive preferential loading. If you are late, you will be loaded on a space available basis at the end of the loading. 
+For information or to register for our rideshare program see our<a href="https://wsdot.wa.gov/ferries/rider-information/groups-events/carpools-vanpools" class="content_text">carpools and vanpools</a> page. 
+</span>
+                        </p>
+                    
+		</div>
+                    <p><a href="#top">Top</a></p>
+                    <br />
+                
+	</div>
+            </div>
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <a href="#" id="features"></a>
+                <h4 class="header blueBg" style="color: #494949;">Terminal Features and Amenities</h4>
+                <ul>
+                    <li><strong>Overhead Passenger Loading:</strong>
+                        <span id="cphPageTemplate_lblOverheadPassengerLoading">Yes</span></li>
+                    <li><strong>Elevator:</strong>
+                        <span id="cphPageTemplate_lblElevator">Yes</span></li>
+                    <li><strong>Waiting Room:</strong>
+                        <span id="cphPageTemplate_lblWaitingRoom">Yes</span></li>
+                    <li><strong>Food Service:</strong>
+                        <span id="cphPageTemplate_lblFoodService">Yes. <br>
+<br>
+Puget Sound Traders<br>
+Monday thru Sunday<br>
+7:00am to 11:00pm<br>
+
+Puget Sound Traders is a cashless mini-market that features a wide variety of cold beverages, lunch and breakfast sandwiches prepared onsite daily, fresh baked cookies, and a wide variety of snacks, sundries and retail items suited to tourists and commuters alike.<br /><br />
+ 
+P.S. Perks<br>
+Monday thru Sunday<br>
+6:00am to 8:00pm<br>
+
+P.S. Perks features a wide variety of made-to-order espresso and hot beverages, fresh baked cookies, with lunch and breakfast sandwiches prepared onsite daily. A variety of cold beverages, grab-and-go yogurt parfaits and snacks are also available.<br /><br />
+ 
+Knots Landing<br>
+Monday thru Sunday<br>
+9:00 am to 9:00 pm<br>
+Knots Landing features fresh pretzels baked on-site daily with an artisan approach to a classic favorite. The menu includes both traditional and specialty pretzel offerings, artisan dips, a variety of beverages and other grab-and-go snacks.<br /><br />
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <caption><strong>Bainbridge Galley & Espresso Stand Operating Hours (Fall 2026)</strong></caption>
+  <thead>
+    <tr>
+      <th>Vessel</th>
+      <th>Service</th>
+      <th>Operating Hours</th>
+      <th>Special Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2">Vessel #1</td>
+      <td>Galley</td>
+      <td>
+        4:45 am – 7:45 pm Mon–Fri<br>
+        5:15 am – 9:15 pm Sat<br>
+        5:15 am – 8:15 pm Sun
+      </td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Espresso Stand</td>
+      <td>
+        Closed Mon–Wed<br>
+        3:00 pm – 9:30 pm Thur<br>
+        3:00 pm – 11:00 pm Fri/Sat<br>
+        3:00 pm – 9:15 pm Sun
+      </td>
+      <td>Espresso Stand closed Mon–Wed</td>
+    </tr>
+    <tr>
+      <td rowspan="2">Vessel #2</td>
+      <td>Galley</td>
+      <td>
+        5:20 am – 8:15 pm Mon–Fri<br>
+        7:55 am – 9:00 pm Sat<br>
+        8:30 am – 9:00 pm Sun
+      </td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Espresso Stand</td>
+      <td>
+        Closed Mon–Wed<br>
+        2:00 pm – 10:15 pm Thur–Fri<br>
+        2:00 pm – 10:00 pm Sat<br>
+        4:00 pm – 10:00 pm Sun
+      </td>
+      <td>Espresso Stand closed Mon–Wed</td>
+    </tr>
+  </tbody>
+</table>
+
+<br /><br /><b>Galley Hours</b>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <caption><strong>Bremerton Galley Operating Hours (Fall 2026)</strong></caption>
+  <thead>
+    <tr>
+      <th>Vessel</th>
+      <th>Operating Hours</th>
+      <th>Special Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vessel #1</td>
+      <td>4:45 am – 9:15 pm Daily</td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Vessel #2</td>
+      <td>6:15 am – 8:15 pm Daily</td>
+      <td>None</td>
+    </tr>
+  </tbody>
+</table></span></li>
+                    <li><strong>Restrooms:</strong>
+                        <span id="cphPageTemplate_lblRestrooms">Yes</span></li>
+                </ul>
+            </div>
+            <p><a href="#top">Top</a></p>
+            <br />
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <a href="#" id="adainfo"></a>
+                <h4 class="header blueBg" style="color: #494949;">ADA Information</h4>
+                <ul>
+                    
+                    <li><a href="https://wsdot.wa.gov/ferries/rider-information/ada/">Additional Terminal ADA &amp; Medical Info</a></li>
+                </ul>
+            </div>
+            <p><a href="#top">Top</a></p>
+            <br />
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <div id="cphPageTemplate_pnlFareDiscountInfo" style="padding-top: 0px; margin-top: 0px;">
+		
+                    <a href="#" id="farediscounts"></a>
+                    <h4 class="header blueBg" style="color: #494949;">Fare Discounts</h4>
+                    <p>
+                        <span id="cphPageTemplate_lblFareDiscountInfo">We offer seniors (65+), persons with disabilities and passengers with a Medicare card, or other eligibility verification, travel at half the regular passenger fare rate. Children and youth under the age of 19 travel free, although teenagers behind the wheel of a motor vehicle must pay the adult vehicle and driver fare. For more information check <a href="http://www.wsdot.wa.gov/ferries/fares/" class="content_text"><strong>Fares.</a></strong><br /><br />
+Multi-ride cards are good for 90 days from the date of purchase and are <b>non-refundable</b>.<br /><br />
+<b>Fare Purchase/Redemption</b><br>
+Purchase and redeem tickets at the auto tollbooths.  Tickets may be purchased at the passenger booth, or at the kiosk inside the terminal waiting room, or online in advance.<br /><br />
+<b>Pre-purchasing Wave2Go tickets does not guarantee a space on the vessel.</b></span></p>
+                
+	</div>
+            </div>
+            <p><a href="#top">Top</a></p>
+            <br />
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                
+            </div>
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <div id="cphPageTemplate_pnlTransitOptions" style="margin-top: 0px; padding-top: 0px;">
+		
+                    <a href="#" id="transit"></a>
+                    <h4 class="header blueBg" style="color: #494949;">Transit Options</h4>
+                    
+                            <ul>
+                        
+                            <li>
+                                <a id="cphPageTemplate_rprTransitOptions_hylTransitLink_0" href="http://metro.kingcounty.gov/" target="_blank">King County Metro</a></li>
+                        
+                            <li>
+                                <a id="cphPageTemplate_rprTransitOptions_hylTransitLink_1" href="http://amtrakcascades.com/Stations.htm" target="_blank">Amtrak Cascades</a></li>
+                        
+                            <li>
+                                <a id="cphPageTemplate_rprTransitOptions_hylTransitLink_2" href="http://www.soundtransit.org/" target="_blank">Sound Transit</a></li>
+                        
+                            </ul>
+                        
+                    <p><a href="#top">Top</a></p>
+                    <br />
+                
+	</div>
+            </div>
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <div id="cphPageTemplate_pnlConstructionInfo" style="padding-top: 0px; margin-top: 0px;">
+		
+                    <a href="#" id="construction"></a>
+                    <h4 class="header blueBg" style="color: #494949;">Construction</h4>
+                    <p>
+                        <span id="cphPageTemplate_lblConstructionInfo">Please visit <a href="https://wsdot.wa.gov/construction-planning/search-projects/ferries-seattle-multimodal-terminal-colman-dock-project"> Seattle Ferry Terminal Construction Project</a> to learn the latest and see maps of the construction area.<br>
+</span></p>
+                    <p><a href="#top">Top</a></p>
+                    <br />
+                
+	</div>
+            </div>
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <div id="cphPageTemplate_pnlLostAndFoundInfo" style="padding-top: 0px; margin-top: 0px;">
+		
+                    <a href="#" id="lostandfound"></a>
+                    <h4 class="header blueBg" style="color: #494949;">Lost and Found</h4>
+                    <p>
+                        <span id="cphPageTemplate_lblLostAndFoundInfo">Lost and found items on this route are turned into the customer information booth at the Seattle Ferry Terminal (Colman Dock). This booth is open daily from 9 a.m. to 7 p.m. and it is located on the upper level of the terminal in the northeast corner, near the entrance/exit of the pedestrian bridge.
+
+<br /><br />Due to storage limitations, items are held for 30 days from the date they were found. To check if we have your item, please call (206) 515-3439 or email 
+<a href="mailto:WSFLost_Found@wsdot.wa.gov">WSFLost_Found@wsdot.wa.gov</a> 
+between 9 a.m. and 5 p.m., Monday through Friday. If you contact us outside these hours, we'll try to respond the next business day.
+
+<br /><br />Our Information Agents can also assist you with lost and found inquiries at (206) 464-6400. Phones are open daily from 7 a.m. to 5:30 p.m.</span></p>
+                    <p><a href="#top">Top</a></p>
+                    <br />
+                
+	</div>
+            </div>
+
+            <div class="contentbox" style="margin-bottom: 3px;">
+                <div id="cphPageTemplate_pnlAdditionalInfo" style="padding-top: 0px; margin-top: 0px;">
+		
+                    <a href="#" id="additionalinfo"></a>
+                    <h4 class="header blueBg" style="color: #494949;">Additional Info</h4>
+                    <p>
+                        <span id="cphPageTemplate_lblAdditionalInfo"> </span></p>
+                    <p><a href="#top">Top</a></p>
+                    <br />
+                
+	</div>
+            </div>
+        
+</div>
+    </div>
+
+                    
+                </div>
+            </div>
+            <!--/PAGEWATCH-->
+            <div class="cl"></div>
+        </div>
+        <div id="footer">
+            <div style="clear: both" class="bottom-clear"></div>
+            <div class="corners-bottom"></div>
+            <div class="corners-top"></div>
+            <div class="footer">
+                <ul class="bottomnav">
+                    <li class="first"><a href="https://wsdot.wa.gov/about/policies/web-privacy-notice/">Privacy Policy</a></li>
+                    <li><a href="https://wsdot.wa.gov/about/americans-disabilities-act-ada/">Disability Access Concerns</a></li>
+                    <li class="last"><a href="https://wsdot.wa.gov/about/title-vi-limited-english-proficiency/">Title VI</a> </li>
+                </ul>
+                <div class="copyright">
+                    Copyright WSDOT &copy;
+                    2026
+                </div>
+                <!-- End Page footer -->
+            </div>
+        </div>
+    </form>
+    
+</body>
+</html>

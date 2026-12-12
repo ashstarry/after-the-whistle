@@ -1,0 +1,23 @@
+# Evidence for case "encore". Fetched Fri 2026-12-11, Pacific time. Raw HTML/PDF unchanged; each .txt next to an .html is a plain-text rendering of that file.
+# via: direct = curl; tavily = tvly extract --extract-depth advanced; both = direct copy archived and Tavily copy compared (tavily-crosscheck-2026-12-11T2347.json, fetched 23:47:53-23:47:58).
+file	fetched	via	url
+cpa-event-kraken-predators-2026-12-12.html	23:42:24	both	https://climatepledgearena.com/event/seattle-kraken-vs-nashville-predators-4/
+cpa-events-december.html	23:42:21	direct	https://climatepledgearena.com/events/month
+cpa-accessibility.html	23:40:49	both	https://climatepledgearena.com/accessibility
+cpa-transportation.html	23:41:54	both	https://climatepledgearena.com/transportation/
+cpa-entrances.html	23:41:55	direct	https://climatepledgearena.com/entrances/
+seattle-center-accessibility.html	23:45:38	both	https://www.seattlecenter.com/visitor-info/accessibility
+seattle-center-monorail-renovation-news.html	23:45:28	both	https://www.seattlecenter.com/connect/news/seattle-center-and-seattle-monorail-services-preparing-major-renovation-of-historic-monorail-station
+monorail-accessibility.html	23:40:47	both	https://www.seattlemonorail.com/accessibility
+monorail-faq.html	23:40:47	both	https://www.seattlemonorail.com/faq
+monorail-construction.html	23:41:36	both	https://www.seattlemonorail.com/monorail-construction/
+monorail-extended-hours.html	23:43:27	direct	https://www.seattlemonorail.com/extended-hours-of-operation/
+sc-westlake-elevator-2025.pdf	23:41:35	both	https://www.seattlecenter.com/Documents/VisitorInfo/Monorail/SC-Westlake-Elevator-Maintenance-4.30.25.pdf
+sc-westlake-elevator-2025.txt	23:41:40	tavily	(Tavily extraction of the PDF above)
+st-westlake-station.html	23:40:50	both	https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station
+st-alerts-feed.json	23:40:20	direct	https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json (feed header timestamp 2026-12-11 23:40:20 PST)
+st-1line-schedule.pdf	23:43:03	direct	https://www.soundtransit.org/sites/default/files/documents/schedule-link-1-line.pdf
+st-1line-schedule.txt	23:43:04	direct	(pypdf text of the PDF above)
+st-columbia-city-station.html	23:47:37	both	https://www.soundtransit.org/ride-with-us/stops-stations/columbia-city-station
+westlake-center-visit.html	23:41:23	both	https://www.westlakecenter.com/en/visit
+sanders-v-city-of-seattle-2007.txt	23:43:49	tavily	https://caselaw.findlaw.com/wa-supreme-court/1298762.html

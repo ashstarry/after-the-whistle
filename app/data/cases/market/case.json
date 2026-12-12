@@ -1,0 +1,2503 @@
+{
+  "id": "market",
+  "status": "ready",
+  "title": "Can the twins see Diving Santa at 11:30 am?",
+  "summary": "Pike Place Market to the Seattle Aquarium",
+  "persona": {
+    "who": "Mai and the twins",
+    "line": "Mai pushes her twins in a double stroller",
+    "fictional": true,
+    "story": [
+      "Over breakfast at Pike Place Market, my twins ask if Santa can swim.",
+      "He’s diving at the Aquarium this morning. I want them to see for themselves.",
+      "They’re two. I can’t fold the stroller on the stairs while holding them both.",
+      "Can we find a spot to watch him at Pier 59 by 11:30 am?"
+    ],
+    "portrait": "art/market/portrait.jpg",
+    "hero": "art/market/hero.jpg"
+  },
+  "trip": [
+    {
+      "k": "Saturday",
+      "v": "December 12, 2026"
+    },
+    {
+      "k": "Getting there",
+      "v": "Link to Westlake, then breakfast at Pike Place Market"
+    },
+    {
+      "k": "Our plan",
+      "v": "Leave the Market clock at 10:45 am"
+    },
+    {
+      "k": "Diving Santa",
+      "v": "11:30 am and 2:30 pm at Pier 59"
+    }
+  ],
+  "place": {
+    "label": "Pike Place Market",
+    "center": [
+      -122.3406591,
+      47.6085383
+    ],
+    "view": {
+      "center": [
+        -122.34196,
+        47.60812
+      ],
+      "zoom": 16.52,
+      "pitch": 45,
+      "bearing": -20
+    }
+  },
+  "clock": {
+    "zero": "leaving the Market",
+    "zeroClock": "10:45 am",
+    "max": 60,
+    "speed": 1.05
+  },
+  "gap": {
+    "n": "199 m",
+    "t": "on our own to Pier 59"
+  },
+  "owners": {
+    "market": {
+      "label": "Market staff",
+      "kind": "host"
+    },
+    "city": {
+      "label": "City of Seattle",
+      "kind": "city"
+    },
+    "aquarium": {
+      "label": "Aquarium staff",
+      "kind": "host"
+    },
+    "transit": {
+      "label": "Sound Transit",
+      "kind": "transit"
+    },
+    "none": {
+      "label": "No one",
+      "kind": "none"
+    }
+  },
+  "dials": [
+    {
+      "id": "pace",
+      "type": "choice",
+      "label": "Our walking pace",
+      "options": [
+        {
+          "id": "steady",
+          "label": "Steady"
+        },
+        {
+          "id": "unhurried",
+          "label": "Unhurried"
+        }
+      ],
+      "default": "steady",
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "garageTime",
+      "type": "range",
+      "label": "Garage elevator wait and ride",
+      "unit": "min",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "lift",
+      "type": "switch",
+      "label": "Garage elevator works",
+      "default": true,
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "line",
+      "type": "choice",
+      "label": "Ticket line at Pier 59",
+      "options": [
+        {
+          "id": "booked",
+          "label": "Booked online",
+          "minutes": 0
+        },
+        {
+          "id": "busy",
+          "label": "20 min",
+          "minutes": 20
+        },
+        {
+          "id": "long",
+          "label": "30 min",
+          "minutes": 30
+        }
+      ],
+      "default": "busy",
+      "unknown": true,
+      "main": false
+    },
+    {
+      "id": "pavilionTime",
+      "type": "range",
+      "label": "Find and ride the Ocean Pavilion elevator",
+      "unit": "min",
+      "min": 1,
+      "max": 30,
+      "default": 12,
+      "unknown": true,
+      "main": false
+    }
+  ],
+  "assumptions": [
+    {
+      "what": "Leland elevator wait and ride",
+      "minutes": 4,
+      "why": "The Market gives no wait time. We’re allowing a short wait with the stroller."
+    },
+    {
+      "what": "Ticket scan to the viewing window at Pier 59",
+      "minutes": 3,
+      "why": "We’re allowing time to find a spot where both twins can see Santa."
+    }
+  ],
+  "legs": [
+    {
+      "id": "arcade",
+      "owner": "market",
+      "kind": "move",
+      "label": "Leland elevator",
+      "who": "Mai and the twins",
+      "source": "ppm-walk-waterfront",
+      "scene": {
+        "art": "art/market/hero.jpg",
+        "title": "At the Market clock",
+        "text": "We have 45 minutes until Santa dives. We walk past Pike Place Bakery and take the Leland elevator to Level 1.",
+        "plates": [
+          {
+            "source": "ppm-walk-waterfront",
+            "kind": "normal",
+            "quote": "past Pike Place Bakery to the Leland Elevator"
+          }
+        ],
+        "facts": [
+          {
+            "n": "54 m",
+            "t": "to the elevator"
+          },
+          {
+            "n": "4 min",
+            "t": "our guess for the wait and ride"
+          }
+        ],
+        "task": "Ask if we can ride without folding our double stroller."
+      },
+      "path": [
+        [
+          -122.3405783,
+          47.6085899
+        ],
+        [
+          -122.3406482,
+          47.6086315
+        ],
+        [
+          -122.3406682,
+          47.6086238
+        ],
+        [
+          -122.3407677,
+          47.6085857
+        ],
+        [
+          -122.3408046,
+          47.6086083
+        ],
+        [
+          -122.340981,
+          47.6087174
+        ],
+        [
+          -122.3410333,
+          47.6087498
+        ],
+        [
+          -122.3411375,
+          47.6087034
+        ]
+      ],
+      "metres": 53.66,
+      "ways": [
+        350234712,
+        1275882977,
+        550806332,
+        1509040019,
+        491477789
+      ],
+      "kerbs": [],
+      "crossings": [],
+      "inclines": [],
+      "lifts": [
+        4839184531
+      ],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 5,
+          "unhurried": 5
+        }
+      }
+    },
+    {
+      "id": "western",
+      "owner": "city",
+      "kind": "move",
+      "label": "Western Avenue",
+      "who": "Crossing Western",
+      "source": "ppm-walk-waterfront",
+      "scene": {
+        "title": "Across Western Avenue",
+        "text": "We cross Western Avenue at the Pike Street light. We turn right toward the Market garage.",
+        "plates": [
+          {
+            "source": "ppm-walk-waterfront",
+            "kind": "normal",
+            "quote": "Take the elevator to Level 1, then proceed across Western Avenue."
+          }
+        ],
+        "facts": [
+          {
+            "n": "95 m",
+            "t": "to the turn for the garage"
+          },
+          {
+            "n": "2 curbs",
+            "t": "shown as lowered on the map"
+          }
+        ],
+        "task": "Look for the pergola by the garage entrance."
+      },
+      "path": [
+        [
+          -122.3411375,
+          47.6087034
+        ],
+        [
+          -122.3412409,
+          47.6086573
+        ],
+        [
+          -122.3412668,
+          47.6086477
+        ],
+        [
+          -122.3412382,
+          47.6086166
+        ],
+        [
+          -122.3411157,
+          47.6084847
+        ],
+        [
+          -122.3411286,
+          47.6084792
+        ],
+        [
+          -122.3411681,
+          47.6084629
+        ],
+        [
+          -122.3411953,
+          47.6084485
+        ],
+        [
+          -122.3412538,
+          47.6084185
+        ],
+        [
+          -122.3413003,
+          47.6083925
+        ],
+        [
+          -122.3416151,
+          47.6087398
+        ]
+      ],
+      "metres": 95.39,
+      "ways": [
+        491477789,
+        491477788,
+        550935955,
+        550935964,
+        1027523856,
+        550935969,
+        550935970,
+        550935971,
+        550610021
+      ],
+      "kerbs": [
+        {
+          "p": [
+            -122.3411681,
+            47.6084629
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        },
+        {
+          "p": [
+            -122.3412538,
+            47.6084185
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        }
+      ],
+      "crossings": [
+        {
+          "p": [
+            -122.3411953,
+            47.6084485
+          ],
+          "node": 5320774789,
+          "signals": "yes"
+        }
+      ],
+      "inclines": [],
+      "lifts": [
+        4839184531
+      ],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 2,
+          "unhurried": 3
+        }
+      }
+    },
+    {
+      "id": "pergola",
+      "owner": "market",
+      "kind": "move",
+      "label": "The pergola",
+      "who": "At the garage",
+      "source": "ppm-walk-waterfront",
+      "scene": {
+        "title": "Two ways to the waterfront",
+        "text": "We follow the pergola to the garage elevator. If it’s out, we can keep going to Overlook Walk.",
+        "plates": [
+          {
+            "source": "ppm-walk-waterfront",
+            "kind": "normal",
+            "quote": "Follow the pergola to the elevator and take it to Level 1, or continue straight out to the plaza and head all the way down the Overlook Walk path."
+          }
+        ],
+        "facts": [
+          {
+            "n": "54 m",
+            "t": "along the pergola to the garage elevator"
+          }
+        ],
+        "task": "Check that the Ocean Pavilion elevator works before taking Overlook Walk."
+      },
+      "path": [
+        [
+          -122.3416151,
+          47.6087398
+        ],
+        [
+          -122.3416563,
+          47.608723
+        ],
+        [
+          -122.3421294,
+          47.6085298
+        ],
+        [
+          -122.3421529,
+          47.6085263
+        ],
+        [
+          -122.3422032,
+          47.6085188
+        ],
+        [
+          -122.3421817,
+          47.6084967
+        ]
+      ],
+      "metres": 53.68,
+      "ways": [
+        1257186847,
+        1257186848,
+        862468754,
+        1256938991
+      ],
+      "kerbs": [],
+      "crossings": [],
+      "inclines": [],
+      "lifts": [
+        8035332737
+      ],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 1,
+          "unhurried": 1
+        }
+      }
+    },
+    {
+      "id": "garage",
+      "owner": "market",
+      "kind": "stay",
+      "label": "Garage elevator",
+      "who": "Waiting our turn",
+      "source": "ppm-walk-waterfront",
+      "when": {
+        "lift": true
+      },
+      "minutes": {
+        "dial": "garageTime"
+      },
+      "scene": {
+        "title": "Can we all ride together?",
+        "text": "We take the garage elevator to Level 1. We may have to wait for room for the double stroller. The Market gives no wait time.",
+        "plates": [
+          {
+            "source": "ppm-walk-waterfront",
+            "kind": "normal",
+            "quote": "take the elevator at the end of the pergola to Level 1."
+          },
+          {
+            "source": "ppm-parking",
+            "kind": "normal",
+            "quote": "For assistance from our Parking Team, call (206) 774-5316"
+          }
+        ],
+        "facts": [
+          {
+            "n": "Level 1",
+            "t": "for Alaskan Way"
+          }
+        ],
+        "task": "Ask the Market Parking Team how long to allow for the wait and ride."
+      },
+      "at": [
+        -122.3421817,
+        47.6084967
+      ]
+    },
+    {
+      "id": "gap",
+      "owner": "none",
+      "kind": "move",
+      "label": "Walk to Pier 59",
+      "who": "To Pier 59",
+      "source": "seattle-center-park",
+      "when": {
+        "lift": true
+      },
+      "scene": {
+        "art": "art/market/gap.jpg",
+        "title": "199 meters on our own",
+        "text": "Seattle Center patrols the park but lists no guide to Pier 59. We head south to Pike Street and cross Alaskan Way at the light.",
+        "plates": [
+          {
+            "source": "seattle-center-park",
+            "kind": "normal",
+            "quote": "security officers who regularly patrol Waterfront Park"
+          }
+        ],
+        "facts": [
+          {
+            "n": "4–6 min",
+            "t": "plus time at the light"
+          },
+          {
+            "n": "2 curbs",
+            "t": "shown as lowered on Alaskan Way"
+          }
+        ],
+        "task": "Watch for bikes and check the curbs at the bike path and both driveways."
+      },
+      "mappedFrom": "osm.json",
+      "path": [
+        [
+          -122.3421817,
+          47.6084967
+        ],
+        [
+          -122.3421988,
+          47.6085135
+        ],
+        [
+          -122.3422678,
+          47.6084836
+        ],
+        [
+          -122.3423658,
+          47.6084457
+        ],
+        [
+          -122.342343,
+          47.6084274
+        ],
+        [
+          -122.3422728,
+          47.6083561
+        ],
+        [
+          -122.3421447,
+          47.6082097
+        ],
+        [
+          -122.3420826,
+          47.6081294
+        ],
+        [
+          -122.3419473,
+          47.6080223
+        ],
+        [
+          -122.3419959,
+          47.6079993
+        ],
+        [
+          -122.342034,
+          47.6079817
+        ],
+        [
+          -122.3421566,
+          47.6079316
+        ],
+        [
+          -122.3421986,
+          47.6079147
+        ],
+        [
+          -122.342216,
+          47.6079076
+        ],
+        [
+          -122.3420806,
+          47.6077868
+        ],
+        [
+          -122.3420675,
+          47.6077647
+        ],
+        [
+          -122.3420402,
+          47.6077354
+        ],
+        [
+          -122.3419871,
+          47.6077004
+        ],
+        [
+          -122.3420277,
+          47.6076795
+        ],
+        [
+          -122.3420468,
+          47.6076692
+        ],
+        [
+          -122.3422314,
+          47.6075744
+        ],
+        [
+          -122.3419018,
+          47.6073434
+        ],
+        [
+          -122.3419929,
+          47.6072997
+        ],
+        [
+          -122.3420301,
+          47.6072926
+        ],
+        [
+          -122.342054,
+          47.6073069
+        ]
+      ],
+      "metres": 198.8,
+      "ways": [
+        1289027236,
+        1289027231,
+        862468753,
+        1167554007,
+        384785473,
+        1167554008,
+        1505402244,
+        1505402239,
+        635477814,
+        773064500,
+        1505402245
+      ],
+      "kerbs": [
+        {
+          "p": [
+            -122.3419959,
+            47.6079993
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        },
+        {
+          "p": [
+            -122.3421986,
+            47.6079147
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        },
+        {
+          "p": [
+            -122.3419871,
+            47.6077004
+          ],
+          "kind": "unknown"
+        },
+        {
+          "p": [
+            -122.3420277,
+            47.6076795
+          ],
+          "kind": "unknown"
+        },
+        {
+          "p": [
+            -122.3419929,
+            47.6072997
+          ],
+          "kind": "unknown"
+        }
+      ],
+      "crossings": [
+        {
+          "p": [
+            -122.342034,
+            47.6079817
+          ],
+          "node": 10708070590,
+          "signals": "yes"
+        },
+        {
+          "p": [
+            -122.3421566,
+            47.6079316
+          ],
+          "node": 10708070592,
+          "signals": "yes"
+        },
+        {
+          "p": [
+            -122.3419871,
+            47.6077004
+          ],
+          "node": 13772874505,
+          "signals": "unknown"
+        },
+        {
+          "p": [
+            -122.3420277,
+            47.6076795
+          ],
+          "node": 10708070565,
+          "signals": "unknown"
+        },
+        {
+          "p": [
+            -122.3419929,
+            47.6072997
+          ],
+          "node": 10708070559,
+          "signals": "unknown"
+        }
+      ],
+      "inclines": [],
+      "lifts": [
+        8035332737
+      ],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 4,
+          "unhurried": 6
+        }
+      }
+    },
+    {
+      "id": "overlook",
+      "owner": "city",
+      "kind": "move",
+      "label": "Overlook Walk",
+      "who": "Overlook Walk",
+      "source": "city-overlook-walk",
+      "when": {
+        "lift": false
+      },
+      "scene": {
+        "title": "Above Alaskan Way",
+        "text": "The ramps take us along the upper part of Overlook Walk. We still need the Ocean Pavilion elevator to get down to the waterfront.",
+        "plates": [
+          {
+            "source": "city-overlook-walk",
+            "kind": "normal",
+            "quote": "from Pike Place Market to the waterfront without ever crossing the new Alaskan Way."
+          },
+          {
+            "source": "fwp-elevator-se",
+            "kind": "normal",
+            "quote": "ADA ramps are available along the upper portion of Overlook Walk"
+          }
+        ],
+        "facts": [
+          {
+            "n": "149 m",
+            "t": "along the upper path to the Pavilion"
+          }
+        ],
+        "task": "Ask where to find the elevator."
+      },
+      "path": [
+        [
+          -122.3421817,
+          47.6084967
+        ],
+        [
+          -122.3422032,
+          47.6085188
+        ],
+        [
+          -122.3422311,
+          47.6085076
+        ],
+        [
+          -122.342274,
+          47.6084904
+        ],
+        [
+          -122.3422777,
+          47.608489
+        ],
+        [
+          -122.342374,
+          47.6084529
+        ],
+        [
+          -122.3424527,
+          47.608504
+        ],
+        [
+          -122.3425484,
+          47.6085813
+        ],
+        [
+          -122.342629,
+          47.6086581
+        ],
+        [
+          -122.3428663,
+          47.6085632
+        ],
+        [
+          -122.3428716,
+          47.6085085
+        ],
+        [
+          -122.342891,
+          47.6084601
+        ],
+        [
+          -122.3428961,
+          47.6084115
+        ],
+        [
+          -122.3429279,
+          47.6083548
+        ],
+        [
+          -122.342944,
+          47.6082784
+        ],
+        [
+          -122.3429413,
+          47.6082196
+        ],
+        [
+          -122.3429174,
+          47.6081737
+        ],
+        [
+          -122.3428582,
+          47.6080948
+        ],
+        [
+          -122.3427415,
+          47.6080017
+        ],
+        [
+          -122.3426248,
+          47.6079176
+        ]
+      ],
+      "metres": 148.78,
+      "ways": [
+        1256938991,
+        862468754,
+        1233130037,
+        1256939008,
+        1256939002,
+        1256938994
+      ],
+      "kerbs": [],
+      "crossings": [],
+      "inclines": [],
+      "lifts": [
+        8035332737
+      ],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 3,
+          "unhurried": 4
+        }
+      }
+    },
+    {
+      "id": "pavilion",
+      "owner": "aquarium",
+      "kind": "stay",
+      "label": "Ocean Pavilion elevator",
+      "who": "At the Pavilion",
+      "source": "fwp-elevator-owner",
+      "when": {
+        "lift": false
+      },
+      "minutes": {
+        "dial": "pavilionTime"
+      },
+      "scene": {
+        "title": "Which way to the elevator?",
+        "text": "The park guide says southeast. The city guide says southwest. Our map doesn’t show the Ocean Pavilion elevator.",
+        "plates": [
+          {
+            "source": "fwp-elevator-se",
+            "kind": "normal",
+            "quote": "An accessible elevator is available at the southeast corner of the Ocean Pavilion."
+          },
+          {
+            "source": "sdot-elevator-sw",
+            "kind": "old",
+            "quote": "elevator at the Seattle Aquarium Ocean Pavilion on the southwest side."
+          }
+        ],
+        "facts": [
+          {
+            "n": "2 guides",
+            "t": "that disagree"
+          }
+        ],
+        "task": "Call the Aquarium at 206-693-6139 for directions."
+      },
+      "at": [
+        -122.3426248,
+        47.6079176
+      ]
+    },
+    {
+      "id": "promenade",
+      "owner": "none",
+      "kind": "move",
+      "label": "Across the plaza",
+      "who": "On the plaza",
+      "source": "aquarium-line",
+      "when": {
+        "lift": false
+      },
+      "scene": {
+        "title": "Across the plaza on our own",
+        "text": "We cross the plaza to Pier 59. Our map starts at the Ocean Pavilion’s southeast corner, so the distance depends on where the elevator lets us out.",
+        "plates": [
+          {
+            "source": "aquarium-line",
+            "kind": "normal",
+            "quote": "the Ocean Pavilion, across the public plaza from Piers 59 and 60."
+          }
+        ],
+        "facts": [
+          {
+            "n": "85 m",
+            "t": "from that corner to Pier 59 on the map"
+          }
+        ],
+        "task": "Ask for directions to the Pier 59 entrance."
+      },
+      "path": [
+        [
+          -122.3426617,
+          47.6078277
+        ],
+        [
+          -122.3427507,
+          47.6077713
+        ],
+        [
+          -122.3427717,
+          47.6077581
+        ],
+        [
+          -122.3424223,
+          47.6075469
+        ],
+        [
+          -122.3423645,
+          47.6075078
+        ],
+        [
+          -122.342054,
+          47.6073069
+        ]
+      ],
+      "metres": 84.89,
+      "ways": [
+        1358866774,
+        1505402245
+      ],
+      "kerbs": [],
+      "crossings": [],
+      "inclines": [],
+      "lifts": [],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 2,
+          "unhurried": 2
+        }
+      }
+    },
+    {
+      "id": "tickets",
+      "owner": "aquarium",
+      "kind": "stay",
+      "label": "Pier 59",
+      "who": "At Pier 59",
+      "source": "aquarium-line",
+      "minutes": {
+        "by": "line",
+        "values": {
+          "booked": 3,
+          "busy": 23,
+          "long": 33
+        }
+      },
+      "scene": {
+        "title": "Where can the twins see Santa?",
+        "text": "Booking online can save time in line. At Window on Washington Waters, Santa dives at 11:30 am and again at 2:30 pm.",
+        "plates": [
+          {
+            "source": "aquarium-line",
+            "kind": "normal",
+            "quote": "be prepared to wait up to 30 minutes outside."
+          },
+          {
+            "source": "aquarium-santa",
+            "kind": "normal",
+            "quote": "Window on Washington Waters habitat in Pier 59"
+          }
+        ],
+        "facts": [
+          {
+            "n": "3 min",
+            "t": "our guess from the ticket scan to the viewing window"
+          }
+        ],
+        "task": "Ask where the twins can see Santa from the stroller.",
+        "art": "art/market/arrive.jpg"
+      },
+      "at": [
+        -122.342054,
+        47.6073069
+      ]
+    }
+  ],
+  "deadline": {
+    "t": 45,
+    "label": "Santa dives at 11:30 am",
+    "source": "aquarium-santa"
+  },
+  "departures": [],
+  "verdict": {
+    "mode": "deadline",
+    "tightBelow": 5,
+    "ok": {
+      "k": "In time for the 11:30 am dive",
+      "n": "{slack} min to spare",
+      "s": "We reach the viewing window at Pier 59 in {arrive} minutes. Allow extra time at crosswalks."
+    },
+    "tight": {
+      "k": "Just in time for the 11:30 am dive",
+      "n": "{slack} min to spare",
+      "s": "A full elevator could make us late. If we still need tickets, we can buy them online."
+    },
+    "miss": {
+      "k": "We miss the start of the 11:30 am dive",
+      "n": "{late} min late",
+      "s": "We can stay for the 2:30 pm dive at Pier 59. The twins get another chance to wave."
+    }
+  },
+  "sources": [
+    {
+      "id": "ppm-walk-waterfront",
+      "title": "Market to waterfront",
+      "publisher": "Pike Place Market",
+      "url": "https://www.pikeplacemarket.org/ufaq/can-i-walk-to-the-seattle-waterfront",
+      "read": "2026-12-11T23:41:16-08:00",
+      "via": "both",
+      "quote": "Take the elevator to Level 1, then proceed across Western Avenue.",
+      "finding": "Choose Level 1 in both the Leland and garage elevators.",
+      "flag": "ok",
+      "archive": "evidence/ppm-faq-walk-waterfront.html",
+      "expect": "Which level should we choose in both the Leland and garage elevators on the way to the waterfront?",
+      "pin": {
+        "at": [
+          -122.3421817,
+          47.6084967
+        ],
+        "label": "Garage elevator",
+        "sub": "End of the pergola",
+        "owner": "market"
+      },
+      "quote2": "Follow the pergola to the elevator and take it to Level 1"
+    },
+    {
+      "id": "ppm-parking",
+      "title": "Market parking help",
+      "publisher": "Pike Place Market",
+      "url": "https://www.pikeplacemarket.org/parking-directions",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "quote": "For assistance from our Parking Team, call (206) 774-5316",
+      "finding": "Call the Market Parking Team at 206-774-5316.",
+      "flag": "ok",
+      "archive": "evidence/ppm-parking.html",
+      "expect": "What number reaches the Market Parking Team in the morning?",
+      "pin": {
+        "at": [
+          -122.3421817,
+          47.6084967
+        ],
+        "label": "Market Parking Team",
+        "sub": "206-774-5316",
+        "owner": "market"
+      }
+    },
+    {
+      "id": "city-overlook-walk",
+      "title": "Overlook Walk",
+      "publisher": "City of Seattle",
+      "url": "https://www.seattle.gov/waterfront/projects/overlook-walk",
+      "read": "2026-12-11T23:41:14-08:00",
+      "via": "both",
+      "quote": "People can walk, use strollers, or wheelchairs on the elevated pathway from Pike Place Market to the waterfront without ever crossing the new Alaskan Way.",
+      "finding": "We can push the stroller above Alaskan Way on Overlook Walk.",
+      "flag": "ok",
+      "archive": "evidence/city-overlook-walk.html",
+      "expect": "Can we take a stroller above Alaskan Way on Overlook Walk?",
+      "pin": {
+        "at": [
+          -122.34275,
+          47.60861
+        ],
+        "label": "Overlook Walk",
+        "sub": "Above Alaskan Way",
+        "owner": "city"
+      }
+    },
+    {
+      "id": "fwp-elevator-se",
+      "title": "Park directions",
+      "publisher": "Friends of Waterfront Park",
+      "url": "https://waterfrontparkseattle.org/overlook-walk",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "quote": "An accessible elevator is available at the southeast corner of the Ocean Pavilion.",
+      "finding": "The park guide puts the Ocean Pavilion elevator at the southeast corner.",
+      "flag": "clash",
+      "clashesWith": "sdot-elevator-sw",
+      "archive": "evidence/fwp-overlook-walk.html",
+      "expect": "Which corner of the Ocean Pavilion has the elevator?",
+      "pin": {
+        "at": [
+          -122.34266,
+          47.60783
+        ],
+        "label": "Southeast?",
+        "sub": "Park guide",
+        "owner": "aquarium"
+      },
+      "quote2": "ADA ramps are available along the upper portion of Overlook Walk that connects to Pike Place Market."
+    },
+    {
+      "id": "sdot-elevator-sw",
+      "title": "City directions (2024)",
+      "publisher": "City of Seattle",
+      "url": "https://sdotblog.seattle.gov/2024/10/03/waterfront-seattle-overlook-walk-a-new-landmark-and-grand-connection-between-the-waterfront-and-downtown-opens-october-4-hope-to-see-you-there-at-430-pm/",
+      "read": "2026-12-11T23:41:37-08:00",
+      "via": "both",
+      "quote": "elevator at the Seattle Aquarium Ocean Pavilion on the southwest side",
+      "finding": "The city guide puts the Ocean Pavilion elevator on the southwest side.",
+      "flag": "clash",
+      "clashesWith": "fwp-elevator-se",
+      "archive": "evidence/sdot-blog-overlook-opening.html",
+      "expect": "Which side of the Ocean Pavilion has the elevator?",
+      "pin": {
+        "at": [
+          -122.34307,
+          47.60808
+        ],
+        "label": "Southwest?",
+        "sub": "City guide",
+        "owner": "city"
+      }
+    },
+    {
+      "id": "fwp-elevator-owner",
+      "title": "Ocean Pavilion elevator help",
+      "publisher": "Friends of Waterfront Park",
+      "url": "https://waterfrontparkseattle.org/accessibility",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "quote": "call them at (206) 693-6139.",
+      "finding": "For Ocean Pavilion elevator help, call the Aquarium at 206-693-6139.",
+      "flag": "ok",
+      "archive": "evidence/fwp-accessibility.html",
+      "expect": "What number should we call about an Ocean Pavilion elevator outage?",
+      "pin": {
+        "at": [
+          -122.3429,
+          47.60818
+        ],
+        "label": "Elevator help",
+        "sub": "206-693-6139",
+        "owner": "aquarium"
+      },
+      "quote2": "Seattle Aquarium Ocean Pavilion, connecting the Park Promenade to Overlook Walk"
+    },
+    {
+      "id": "seattle-center-park",
+      "title": "Waterfront Park",
+      "publisher": "Seattle Center",
+      "url": "https://www.seattlecenter.com/explore/waterfront-park",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "quote": "security officers who regularly patrol Waterfront Park",
+      "finding": "Seattle Center lists park patrols but no guide to Pier 59.",
+      "flag": "ok",
+      "archive": "evidence/seattlecenter-waterfront.html",
+      "expect": "Does Seattle Center list anyone to guide us from the garage elevator to Pier 59?",
+      "pin": {
+        "at": [
+          -122.34212,
+          47.6076
+        ],
+        "label": "Park patrols",
+        "sub": "Waterfront Park",
+        "owner": "city"
+      }
+    },
+    {
+      "id": "aquarium-line",
+      "title": "Aquarium tickets",
+      "publisher": "Seattle Aquarium",
+      "url": "https://www.seattleaquarium.org/visit/plan-your-visit",
+      "read": "2026-12-11T23:41:14-08:00",
+      "via": "both",
+      "quote": "be prepared to wait up to 30 minutes outside.",
+      "finding": "The ticket line outside Pier 59 can take up to 30 minutes.",
+      "flag": "ok",
+      "archive": "evidence/aquarium-plan-visit.html",
+      "expect": "How long can the walk-up ticket line at Pier 59 take?",
+      "pin": {
+        "at": [
+          -122.3421216,
+          47.6073502
+        ],
+        "label": "Ticket line",
+        "sub": "Up to 30 minutes",
+        "owner": "aquarium"
+      },
+      "quote2": "the Ocean Pavilion, across the public plaza from Piers 59 and 60."
+    },
+    {
+      "id": "aquarium-santa",
+      "title": "Diving Santa",
+      "publisher": "Seattle Aquarium",
+      "url": "https://www.seattleaquarium.org/?p=4756",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "quote": "Dives at 11:30am and 2:30pm",
+      "finding": "On December 12, Santa dives at 11:30 am and 2:30 pm.",
+      "flag": "ok",
+      "archive": "evidence/aquarium-diving-santa.html",
+      "expect": "What time does Santa dive at Pier 59 on December 12, 2026?",
+      "pin": {
+        "at": [
+          -122.3421216,
+          47.6073502
+        ],
+        "label": "Diving Santa",
+        "sub": "11:30 am and 2:30 pm",
+        "owner": "aquarium"
+      },
+      "quote2": "Find Santa swimming in a winter wonderland at our Window on Washington Waters habitat in Pier 59"
+    }
+  ],
+  "more_sources": [
+    {
+      "id": "ppm-walk-leland",
+      "title": "From the Market clock",
+      "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+      "url": "https://www.pikeplacemarket.org/ufaq/can-i-walk-to-the-seattle-waterfront",
+      "read": "2026-12-11T23:41:16-08:00",
+      "via": "both",
+      "archived_quote": "Take the elevator to Level 1, then proceed across Western Avenue.",
+      "finding": "Take the Leland elevator down to Level 1 for Western Avenue.",
+      "flag": "ok",
+      "archive": "evidence/ppm-faq-walk-waterfront.html",
+      "expect": "Which elevator takes us from the Market clock to Western Avenue?",
+      "pin": {
+        "at": [
+          -122.3411375,
+          47.6087034
+        ],
+        "label": "First elevator",
+        "sub": "Leland, Level 1",
+        "owner": "market"
+      }
+    },
+    {
+      "id": "ppm-stroller",
+      "title": "Strollers at the Market",
+      "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+      "url": "https://www.pikeplacemarket.org/about-pike-place-market/market-visitor-faq",
+      "read": "2026-12-11T23:41:16-08:00",
+      "via": "both",
+      "archived_quote": "Most buildings and shops are accessible to strollers and wheelchairs.",
+      "finding": "The Market doesn’t say whether a double stroller fits in its elevators.",
+      "flag": "ok",
+      "archive": "evidence/ppm-visitor-faq.html",
+      "expect": "Does the Market say whether a double stroller fits in its elevators?",
+      "pin": {
+        "at": [
+          -122.3406591,
+          47.6085383
+        ],
+        "label": "Strollers welcome",
+        "sub": "Most Market buildings",
+        "owner": "market"
+      }
+    },
+    {
+      "id": "ppm-elevator-2022",
+      "title": "Garage elevator work in 2022 and 2023",
+      "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+      "url": "https://www.pikeplacemarket.org/elevator-upgrade-begins-on-waterfront-expansion",
+      "read": "2026-12-11T23:40:33-08:00",
+      "via": "both",
+      "archived_quote": "Construction on this project will run through May of 2023.",
+      "finding": "The Market expected the work to last through May 2023.",
+      "flag": "ok",
+      "archive": "evidence/ppm-elevator-upgrade-2022.html",
+      "expect": "When did the Market expect the garage elevator work to end?",
+      "pin": {
+        "at": [
+          -122.3421817,
+          47.6084967
+        ],
+        "label": "Old closure notice",
+        "sub": "Posted in 2022",
+        "owner": "market"
+      }
+    },
+    {
+      "id": "ppm-visit",
+      "title": "Driving on Pike Place",
+      "publisher": "pikeplacemarket.org (Pike Place Market PDA)",
+      "url": "https://www.pikeplacemarket.org/visit",
+      "read": "2026-12-11T23:40:34-08:00",
+      "via": "both",
+      "archived_quote": "From October through March 31, 2026,",
+      "finding": "The posted winter street rules only cover dates through March 31, 2026.",
+      "flag": "ok",
+      "archive": "evidence/ppm-visit.html",
+      "expect": "When do the Market’s winter street rules end?",
+      "pin": {
+        "at": [
+          -122.3406591,
+          47.6085383
+        ],
+        "label": "Winter street rules",
+        "sub": "Check the dates",
+        "owner": "market"
+      }
+    },
+    {
+      "id": "city-accessibility",
+      "title": "Waterfront elevators",
+      "publisher": "seattle.gov (Office of the Waterfront and Civic Projects)",
+      "url": "https://www.seattle.gov/waterfront/about-the-waterfront/accessibility",
+      "read": "2026-12-11T23:41:14-08:00",
+      "via": "both",
+      "archived_quote": "Seattle Aquarium Ocean Pavilion, connecting the Park Promenade and Overlook Walk.",
+      "finding": "The Ocean Pavilion elevator connects Overlook Walk to the promenade.",
+      "flag": "ok",
+      "archive": "evidence/city-waterfront-accessibility.html",
+      "expect": "Which elevator connects Overlook Walk to the waterfront promenade?",
+      "pin": {
+        "at": [
+          -122.3429,
+          47.60818
+        ],
+        "label": "Four waterfront elevators",
+        "sub": "City access guide",
+        "owner": "city"
+      }
+    },
+    {
+      "id": "fwp-overlook-ramps",
+      "title": "Overlook Walk ramps",
+      "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+      "url": "https://waterfrontparkseattle.org/overlook-walk",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "archived_quote": "ADA ramps are available along the upper portion of Overlook Walk that connects to Pike Place Market.",
+      "finding": "The park guide lists ramps on the upper part of Overlook Walk.",
+      "flag": "ok",
+      "archive": "evidence/fwp-overlook-walk.html",
+      "expect": "Which part of Overlook Walk has ramps?",
+      "pin": {
+        "at": [
+          -122.34275,
+          47.60861
+        ],
+        "label": "Upper ramps",
+        "sub": "Overlook Walk",
+        "owner": "city"
+      }
+    },
+    {
+      "id": "fwp-elevator-east",
+      "title": "From the Pavilion roof",
+      "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+      "url": "https://waterfrontparkseattle.org/visit-waterfront-park",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "archived_quote": "take the elevator located on the east side of the Ocean Pavilion rooftop down to the Waterfront Promenade",
+      "finding": "Another park guide points to the east side of the Ocean Pavilion roof.",
+      "flag": "ok",
+      "archive": "evidence/fwp-visit.html",
+      "expect": "Which side of the Ocean Pavilion roof has the elevator?",
+      "pin": {
+        "at": [
+          -122.34249,
+          47.60789
+        ],
+        "label": "East side?",
+        "sub": "Roof guide, approximate",
+        "owner": "aquarium"
+      }
+    },
+    {
+      "id": "fwp-no-guarantee",
+      "title": "Waterfront Park access",
+      "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+      "url": "https://waterfrontparkseattle.org/accessibility",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "archived_quote": "we do not directly maintain these facilities and cannot guarantee their condition or availability at any given time",
+      "finding": "Friends of Waterfront Park cannot guarantee that the elevators will be available.",
+      "flag": "ok",
+      "archive": "evidence/fwp-accessibility.html",
+      "expect": "Does Friends of Waterfront Park guarantee elevator access?"
+    },
+    {
+      "id": "fwp-visitor-updates",
+      "title": "Park visitor updates",
+      "publisher": "waterfrontparkseattle.org (Friends of Waterfront Park)",
+      "url": "https://waterfrontparkseattle.org/waterfront-park-visitor-updates/",
+      "read": "2026-12-11T23:41:37-08:00",
+      "via": "both",
+      "archived_quote": "No access updates at this time",
+      "finding": "The park lists no access updates. We still need to check the elevator.",
+      "flag": "ok",
+      "archive": "evidence/fwp-visitor-updates.html",
+      "expect": "Does the park list an Ocean Pavilion elevator outage?"
+    },
+    {
+      "id": "aquarium-dropoff",
+      "title": "Aquarium drop-off",
+      "publisher": "seattleaquarium.org (Seattle Aquarium)",
+      "url": "https://www.seattleaquarium.org/accessibility",
+      "read": "2026-12-11T23:41:15-08:00",
+      "via": "both",
+      "archived_quote": "The accessible drop-off area is located in the loading zone in front of the Seattle Aquarium on the west (southbound) side of Alaskan Way.",
+      "finding": "Use the loading zone outside the Aquarium on the west side of Alaskan Way.",
+      "flag": "ok",
+      "archive": "evidence/aquarium-accessibility.html",
+      "expect": "Where can a driver drop us off at the Aquarium?",
+      "pin": {
+        "at": [
+          -122.3421216,
+          47.6073502
+        ],
+        "label": "Accessible drop-off",
+        "sub": "West side of Alaskan Way",
+        "owner": "aquarium"
+      }
+    },
+    {
+      "id": "st-westlake",
+      "title": "Westlake Station",
+      "publisher": "soundtransit.org (Sound Transit)",
+      "url": "https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station",
+      "read": "2026-12-11T23:46:30-08:00",
+      "via": "direct",
+      "archived_quote": "Accessible: Yes",
+      "finding": "Sound Transit lists both Link platforms at Westlake as accessible.",
+      "flag": "ok",
+      "archive": "evidence/st-westlake-station.html",
+      "expect": "Does Sound Transit list both Link platforms at Westlake as accessible?",
+      "pin": {
+        "at": [
+          -122.3365408,
+          47.6119208
+        ],
+        "label": "Westlake Station",
+        "sub": "A1 street elevator",
+        "owner": "transit"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "n": "199 m",
+      "t": "on our own from the garage elevator to Pier 59",
+      "source": "seattle-center-park",
+      "geometry": "gap",
+      "mappedFrom": "osm.json"
+    },
+    {
+      "n": "2 guides",
+      "t": "The park guide puts the Ocean Pavilion elevator at the southeast corner, but the city says southwest.",
+      "source": "fwp-elevator-se"
+    },
+    {
+      "n": "1 unknown",
+      "t": "How long will we wait for the garage elevator?",
+      "source": "ppm-walk-waterfront"
+    }
+  ],
+  "before": [
+    {
+      "owner": "market",
+      "title": "Call the Market Parking Team at 206-774-5316",
+      "text": "Ask if the Leland and garage elevators are working and how long we might wait. Can we ride both without folding our double stroller?",
+      "tel": "+12067745316",
+      "source": "ppm-parking"
+    },
+    {
+      "owner": "aquarium",
+      "title": "Call the Aquarium at 206-693-6139",
+      "text": "Ask where the Ocean Pavilion elevator is and if it’s working. Can we take our double stroller in without folding it?",
+      "tel": "+12066936139",
+      "source": "fwp-elevator-owner"
+    }
+  ],
+  "unknowns": [
+    {
+      "q": "How long will we wait at the garage elevator?",
+      "how": "Ask the Market Parking Team about the wait on Saturday mornings."
+    },
+    {
+      "q": "Can we use the elevators without folding our double stroller?",
+      "how": "Ask the Market and the Aquarium before we leave."
+    },
+    {
+      "q": "Where does the Ocean Pavilion elevator let us out?",
+      "how": "Ask the Aquarium for directions at both ends. The elevator isn’t on our map."
+    },
+    {
+      "q": "Are the curbs lowered at the bike path and driveways?",
+      "how": "OpenStreetMap doesn’t say. Allow extra time for crossings and traffic lights."
+    }
+  ],
+  "origin": {
+    "question": "How will we get to the Market for breakfast?",
+    "station": "Westlake Station",
+    "options": [
+      {
+        "id": "link",
+        "label": "Link to Westlake",
+        "checks": [
+          "Can we board Link without folding our double stroller?",
+          "Check for elevator outages both ways. Look for the A1 elevator at 4th and Pine.",
+          "OpenStreetMap shows a 576-meter walk to the clock with no stairs and 11 lowered curbs. We don’t know how steep it is."
+        ]
+      },
+      {
+        "id": "bus",
+        "label": "A bus to the Market",
+        "checks": [
+          "Ask which stop has a step-free walk to the clock and how to board with the stroller.",
+          "Check the bus home in case we stay for the afternoon dive."
+        ]
+      },
+      {
+        "id": "car",
+        "label": "Drive to the Market garage",
+        "checks": [
+          "The garage has accessible parking near the elevators on each level. Ask which elevator goes up to the Market.",
+          "Check how to get back to the car if the garage elevator is out."
+        ]
+      }
+    ],
+    "notes": [
+      "Sound Transit lists both Link platforms at Westlake as accessible.",
+      "Check when the Leland elevator closes. OpenStreetMap suggests 5:00 pm, an hour before the Aquarium closes.",
+      "Check the Ocean Pavilion elevator for the ride back, too. Overlook Walk normally closes at 10:00 pm.",
+      "If neither elevator down to the water works, a driver can drop us off in front of the Aquarium on the west side of Alaskan Way."
+    ],
+    "walk": {
+      "path": [
+        [
+          -122.3365408,
+          47.6119208
+        ],
+        [
+          -122.3365853,
+          47.6119022
+        ],
+        [
+          -122.3365047,
+          47.6118136
+        ],
+        [
+          -122.3365379,
+          47.6117998
+        ],
+        [
+          -122.3365962,
+          47.6117753
+        ],
+        [
+          -122.3366545,
+          47.6117507
+        ],
+        [
+          -122.3366751,
+          47.6117418
+        ],
+        [
+          -122.3366896,
+          47.6117072
+        ],
+        [
+          -122.3367194,
+          47.6116833
+        ],
+        [
+          -122.3366938,
+          47.6116535
+        ],
+        [
+          -122.3366519,
+          47.6116077
+        ],
+        [
+          -122.3366395,
+          47.611598
+        ],
+        [
+          -122.3365919,
+          47.6115479
+        ],
+        [
+          -122.336874,
+          47.6114299
+        ],
+        [
+          -122.3368254,
+          47.6111474
+        ],
+        [
+          -122.3368155,
+          47.6110789
+        ],
+        [
+          -122.3367865,
+          47.6109018
+        ],
+        [
+          -122.3367398,
+          47.6106546
+        ],
+        [
+          -122.336707,
+          47.6103983
+        ],
+        [
+          -122.3367037,
+          47.6103802
+        ],
+        [
+          -122.3366864,
+          47.6103625
+        ],
+        [
+          -122.336727,
+          47.610344
+        ],
+        [
+          -122.3368198,
+          47.6103053
+        ],
+        [
+          -122.3368637,
+          47.6102869
+        ],
+        [
+          -122.3368831,
+          47.6102789
+        ],
+        [
+          -122.3369154,
+          47.6102658
+        ],
+        [
+          -122.336899,
+          47.6102472
+        ],
+        [
+          -122.336897,
+          47.6102324
+        ],
+        [
+          -122.3369092,
+          47.6102167
+        ],
+        [
+          -122.3369354,
+          47.6102059
+        ],
+        [
+          -122.3377475,
+          47.6098712
+        ],
+        [
+          -122.3377616,
+          47.60985
+        ],
+        [
+          -122.3378583,
+          47.6098079
+        ],
+        [
+          -122.3379583,
+          47.6097647
+        ],
+        [
+          -122.33798,
+          47.6097675
+        ],
+        [
+          -122.3384054,
+          47.6095889
+        ],
+        [
+          -122.338787,
+          47.6094287
+        ],
+        [
+          -122.3388147,
+          47.6094176
+        ],
+        [
+          -122.3388418,
+          47.6094161
+        ],
+        [
+          -122.3388625,
+          47.6094247
+        ],
+        [
+          -122.3388821,
+          47.6094449
+        ],
+        [
+          -122.3389098,
+          47.6094325
+        ],
+        [
+          -122.3389235,
+          47.6094265
+        ],
+        [
+          -122.3390192,
+          47.6093846
+        ],
+        [
+          -122.3391078,
+          47.6093458
+        ],
+        [
+          -122.3391355,
+          47.6093339
+        ],
+        [
+          -122.3391232,
+          47.6093204
+        ],
+        [
+          -122.3391122,
+          47.6093007
+        ],
+        [
+          -122.3391212,
+          47.6092824
+        ],
+        [
+          -122.3391448,
+          47.6092641
+        ],
+        [
+          -122.3395043,
+          47.6091144
+        ],
+        [
+          -122.3394619,
+          47.6090677
+        ],
+        [
+          -122.33986,
+          47.6089033
+        ],
+        [
+          -122.3398761,
+          47.608897
+        ],
+        [
+          -122.3400015,
+          47.6088449
+        ],
+        [
+          -122.3400955,
+          47.60875
+        ],
+        [
+          -122.340128,
+          47.6087332
+        ],
+        [
+          -122.3401535,
+          47.608765
+        ],
+        [
+          -122.340167,
+          47.6087598
+        ],
+        [
+          -122.3401867,
+          47.6087526
+        ],
+        [
+          -122.3405401,
+          47.6086058
+        ],
+        [
+          -122.3405594,
+          47.6085978
+        ],
+        [
+          -122.3405783,
+          47.6085899
+        ]
+      ],
+      "metres": 576.39,
+      "ways": [
+        550966025,
+        550966039,
+        550968226,
+        550968228,
+        550968237,
+        1151017642,
+        550968238,
+        550968224,
+        550968221,
+        1151017641,
+        337062064,
+        1097537739,
+        1151017640,
+        550968713,
+        550968702,
+        550968701,
+        1150992314,
+        1151360858,
+        550963711,
+        550963714,
+        550963710,
+        1151100355,
+        550960251,
+        550960245,
+        550960244,
+        1151100353,
+        1070101854,
+        1070101855,
+        1027523807,
+        1027523808,
+        1151100351,
+        550806345,
+        550806355,
+        550806337
+      ],
+      "kerbs": [
+        {
+          "p": [
+            -122.3365379,
+            47.6117998
+          ],
+          "kind": "lowered",
+          "tactile": "no"
+        },
+        {
+          "p": [
+            -122.3366545,
+            47.6117507
+          ],
+          "kind": "lowered",
+          "tactile": "no"
+        },
+        {
+          "p": [
+            -122.3366938,
+            47.6116535
+          ],
+          "kind": "lowered",
+          "tactile": "no"
+        },
+        {
+          "p": [
+            -122.3366395,
+            47.611598
+          ],
+          "kind": "lowered",
+          "tactile": "no"
+        },
+        {
+          "p": [
+            -122.336727,
+            47.610344
+          ],
+          "kind": "lowered",
+          "tactile": "no"
+        },
+        {
+          "p": [
+            -122.3368831,
+            47.6102789
+          ],
+          "kind": "lowered",
+          "tactile": "no"
+        },
+        {
+          "p": [
+            -122.3377616,
+            47.60985
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        },
+        {
+          "p": [
+            -122.3379583,
+            47.6097647
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        },
+        {
+          "p": [
+            -122.3389098,
+            47.6094325
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        },
+        {
+          "p": [
+            -122.3391078,
+            47.6093458
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        },
+        {
+          "p": [
+            -122.3401535,
+            47.608765
+          ],
+          "kind": "lowered",
+          "tactile": "yes"
+        }
+      ],
+      "crossings": [
+        {
+          "p": [
+            -122.3365962,
+            47.6117753
+          ],
+          "node": 10707424091,
+          "signals": "yes"
+        },
+        {
+          "p": [
+            -122.3366519,
+            47.6116077
+          ],
+          "node": 10707424092,
+          "signals": "yes"
+        },
+        {
+          "p": [
+            -122.3368198,
+            47.6103053
+          ],
+          "node": 10711113624,
+          "signals": "yes"
+        },
+        {
+          "p": [
+            -122.3378583,
+            47.6098079
+          ],
+          "node": 10711113618,
+          "signals": "yes"
+        },
+        {
+          "p": [
+            -122.3384054,
+            47.6095889
+          ],
+          "node": 10711113647,
+          "signals": "unknown"
+        },
+        {
+          "p": [
+            -122.3389235,
+            47.6094265
+          ],
+          "node": 6363977383,
+          "signals": "yes"
+        },
+        {
+          "p": [
+            -122.3390192,
+            47.6093846
+          ],
+          "node": 10708025967,
+          "signals": "yes"
+        },
+        {
+          "p": [
+            -122.3395043,
+            47.6091144
+          ],
+          "node": 10708025971,
+          "signals": "unknown"
+        },
+        {
+          "p": [
+            -122.33986,
+            47.6089033
+          ],
+          "node": 10708025959,
+          "signals": "unknown"
+        },
+        {
+          "p": [
+            -122.340128,
+            47.6087332
+          ],
+          "node": 10708025945,
+          "signals": "unknown"
+        }
+      ],
+      "inclines": [],
+      "lifts": [
+        3397455479
+      ]
+    }
+  },
+  "card": {
+    "title": "Saturday with the twins",
+    "steps": [
+      {
+        "owner": "market",
+        "source": "ppm-walk-waterfront",
+        "text": "Leave the Market clock at 10:45 am. Go past Pike Place Bakery and take the Leland elevator to Level 1."
+      },
+      {
+        "owner": "city",
+        "source": "ppm-walk-waterfront",
+        "text": "Cross Western Avenue at Pike Street. Turn right toward the pergola by the garage."
+      },
+      {
+        "owner": "market",
+        "source": "ppm-walk-waterfront",
+        "text": "At the end of the pergola, take the garage elevator to Level 1 for Alaskan Way."
+      },
+      {
+        "owner": "none",
+        "source": "seattle-center-park",
+        "text": "From the garage elevator, we’re on our own for 199 meters to Pier 59. Head south and cross Alaskan Way at Pike Street. Watch for bikes and two driveways."
+      },
+      {
+        "owner": "aquarium",
+        "source": "fwp-elevator-owner",
+        "text": "If the garage elevator is out, call 206-693-6139 to check the Ocean Pavilion elevator. If it works, take Overlook Walk to it and ride down. Pier 59 is across the plaza."
+      },
+      {
+        "owner": "aquarium",
+        "source": "aquarium-santa",
+        "text": "At Pier 59, ask for Window on Washington Waters. Santa dives there at 11:30 am and 2:30 pm."
+      }
+    ],
+    "help": {
+      "label": "Call the Market Parking Team",
+      "tel": "206-774-5316",
+      "source": "ppm-parking"
+    },
+    "closing": "Every child deserves to wave back."
+  },
+  "script": {
+    "to": "Pike Place Market Parking Team",
+    "owner": "market",
+    "tel": "206-774-5316",
+    "say": "Hi, I’m Mai. I’m taking my twins from the Market to the Aquarium on Saturday, December 12. We’ll leave the Market clock at 10:45 am with a double stroller.",
+    "asks": [
+      {
+        "q": "Will the Leland elevator and the garage elevator at the end of the pergola be running?"
+      },
+      {
+        "q": "Can we ride both elevators without folding our double stroller?"
+      },
+      {
+        "q": "How many minutes should we allow to wait for and ride the garage elevator?",
+        "dial": "garageTime"
+      },
+      {
+        "q": "Which button in the garage elevator takes us to Alaskan Way?"
+      },
+      {
+        "q": "When do the elevators close for the trip back?"
+      }
+    ],
+    "source": "ppm-parking"
+  },
+  "map": {
+    "zones": [
+      {
+        "owner": "market",
+        "label": "Main Arcade",
+        "sub": "Pike Place Market",
+        "polygon": [
+          [
+            -122.3407114,
+            47.6086474
+          ],
+          [
+            -122.3406682,
+            47.6086238
+          ],
+          [
+            -122.3406466,
+            47.608611
+          ],
+          [
+            -122.3406851,
+            47.6085961
+          ],
+          [
+            -122.3406006,
+            47.6085042
+          ],
+          [
+            -122.3407148,
+            47.6084597
+          ],
+          [
+            -122.340724,
+            47.6084562
+          ],
+          [
+            -122.3408131,
+            47.6084217
+          ],
+          [
+            -122.3408618,
+            47.6084772
+          ],
+          [
+            -122.3408807,
+            47.6084691
+          ],
+          [
+            -122.3410411,
+            47.608403
+          ],
+          [
+            -122.3410649,
+            47.6083932
+          ],
+          [
+            -122.3411044,
+            47.6084357
+          ],
+          [
+            -122.3411328,
+            47.6084659
+          ],
+          [
+            -122.3411359,
+            47.6084696
+          ],
+          [
+            -122.3411244,
+            47.6084741
+          ],
+          [
+            -122.3411112,
+            47.6084796
+          ],
+          [
+            -122.3408046,
+            47.6086083
+          ],
+          [
+            -122.3407114,
+            47.6086474
+          ]
+        ],
+        "tagAt": [
+          -122.3408792,
+          47.6084998
+        ]
+      },
+      {
+        "owner": "market",
+        "label": "Market garage",
+        "sub": "Elevator to Alaskan Way",
+        "polygon": [
+          [
+            -122.3427721,
+            47.6090332
+          ],
+          [
+            -122.3425811,
+            47.6091138
+          ],
+          [
+            -122.3423741,
+            47.609201
+          ],
+          [
+            -122.3422511,
+            47.6090683
+          ],
+          [
+            -122.3421597,
+            47.6091068
+          ],
+          [
+            -122.3421499,
+            47.6090963
+          ],
+          [
+            -122.3421276,
+            47.6090722
+          ],
+          [
+            -122.3421082,
+            47.6090513
+          ],
+          [
+            -122.3421519,
+            47.6090328
+          ],
+          [
+            -122.342199,
+            47.609013
+          ],
+          [
+            -122.342166,
+            47.6089775
+          ],
+          [
+            -122.3421336,
+            47.6089911
+          ],
+          [
+            -122.3421266,
+            47.6089836
+          ],
+          [
+            -122.3419429,
+            47.609061
+          ],
+          [
+            -122.3417556,
+            47.608859
+          ],
+          [
+            -122.3416807,
+            47.6087786
+          ],
+          [
+            -122.3416219,
+            47.6087158
+          ],
+          [
+            -122.3421912,
+            47.6084763
+          ],
+          [
+            -122.3422119,
+            47.6084972
+          ],
+          [
+            -122.3422181,
+            47.6084945
+          ],
+          [
+            -122.3422607,
+            47.6084759
+          ],
+          [
+            -122.3422678,
+            47.6084836
+          ],
+          [
+            -122.342274,
+            47.6084904
+          ],
+          [
+            -122.3422866,
+            47.608504
+          ],
+          [
+            -122.3427721,
+            47.6090332
+          ]
+        ],
+        "tagAt": [
+          -122.3421672,
+          47.6088574
+        ]
+      },
+      {
+        "owner": "aquarium",
+        "label": "Ocean Pavilion",
+        "sub": "Where’s the elevator?",
+        "polygon": [
+          [
+            -122.3426617,
+            47.6078277
+          ],
+          [
+            -122.3424934,
+            47.6078932
+          ],
+          [
+            -122.3425484,
+            47.6079551
+          ],
+          [
+            -122.3424696,
+            47.6079856
+          ],
+          [
+            -122.3424605,
+            47.6079891
+          ],
+          [
+            -122.3428126,
+            47.6083697
+          ],
+          [
+            -122.3428613,
+            47.6084022
+          ],
+          [
+            -122.3428702,
+            47.6084063
+          ],
+          [
+            -122.3428961,
+            47.6084115
+          ],
+          [
+            -122.3429428,
+            47.6084208
+          ],
+          [
+            -122.3429748,
+            47.6084271
+          ],
+          [
+            -122.3429853,
+            47.608427
+          ],
+          [
+            -122.3430064,
+            47.6084267
+          ],
+          [
+            -122.3430293,
+            47.6084035
+          ],
+          [
+            -122.3431291,
+            47.6083033
+          ],
+          [
+            -122.3431492,
+            47.608268
+          ],
+          [
+            -122.3431566,
+            47.6082377
+          ],
+          [
+            -122.3431586,
+            47.6081975
+          ],
+          [
+            -122.3431425,
+            47.6081545
+          ],
+          [
+            -122.3431177,
+            47.608122
+          ],
+          [
+            -122.3431022,
+            47.6081078
+          ],
+          [
+            -122.3430694,
+            47.6080777
+          ],
+          [
+            -122.3428893,
+            47.6079632
+          ],
+          [
+            -122.342883,
+            47.6079592
+          ],
+          [
+            -122.3426617,
+            47.6078277
+          ]
+        ],
+        "tagAt": [
+          -122.3429087,
+          47.6081974
+        ]
+      },
+      {
+        "owner": "transit",
+        "label": "Westlake",
+        "sub": "Link platform",
+        "polygon": [
+          [
+            -122.3370175,
+            47.6115817
+          ],
+          [
+            -122.3369682,
+            47.6115287
+          ],
+          [
+            -122.3356945,
+            47.612068
+          ],
+          [
+            -122.3357438,
+            47.612121
+          ],
+          [
+            -122.3370175,
+            47.6115817
+          ]
+        ],
+        "tagAt": [
+          -122.336356,
+          47.6118249
+        ]
+      },
+      {
+        "owner": "transit",
+        "label": "Westlake",
+        "sub": "Link platform",
+        "polygon": [
+          [
+            -122.3368762,
+            47.611452
+          ],
+          [
+            -122.3368269,
+            47.611399
+          ],
+          [
+            -122.3355532,
+            47.6119383
+          ],
+          [
+            -122.3356025,
+            47.6119913
+          ],
+          [
+            -122.3368762,
+            47.611452
+          ]
+        ],
+        "tagAt": [
+          -122.3362147,
+          47.6116952
+        ]
+      }
+    ],
+    "movers": [],
+    "alerts": [],
+    "attribution": "© OpenStreetMap contributors, ODbL. Map from December 11, 2026. We haven’t checked the route in person."
+  },
+  "fallback": {
+    "t": 225,
+    "label": "Santa’s 2:30 pm dive at Pier 59",
+    "source": "aquarium-santa"
+  }
+}

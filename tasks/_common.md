@@ -1,0 +1,10 @@
+# Rules for every builder (read first)
+- Read `docs/BUILD-PLAN.md` and `docs/SPEC.md` before anything else. SPEC fixes file ownership and interfaces.
+- Write only the files your task names, plus `tasks/notes/<your task name>.md` (decisions, anything you could not do, requests for other owners, exact commands to verify your work).
+- No network in your sandbox. Do not try to install packages. Python: use `app/.venv/bin/python` (fastapi, uvicorn, httpx, anthropic, tavily-python, sse-starlette, beautifulsoup4, pytest, pytest-asyncio, pillow are installed). Node 22 is on PATH (`node --test` works). No npm installs, no CDN links, no build step.
+- Never read, print or copy `app/.env` or anything under `~/.codex`, `~/.config`, `~/.tavily`.
+- Front end: plain ES modules, plain CSS, MapLibre from `app/web/vendor/maplibre/`. Use the tokens and components in `app/web/base.css`; never hard-code colours that exist as tokens. Look target: the warm look board `prototype/look.html` + `prototype/look.css` + `prototype/look.js` (open and read them; they are the approved look). It must feel like someone accompanying you, not a control room: cream and sand surfaces, cocoa text, rounded cards, soft warm shadows, large type, people on the map.
+- Accessibility floor (SPEC): real buttons and links, visible focus, screen reader labels, aria-live for changing results, 44 px touch targets, colour never the only signal, 4.5:1 text contrast, works at 150 % text size and in high contrast, ambient motion only under `html.motion-full`.
+- Words on screen: plain, warm, short English, sentence case, no jargon, no all-caps labels, no exclamation marks, no arrows appended to buttons. Never invent facts, quotes, times or phone numbers: every fact on screen comes from case data. Do not write generators that compose sentences from fragments; use the text in the case file.
+- Fictional travellers stay marked as fictional (one quiet line), map crowd is an illustration (one quiet line). No other disclaimers.
+- Finish with: what you built, how to verify it (commands), what is not done.

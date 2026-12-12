@@ -1,0 +1,30 @@
+{
+  "blocks": {
+    "look": "Screen-printed transit poster illustration. Flat, confident shapes with a fine paper grain and very slight ink misregistration at the edges. Strictly limited palette: deep navy ink, a clear rail blue, a warm signal amber used sparingly for lit windows and lamps, a pale cool grey-white for sky and paper, and one muted evergreen. Strong geometric composition with large quiet areas. Low winter late-afternoon light in a rainy Pacific Northwest city, wet ground with simple reflections. Calm, dignified, quietly hopeful mood.",
+    "rules": "No text, letters, numbers, signs with writing, logos, team emblems, jersey numbers, watermarks or interface elements anywhere in the image. No recognisable real person."
+  },
+  "defaults": {"size": "1024x1024", "background": "opaque", "pre": ["look"], "post": ["rules"]},
+  "items": [
+    {
+      "id": "01_hero_seats",
+      "size": "1536x1024",
+      "subject": "Seen from behind and slightly above: an older man sitting in a manual wheelchair on an accessible viewing platform high in a very large open-air football stadium, and his adult daughter standing close beside him, one arm resting along the back of his chair. They look out over a bright green field far below under floodlights at dusk. The crowd around and below them is reduced to soft rows of simple abstract shapes. Their faces are not visible. Both wear plain winter coats and knit hats in navy and evergreen. The two figures sit in the lower left third; the right two thirds are open stadium bowl and sky."
+    },
+    {
+      "id": "02_station_tower",
+      "subject": "A historic red-brick railway station with a tall slender square clock tower topped by a steep pyramid roof, seen from across a wet street at dusk. The clock face is a plain glowing amber disc with no numerals and no hands. Warm light in the arched ground-floor windows. No people, no vehicles."
+    },
+    {
+      "id": "03_the_gap",
+      "subject": "An empty stretch of wide city sidewalk and a marked crosswalk at dusk in the rain, seen at street level. In the foreground a curb ramp with a tactile paving strip. In the far distance on one side the curved roof arches of a large stadium, on the other side the silhouette of a brick clock tower. Nobody is there. A single street lamp casts an amber pool of light on the wet pavement."
+    },
+    {
+      "id": "04_train_platform",
+      "subject": "A long double-deck commuter train standing at an open-air platform at dusk, seen along the platform edge with a tactile strip running into the distance. Warm amber light in the train windows, one set of doors open with a level boarding ramp laid across the gap. The train body is plain rail blue and pale grey with no markings. No people."
+    },
+    {
+      "id": "05_stadium_gate",
+      "subject": "The outside of a very large football stadium at dusk seen from a plaza: two great curved white roof arches against the sky, a wide open gateway with warm amber light spilling out onto wet paving. A gently sloped ramp with handrails leads up to the gateway. No people, no banners."
+    }
+  ]
+}

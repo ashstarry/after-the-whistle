@@ -1,0 +1,91 @@
+{
+  "query": "First Hill Streetcar service alert December 2026",
+  "follow_up_questions": null,
+  "answer": null,
+  "images": [],
+  "results": [
+    {
+      "url": "https://secretseattle.co/thanksgiving-king-county-metro-holiday-bus-schedule",
+      "title": "Seattle Thanksgiving transit: Metro buses and Link run a Sunday schedule, while the Water Taxi and South Lake Union Streetcar don't run, King County Metro says",
+      "score": 0.5733799,
+      "content": "# Thanksgiving Day: what runs and what doesn’t\n13 Seattle museums and attractions offering free admission in December 2026, from Seattle Art Museum to the Museum of Flight\n\nThe Water Taxi doesn’t sail on Thanksgiving, which affects anyone who usually crosses Elliott Bay from West Seattle. Metro suggests its bus service between West Seattle and Downtown Seattle as the alternative.\n\nThe South Lake Union Streetcar is also out of service for the day, but the First Hill Streetcar will operate on its Sunday schedule. [...] \n\n# Black Friday: a mix of schedules\nOn Friday, Nov. 27, buses return to a regular weekday schedule. Meanwhile Link runs on a Saturday schedule, so expect different light rail frequencies compared to a normal Friday. The First Hill Streetcar will operate on its regular weekday schedule.\n\nThe Water Taxi is back to regular weekday service to West Seattle and Vashon Island, with shuttle routes 773 and 775 running as well.",
+      "raw_content": null,
+      "id": "9058f6-00"
+    },
+    {
+      "url": "https://busschedules.org/bus-schedule-seattle",
+      "title": "Seattle Bus Schedule 2026: Routes, Fares & Live Times",
+      "score": 0.37605008,
+      "content": "# Who Operates Buses and Transit in Seattle?\n| Service | Best used for | What to check |\n|---|---|---|\n| Sound Transit | Regional Link, Sounder and ST Express trips | Regional route, transfer and service alert |\n| Seattle Streetcar | South Lake Union and First Hill corridors | Line, stop, frequency and operating hours |\n| Night Owl | Late-night and early-morning travel | Night route and exact stop | [...] \n# Seattle Link Light Rail & Regional Connections\nFor the old service and its replacement context, see the site’s Seattle–Issaquah Route 554 change guide.\n\n## Seattle Streetcar Schedule & Fare\n\n$3.00\n\nFree\n\n$1.00\n\n10–15 min\n\n### First Hill Streetcar\n\nThe First Hill Line links Capitol Hill, First Hill, Yesler Terrace, Central District, Chinatown-International District and Pioneer Square. [...] \n| Day | Hours | Typical published frequency |\n|---|---|---|\n| Monday–Friday | 5:00 AM–10:30 PM | About 12–15 minutes |\n| Saturday | 6:00 AM–10:30 PM | About 15 minutes |\n| Sunday / holidays | 10:00 AM–8:00 PM | About 18–25 minutes |",
+      "raw_content": null,
+      "id": "3e98e6-01"
+    },
+    {
+      "url": "https://github.com/joncrangle/schematic/issues/192",
+      "title": "Add Seattle Streetcar as an experimental streetcar agency · Issue #192 · joncrangle/schematic · GitHub",
+      "score": 0.31058982,
+      "content": "# Sources\nChecked 2026-11-17 19:49–19:58 UTC. Re-verify before writing the manifest.\n| Kind | URL | Auth | Evidence at check time |\n|---|---|---|---|\n| Trip updates |  | None | HTTP 200, 19:49:38Z header, 1,104 shared entities. On current Tuesday service, First Hill route 102638 trip 552956971, stop 1672 12th & Jackson, sequence 4 of 10, pickup permitted, predicted 19:52:27Z, +112 seconds, exact join to vehicle 404. Later reads again show live predictions with the same trip/vehicle. | [...] \n# Alerts\n| Channel | URL | Declare? | Current advisories seen |\n|---|---|---|---|\n| King County GTFS-RT Alerts |  | Yes | 81 shared entities, header 19:56:18Z. Active ID 99004, informed agency 23 route 100340, South Lake Union reduced to about 18-minute service from 14:53Z Nov 17 through 05:33Z Nov 18. No First Hill route-specific alert was found in this bounded read. | [...] \n# Rider reference\n- SDOT Seattle Streetcar, First Hill and South Lake Union.\n- SDOT directs riders to OneBusAway for arrival times and Metro for service advisories. Use the published King County feeds for the application.\n- Include both named lines. The dated SDOT map shows the proposed downtown connector with a dotted line. Exclude that proposal and preserve the current disconnection.",
+      "raw_content": null,
+      "id": "02b37f-02"
+    },
+    {
+      "url": "https://stevemunro.ca/2026/11/12/ttc-service-changes-effective-sunday-december-20-2026",
+      "title": "TTC Service Changes Effective Sunday, December 20, 2026 – Steve Munro",
+      "score": 0.28666824,
+      "content": "# Rapid Transit Service\nIn the November schedules, crew step backs were implemented on Line 2 BD at both Kennedy and Kipling Stations. Extra travel time was added to schedules in the late evening. These changes will be reversed in the Holiday schedules due to workforce considerations. Service levels are not changed.\n\n### Streetcar Service\n\nStreetcar Service [...] Temporary additional service was implemented on 505 Dundas in November to use up surplus operators at Leslie Barns. This extra service will be removed during all time periods. [...] Run as Directed (RAD) crews will be dropped over the holidays for workforce considerations.\n\n### Bus Service\n\nBus Service\n\nAll school trips serving secondary schools will be dropped, as usual, for the holiday period when the schools are closed.\n\n12 Kingston Road service will be reduced in peak periods and early evenings weekdays, on Saturday afternoons, and on Sunday early evenings.",
+      "raw_content": null,
+      "id": "273a93-03"
+    },
+    {
+      "url": "https://www.kctv5.com/2026/12/09/streetcar-service-suspended-after-collision-with-semi-south-plaza",
+      "title": "Streetcar service suspended after collision with semi south of the Plaza",
+      "score": 0.17795369,
+      "content": "# Semi collides with Streetcar semi south of the Plaza, service resumes between Riverfront and Union Station\nPublished: Dec. 9, 2026 at 3:39 PM CST|Updated: 2 hours ago\n\nKANSAS CITY, Mo. (KCTV) - Kansas City streetcar riders had a bit of a wrench thrown in their plans on Wednesday afternoon.\n\nKC Streetcar announced at about 3:30 p.m. that service was suspended.\n\nKC Streetcar Authority says there are no reported injuries as a result of the collision. [...] KCTV5 crews saw a semi collide with a streetcar at the intersection of Brookside Boulevard and Dr. Martin Luther King Jr. Boulevard, which appeared to push the Streetcar off the track.\n\nThe Streetcar stated just after 3:45 p.m. that service between the Riverfront and Union Station had resumed, but transportation between Union Station and UMKC remained suspended.\n\nCopyright 2026 KCTV. All rights reserved.",
+      "raw_content": null,
+      "id": "bbb7f1-04"
+    },
+    {
+      "url": "https://www.facebook.com/sbarve2/posts/headlines-for-december-8-2026-detroit-michiganqline-service-pause-qline-streetca/29393819783607477",
+      "title": "देवा बर्वे on Facebook: \"Headlines for December 8, 2026 (Detroit & Michigan) ​QLINE Service Pause: QLINE streetcar service in…\"",
+      "score": 0.17738296,
+      "content": "# देवा बर्वे on Facebook: \"Headlines for December 8, 2026 (Detroit & Michigan) ​QLINE Service Pause: QLINE streetcar service in…\"\n\nHeadlines for December 8, 2026 (Detroit & Michigan)\n​QLINE Service Pause: QLINE streetcar service in Detroit is scheduled to pause until 1:30 p.m. on Tuesday, December 8, for a planned joint security exercise with police, fire, and EMS crews. Riders along Woodward Avenue are advised to use alternate transit. [...] \n- Author: देवा बर्वे\n- Posted: 2026-12-08T05:49:09+00:00\n- Shared link: \n- Links: \n- Reactions: 0\n- Comment count: 1\n- Shares: 0\n- Privacy: Public [...] \n\n# Comments\n- देवा बर्वे: 👉✨ Stay connected with us! Don’t miss updates, fun posts, and exclusive content. Hit Follow & Subscribe now on Facebook! 🚀💙",
+      "raw_content": null,
+      "id": "597ad6-05"
+    },
+    {
+      "url": "https://www.facebook.com/groups/959627462637456/posts/1435721528361378",
+      "title": "देवा बर्वे on Facebook: \"Headlines for December 8, 2026 (Detroit & Michigan) ​QLINE Service Pause: QLINE streetcar service in…\"",
+      "score": 0.17441028,
+      "content": "- Author: देवा बर्वे\n- Group: USA Daily News\n- Posted: 2026-12-08T05:49:32+00:00\n- Shared link: \n- Links: \n- Reactions: 0\n- Comment count: 0\n- Shares: 0\n- Privacy: Public group",
+      "raw_content": null,
+      "id": "99254d-06"
+    },
+    {
+      "url": "https://www.cp24.com/local/toronto/2026/12/02/streetcar-service-along-carleton-and-college-routes-set-to-return-to-regular-service",
+      "title": "506 Streetcar set to resume regular service",
+      "score": 0.14694206,
+      "content": "Regular streetcar service is set to return later this week along College and Carlton streets after months of adjusted service.\n\nRegular service on the 506 Carlton streetcar will resume Thursday following the completion of infrastructure maintenance along the route, according to the Toronto Transit Commission (TTC). [...] The work was paused from mid-April to July for the 2026 FIFA World Cup.\n\nBetween July and November, the TTC says diversions continued due to City of Toronto sewer replacement and track replacement work while the TTC continued “overhead infrastructure upgrades and commissioning activities.”\n\n506B Carlton replacement buses will continue to operate alongside streetcars until Dec. 19.",
+      "raw_content": null,
+      "id": "c9c002-07"
+    },
+    {
+      "url": "https://www.sfmta.com/zh-hant/node/43517",
+      "title": "Muni Alerts | SFMTA",
+      "score": 0.14584377,
+      "content": "The Muni Alert webpage provides real-time updates and service alerts for San Francisco's Muni transit system, helping riders stay informed about delays, detours, and other service changes.\n\nSunday, December 6, 2026, 12:37:25 AM\n\nFINAL UPDATE: Outbound M Ocean View cleared and resuming regular service. Expect residual delays.\n\nSunday, December 6, 2026, 12:22:26 AM\n\nAttention: Outbound M Ocean View delayed at Randolph & Arch due to an auto on the trackway. Will update. [...] Saturday, December 5, 2026, 2:26:04 AM\n\nFINAL UPDATE: Delay at Eddy and Steiner has cleared. Inbound/Outbound 31 have resumed regular service.\n\nSaturday, December 5, 2026, 2:16:12 AM\n\nAttention: Inbound/Outbound 31 blocked at Eddy and Steiner by #SFPD activity. Expect delays and reroute around the area.\n\nSaturday, December 5, 2026, 2:11:16 AM\n\nFINAL UPDATE: Delay near Powell and Geary has cleared. Inbound/Outbound Powell Hyde and Powell Mason cable cars resuming regular service. [...] Attention: Outbound F Market & Wharves delayed at Market and Noe by a stalled streetcar.\n\nTuesday, December 1, 2026, 11:09:34 PM\n\nFINAL UPDATE: Delay near Calif",
+      "raw_content": null,
+      "id": "5ce505-08"
+    },
+    {
+      "url": "https://freshcalendars.com/news/christmas-2026-transit-schedules-by-city",
+      "title": "Christmas 2026 Transit Schedules: Sunday Service, Free NYE Rides",
+      "score": 0.14572217,
+      "content": "# Christmas 2026 Transit Schedules: Sunday Service, Free NYE Rides\n## Christmas Eve to New Year’s Day transit service by agency\n| Agency | Christmas Eve, Thu., Dec. 24 | Christmas Day, Fri., Dec. 25 | New Year’s Eve, Thu., Dec. 31 | New Year’s Day, Fri., Jan. 1, 2027 |\n|---|---|---|---|---|\n| TriMet (Portland) | Regular schedule | Buses, Metropolitan Area Express (MAX) and Streetcar on a Sunday schedule; bus lines that do not normally run Sundays are not in service; no Westside Express Service (WES) | All service free after 8 p.m.; MAX runs about every 30-35 minutes until about 3 a.m. | Same as Christmas Day | [...] \n\\Sound Transit: “Additional service may be provided on ST Express and Link if resources allow.”\n\n## Is MARTA really on a Sunday schedule on Christmas Eve?\n\nYes. MARTA’s 2026 holiday table lists Sunday service on bus, rail and streetcar for Thursday, Dec. 24, the same as on Christmas Day. The MBTA, TriMet and Capital Metro run regular service on Christmas Eve, and Sound Transit runs weekday or reduced weekday service by mode. A weekday timetable does not apply in Atlanta on Dec. 24. [...] On New Year’s Eve and New Year’s Day, MARTA keeps Sunday service on bus and streetcar and lists rail as “Modified Sunday.” The page does not define that term, so check the rail line’s schedule page.",
+      "raw_content": null,
+      "id": "1e5af8-09"
+    }
+  ],
+  "response_time": 0.53,
+  "request_id": "9837dbfa-0982-48d2-aaa7-ba9ad6658432",
+  "auth_mode": "keyed"
+}

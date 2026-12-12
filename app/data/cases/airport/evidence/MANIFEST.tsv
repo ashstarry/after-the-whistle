@@ -1,0 +1,29 @@
+# Evidence for case "airport". Fetched Fri 2026-12-11, times Pacific. Raw HTML/PDF/JSON as served; .txt files are plain-text extracts made from them.
+file	fetched	via	url
+www_portseattle_org_node_9897.html	2026-12-11T23:41:00-08:00	direct (found via Tavily search)	https://www.portseattle.org/node/9897 -> https://www.portseattle.org/Wheelchair
+www_portseattle_org_page_public-transit-link-light-rail.html	2026-12-11T23:41:00-08:00	direct	https://www.portseattle.org/page/public-transit-link-light-rail
+www_portseattle_org_faq_where-link-light-rail-station-airport.html	2026-12-11T23:41:00-08:00	direct	https://www.portseattle.org/faq/where-link-light-rail-station-airport
+portseattle_org_blog_all-you-ever-wanted-know-about-link-light-rail-sea-airport.html	2026-12-11T23:41:03-08:00	direct	https://portseattle.org/blog/all-you-ever-wanted-know-about-link-light-rail-sea-airport
+www_portseattle_org_projects_sound-transit-link-light-rail.html	2026-12-11T23:41:03-08:00	direct	https://www.portseattle.org/projects/sound-transit-link-light-rail
+st-seatac-airport-station.html	2026-12-11T23:41:40-08:00	direct	https://www.soundtransit.org/ride-with-us/stops-stations/seatac-airport-station
+st-westlake-station.html	2026-12-11T23:41:40-08:00	direct	https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station
+st-symphony-station.html	2026-12-11T23:41:40-08:00	direct	https://www.soundtransit.org/ride-with-us/stops-stations/symphony-station
+st-service-alerts.html	2026-12-11T23:41:40-08:00	direct	https://www.soundtransit.org/ride-with-us/service-alerts
+st-alerts-feed.json	2026-12-11T23:40:45-08:00	direct (feed header timestamp 23:40:20)	https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json
+st-1-line.html	2026-12-11T23:42:08-08:00	direct	https://www.soundtransit.org/ride-with-us/routes-schedules/1-line
+st-1-line-schedule.pdf	2026-12-11T23:42:18-08:00	direct	https://www.soundtransit.org/sites/default/files/documents/schedule-link-1-line.pdf (text in st-1-line-schedule.txt; rotated stop names recovered separately: Federal Way Downtown, Kent Des Moines, SeaTac/Airport, Tukwila Int'l Blvd, Rainier Beach, Columbia City, Beacon Hill, Stadium, Int'l Dist/Chinatown, Westlake, Univ. of Washington, U District, Northgate, Shoreline South/148th, Mountlake Terrace, Lynnwood City Center)
+www_portseattle_org_faq_how-do-i-get-wheelchair-assistance.html	2026-12-11T23:43:29-08:00	direct	https://www.portseattle.org/faq/how-do-i-get-wheelchair-assistance
+www_portseattle_org_services-amenities_accessible-transportation-and-wheelchair-services.html	2026-12-11T23:43:29-08:00	direct	https://www.portseattle.org/services-amenities/accessible-transportation-and-wheelchair-services
+www_theurbanist_org_2023_10_19_benaroya-hall-closes-key-symphony-station-elevator-outside-concert-hours.html	2026-12-11T23:43:30-08:00	direct	https://www.theurbanist.org/2023/10/19/benaroya-hall-closes-key-symphony-station-elevator-outside-concert-hours
+www_soundtransit_org_ride-with-us_know-before-you-go_transit-accessibility.html	2026-12-11T23:44:03-08:00	direct	https://www.soundtransit.org/ride-with-us/know-before-you-go/transit-accessibility
+seattletransitblog_com_2024_08_20_sound-transit-elevator-escalator-service-going-up.html	2026-12-11T23:44:03-08:00	direct	https://seattletransitblog.com/2024/08/20/sound-transit-elevator-escalator-service-going-up
+tavily/search-westlake-c2-elevator-alert.json	2026-12-11T23:44:44-08:00	tavily search	(search results; includes the expired Westlake Exit C2 elevator alert text)
+mayflowerpark_statements-policies_accessibility.html	2026-12-11T23:45:32-08:00	direct	https://www.mayflowerpark.com/statements-policies/accessibility
+mayflowerpark_seattle-hotel-rooms_accessible-guestroom.html	2026-12-11T23:45:33-08:00	direct	https://www.mayflowerpark.com/seattle-hotel-rooms/accessible-guestroom/
+seattletransitblog_com_2026_02_24_current-and-proposed-overnight-service-along-the-link-1-line.html	2026-12-11T23:48:36-08:00	direct	https://seattletransitblog.com/2026/02/24/current-and-proposed-overnight-service-along-the-link-1-line (lead only: a comment quoted the Port's midnight-4 a.m. bridge closure)
+www_soundtransit_org_blog_platform_new-night-bus-routes-offer-regional-connections-24-7.html	2026-12-11T23:48:52-08:00	direct	https://www.soundtransit.org/blog/platform/new-night-bus-routes-offer-regional-connections-24-7
+st-route-597.html	2026-12-11T23:48:58-08:00	direct	https://www.soundtransit.org/ride-with-us/routes-schedules/597 (page date selector value 2026-12-11)
+www_portseattle_org_services-amenities_bicycle-resources.html	2026-12-11T23:49:54-08:00	direct	https://www.portseattle.org/services-amenities/bicycle-resources
+www_portseattle_org_sea_ground-transportation_public-transit.html	2026-12-11T23:49:55-08:00	direct	https://www.portseattle.org/sea/ground-transportation/public-transit
+ecfr-14-382-125.html	2026-12-11T23:50:20-08:00	direct	https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-14?part=382&section=382.125
+tavily/extract-key-pages.json	2026-12-11T23:52:11-08:00	tavily extract (advanced)	ST transit-accessibility, Port bicycle, Port Link project, Port Wheelchair, ST SeaTac station. Cross-check: all quoted lines match the direct copies, except Tavily's SeaTac station copy lacks the "More info" tab (no 24-hour bridge sentence).

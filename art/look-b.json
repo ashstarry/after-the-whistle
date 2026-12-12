@@ -1,0 +1,19 @@
+{
+  "blocks": {
+    "look": "Warm picture-book illustration painted in gouache with a little coloured pencil, soft rounded shapes, gentle visible paper grain, no hard outlines. Golden late-afternoon light just after rain in a Pacific Northwest city: a butter-yellow and soft peach sky, warm cream and sand buildings, sage and leaf greens, a friendly clear sky blue, small touches of sunflower yellow, shallow puddles catching the light. Kind, calm, hopeful mood. People are drawn simply and tenderly with gentle, content expressions, natural proportions and correct hands, seen at a comfortable middle distance. They are invented characters, not any real person.",
+    "rules": "No text, letters, numbers, signs with writing, logos, team emblems, jersey numbers, watermarks or interface elements anywhere in the image. No recognisable real person."
+  },
+  "defaults": {"size": "1024x1024", "background": "opaque", "pre": ["look"], "post": ["rules"]},
+  "items": [
+    {"id": "b01_hero", "size": "1536x1024", "subject": "A grown daughter in a green raincoat stands with one hand on the shoulder of her elderly father, who sits in a manual wheelchair with a wool blanket over his knees and a knitted cap. They are on an accessible seating platform high in a large open-air football stadium, seen from behind and slightly to the side, looking out together over the bright green field as the low sun breaks through after rain. Plenty of calm sky in the upper left."},
+    {"id": "b02_gap", "size": "1536x1024", "subject": "A wide, quiet city sidewalk after rain leading from a large stadium in the left background toward a red-brick railway station with a tall clock tower (the clock face is blank, with no numerals) in the right distance. In the middle of the long sidewalk, small in the scene, a daughter pushes her father in a wheelchair, the two of them alone on the pavement, long golden shadows, a lowered kerb ramp at a crossing ahead of them."},
+    {"id": "b03_whistle", "subject": "A grown daughter pushing her smiling elderly father in a manual wheelchair along a stadium concourse, he wears a knitted cap and a plain blue-and-green striped scarf, she leans down a little to hear him."},
+    {"id": "b04_encore", "subject": "A cheerful grandmother with silver hair walking with a four-wheeled rollator walker beside her teenage granddaughter outside a large round arena with a sloping roof, evening lamps coming on."},
+    {"id": "b05_market", "subject": "A mother pushing a side-by-side double stroller with two toddlers along a covered market street with flower and fruit stalls, the street sloping down toward a bay with water sparkling in the distance."},
+    {"id": "b06_ferry", "subject": "A man who is blind walking confidently with a yellow Labrador guide dog in a harness along a waterfront walkway, a large white-and-green passenger ferry at the dock behind him, gulls overhead."},
+    {"id": "b07_airport", "subject": "A young woman using a power wheelchair with a small suitcase strapped behind her seat, waiting on a bright light-rail station platform as a modern train arrives, she looks relaxed and independent."},
+    {"id": "b08_show", "subject": "An older couple in evening coats outside a grand old theatre entrance with a glowing blank marquee, one of them walking on forearm crutches, the other holding an umbrella over them both, both laughing."},
+    {"id": "b09_dimsum", "subject": "A grandfather walking with a wooden cane hand in hand with a small grandchild, another grandchild skipping ahead, on a level street beside a streetcar, with a traditional red-and-green ornamental gateway and paper lanterns in the background."},
+    {"id": "b10_clinic", "subject": "A middle-aged woman in a wheelchair and her friend, who walks beside her carrying a tote bag, arriving at a level streetcar stop on a hillside street, a friendly modern hospital building with warm windows behind them."}
+  ]
+}

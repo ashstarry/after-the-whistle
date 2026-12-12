@@ -1,0 +1,27 @@
+/* Where the faces are in each picture (lead, Sat 02:50). Loaded last so that every place that
+   crops a scene picture (stage panel, ending card, trip card header) keeps the people in view.
+   If a picture is replaced, update its line here. */
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="whistle/hero.jpg"] { object-position: 50% 35%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="whistle/arrive.jpg"] { object-position: 50% 60%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="whistle/gap.jpg"] { object-position: 48% 50%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="market/hero.jpg"] { object-position: 50% 45%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="market/arrive.jpg"] { object-position: 50% 67%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="market/gap.jpg"] { object-position: 78% 60%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="encore/hero.jpg"] { object-position: 50% 29%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="encore/arrive.jpg"] { object-position: 50% 52%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="encore/gap.jpg"] { object-position: 44% 50%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="ferry/hero.jpg"] { object-position: 50% 5%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="ferry/arrive.jpg"] { object-position: 50% 52%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="ferry/gap.jpg"] { object-position: 88% 55%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="show/hero.jpg"] { object-position: 50% 60%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="show/arrive.jpg"] { object-position: 50% 60%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="show/gap.jpg"] { object-position: 68% 50%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="dimsum/hero.jpg"] { object-position: 50% 40%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="dimsum/arrive.jpg"] { object-position: 50% 43%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="dimsum/gap.jpg"] { object-position: 50% 50%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="clinic/hero.jpg"] { object-position: 50% 40%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="clinic/arrive.jpg"] { object-position: 50% 40%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="clinic/gap.jpg"] { object-position: 46% 50%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="airport/hero.jpg"] { object-position: 50% 24%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="airport/arrive.jpg"] { object-position: 50% 22%; }
+:is(.st-picture, .st-finale, .st-art, .st-end, .take-hero, .screen) img[src$="airport/gap.jpg"] { object-position: 20% 50%; }

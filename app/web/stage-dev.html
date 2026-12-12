@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play the trip</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="stage.css">
+</head>
+<body>
+  <main id="screen" tabindex="-1"></main>
+  <script type="module">
+    import { mount } from './stage.js';
+    document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'motion-calm' : 'motion-full');
+    const screen = document.querySelector('main');
+    async function load(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Case unavailable');
+      return response.json();
+    }
+    try {
+      const params = new URLSearchParams(location.search);
+      const id = encodeURIComponent(params.get('id') || 'whistle');
+      const data = await load('/api/cases/' + id).catch(() => load('../data/cases/' + id + '/case.json'));
+      document.title = data.title;
+      const unmount = mount(screen, { params, standalone: true }, data);
+      addEventListener('pagehide', event => { if (!event.persisted) unmount(); });
+    } catch (error) {
+      screen.textContent = 'We couldn’t open this trip.';
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1711 @@
+{
+  "id": "airport",
+  "status": "ready",
+  "title": "Can I make the last train with my suitcase?",
+  "summary": "Sea-Tac to Westlake by train",
+  "persona": {
+    "who": "Mira",
+    "line": "Mira travels alone in a power chair",
+    "fictional": true,
+    "story": [
+      "I’m Mira. I’m 29 and I’m flying to Seattle on my own.",
+      "Say we reach the gate at 11:10 pm on Saturday.",
+      "First I need my power chair back. Then there’s my suitcase. I can’t pull it while I drive.",
+      "Can I make the last train with my suitcase?"
+    ],
+    "portrait": "art/airport/portrait.jpg",
+    "hero": "art/airport/hero.jpg"
+  },
+  "trip": [
+    {
+      "k": "Flight",
+      "v": "Sea-Tac, Saturday, December 12, 2026. Your plane reaches the gate at 11:10 pm."
+    },
+    {
+      "k": "Last train",
+      "v": "The last 1 Line train toward Lynnwood leaves Sea-Tac at 12:06 am Sunday and reaches Westlake at 12:45 am."
+    },
+    {
+      "k": "Hotel",
+      "v": "The map shows about 187 meters from Westlake Exit C1 to the Mayflower Park Hotel at 405 Olive Way."
+    },
+    {
+      "k": "Suitcase",
+      "v": "These times assume someone helps with your bag at both ends."
+    }
+  ],
+  "place": {
+    "label": "Westlake",
+    "center": [-122.338384, 47.6110112],
+    "far": true,
+    "view": {
+      "center": [-122.29902, 47.44502],
+      "zoom": 15.85,
+      "pitch": 50,
+      "bearing": -20
+    }
+  },
+  "clock": {
+    "zero": "the plane reaches the gate",
+    "zeroClock": "11:10 pm",
+    "max": 65,
+    "speed": 1.1
+  },
+  "gap": {
+    "n": "293 m",
+    "t": "no one has promised to take your bag"
+  },
+  "owners": {
+    "airline": {
+      "kind": "host",
+      "label": "Airline staff"
+    },
+    "port": {
+      "kind": "city",
+      "label": "Port of Seattle"
+    },
+    "transit": {
+      "kind": "transit",
+      "label": "Sound Transit"
+    },
+    "hotel": {
+      "kind": "host",
+      "label": "Hotel staff"
+    },
+    "none": {
+      "kind": "none",
+      "label": "No one"
+    }
+  },
+  "dials": [
+    {
+      "id": "chair",
+      "type": "range",
+      "label": "Wait for my chair",
+      "unit": "min",
+      "min": 10,
+      "max": 60,
+      "default": 25,
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "pace",
+      "type": "choice",
+      "label": "My pace",
+      "options": [
+        {
+          "id": "steady",
+          "label": "Steady"
+        },
+        {
+          "id": "unhurried",
+          "label": "Unhurried"
+        }
+      ],
+      "default": "steady",
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "lift",
+      "type": "switch",
+      "label": "South elevator works",
+      "default": true,
+      "main": true
+    },
+    {
+      "id": "pickup",
+      "type": "range",
+      "label": "Wait for wheelchair help",
+      "unit": "min",
+      "min": 0,
+      "max": 30,
+      "default": 5,
+      "unknown": true
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "claim",
+      "what": "Getting to baggage claim and collecting your bag",
+      "minutes": 13,
+      "why": "This example starts in the main terminal. Your gate and the wait at the carousel can change the time."
+    },
+    {
+      "id": "skybridge",
+      "what": "Elevator to Skybridge 6",
+      "minutes": 2,
+      "why": "Allow for a short wait, one floor up and 29 meters to the bridge."
+    },
+    {
+      "id": "platformLift",
+      "what": "Elevator to the platform",
+      "minutes": 2,
+      "why": "Allow for a short wait, the ride up and about 5 meters to the train."
+    }
+  ],
+  "legs": [
+    {
+      "id": "chair",
+      "owner": "airline",
+      "kind": "stay",
+      "label": "Wait for my chair",
+      "who": "At the plane door",
+      "source": "ecfr-chair",
+      "minutes": {
+        "dial": "chair"
+      },
+      "scene": {
+        "title": "When will you get your chair back?",
+        "text": "Your plane reaches the gate at 11:10 pm. The airline must return your chair promptly, but the rule gives no time in minutes.",
+        "plates": [
+          {
+            "source": "ecfr-chair",
+            "kind": "normal",
+            "quote": "timely return of passengers' wheelchairs"
+          }
+        ],
+        "facts": [
+          {
+            "n": "56 min",
+            "t": "from the gate to the last train"
+          }
+        ],
+        "task": "Ask the crew to bring your chair to the plane door.",
+        "art": "art/airport/hero.jpg"
+      },
+      "at": [-122.3013007, 47.445462]
+    },
+    {
+      "id": "claim",
+      "owner": "airline",
+      "kind": "move",
+      "label": "Pick up my suitcase",
+      "who": "With airline staff",
+      "source": "port-wheelchair",
+      "minutes": {
+        "fixed": 13
+      },
+      "scene": {
+        "title": "Who can help at baggage claim?",
+        "text": "Airline staff can help you reach the carousel. The airport doesn’t say if they’ll go on to the station. The map shows a rough route.",
+        "plates": [
+          {
+            "source": "port-wheelchair",
+            "kind": "normal",
+            "quote": "From arrival gates to the baggage claim and ground transportation locations"
+          }
+        ],
+        "facts": [
+          {
+            "n": "13 min",
+            "t": "estimated time to reach the carousel and get your bag"
+          }
+        ],
+        "task": "Ask who can help you collect your suitcase."
+      },
+      "path": [
+        [-122.3013007, 47.445462],
+        [-122.3006609, 47.4448687]
+      ],
+      "sketch": true
+    },
+    {
+      "id": "prospect",
+      "owner": "port",
+      "kind": "stay",
+      "label": "Wait for wheelchair help",
+      "who": "At baggage claim",
+      "source": "st-prospect",
+      "minutes": {
+        "dial": "pickup"
+      },
+      "scene": {
+        "title": "Can someone meet you at baggage claim?",
+        "text": "Prospect Airport Services offers wheelchair help to the station until 1:30 am if you call ahead. Ask if someone can take your suitcase, too.",
+        "plates": [
+          {
+            "source": "st-prospect",
+            "kind": "normal",
+            "quote": "call Prospect Airport Services at 206-246-1550 in advance"
+          }
+        ],
+        "facts": [
+          {
+            "n": "206-246-1550",
+            "t": "Prospect Airport Services"
+          }
+        ],
+        "task": "Before you fly, agree on a meeting spot and ask how long you might wait."
+      },
+      "at": [-122.3006609, 47.4448687]
+    },
+    {
+      "id": "skybridge",
+      "owner": "port",
+      "kind": "move",
+      "label": "Elevator to Skybridge 6",
+      "who": "On the fourth floor",
+      "source": "port-directions",
+      "minutes": {
+        "fixed": 2
+      },
+      "scene": {
+        "title": "Head up to Skybridge 6",
+        "text": "Take an elevator to the fourth floor. The bridge leads to the garage walkway.",
+        "plates": [
+          {
+            "source": "port-directions",
+            "kind": "normal",
+            "quote": "head up to the fourth floor and cross the skybridge to the parking garage level."
+          }
+        ],
+        "facts": [
+          {
+            "n": "2 min",
+            "t": "our estimate for the elevator and 29 meters to the bridge"
+          }
+        ],
+        "task": "Ask which elevator takes you from your carousel to Skybridge 6.",
+        "art": "art/airport/gap.jpg"
+      },
+      "path": [
+        [-122.3006609, 47.4448687],
+        [-122.300675, 47.4448587],
+        [-122.3006017, 47.4448169],
+        [-122.300536, 47.4448616],
+        [-122.300489, 47.4448336],
+        [-122.3004717, 47.4448215],
+        [-122.30041, 47.4447816]
+      ],
+      "kerbs": [
+        {
+          "p": [-122.3006609, 47.4448687],
+          "kind": "lift"
+        }
+      ],
+      "osmWays": [
+        1197103902,
+        1197103895,
+        98497697,
+        98497696
+      ],
+      "crossings": [],
+      "inclines": [],
+      "lifts": [
+        11107919128
+      ],
+      "metres": 28.8
+    },
+    {
+      "id": "gap",
+      "owner": "none",
+      "kind": "move",
+      "label": "Cross the garage",
+      "who": "Skybridge 6 to Link",
+      "source": "port-cart-skybridge",
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 7,
+          "unhurried": 10
+        }
+      },
+      "scene": {
+        "title": "Who can take your suitcase?",
+        "text": "The free cart stops at midnight. Ask if it can take your bag while you roll alongside.",
+        "plates": [
+          {
+            "source": "port-cart-skybridge",
+            "kind": "normal",
+            "quote": "Shuttles load near the entrance to the skybridge to the main terminal and operate continuously between 5 a.m. and 12 a.m."
+          }
+        ],
+        "facts": [
+          {
+            "n": "293 m",
+            "t": "to the station on the map, with no steps shown"
+          },
+          {
+            "n": "7 or 10 min",
+            "t": "at a steady or unhurried pace"
+          }
+        ],
+        "task": "Arrange help for the whole walkway in case the cart has stopped.",
+        "art": "art/airport/gap.jpg"
+      },
+      "path": [
+        [-122.30041, 47.4447816],
+        [-122.300102, 47.4445695],
+        [-122.3000145, 47.4445117],
+        [-122.3000018, 47.4445203],
+        [-122.2999824, 47.4445336],
+        [-122.299962, 47.4445475],
+        [-122.2994396, 47.4449046],
+        [-122.2978904, 47.4448902],
+        [-122.2978038, 47.4448919],
+        [-122.2971824, 47.4453102]
+      ],
+      "kerbs": [],
+      "osmWays": [
+        37017724,
+        98374227,
+        98374666,
+        103929483
+      ],
+      "crossings": [],
+      "inclines": [],
+      "lifts": [],
+      "metres": 292.7
+    },
+    {
+      "id": "south",
+      "owner": "transit",
+      "kind": "move",
+      "label": "Elevator to the platform",
+      "who": "At SeaTac/Airport",
+      "source": "st-1line-pdf",
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 3,
+          "unhurried": 4
+        }
+      },
+      "scene": {
+        "title": "Take the south elevator up",
+        "text": "The map shows a south elevator to the platform. The airport lists service until 1:00 am, but the last train to Westlake leaves at 12:06 am.",
+        "plates": [
+          {
+            "source": "port-link-hours",
+            "kind": "normal",
+            "quote": "Link Light Rail service runs from 5 a.m. to 1 a.m. on Monday through Saturday"
+          },
+          {
+            "source": "st-1line-pdf",
+            "kind": "normal",
+            "quote": "12:06 a.m."
+          }
+        ],
+        "facts": [
+          {
+            "n": "3 or 4 min",
+            "t": "to the platform at a steady or unhurried pace"
+          }
+        ],
+        "task": "Follow signs for Lynnwood and ask for help getting your bag aboard.",
+        "art": "art/airport/gap.jpg"
+      },
+      "when": {
+        "lift": true
+      },
+      "path": [
+        [-122.2971824, 47.4453102],
+        [-122.2971179, 47.4453501],
+        [-122.2969092, 47.4452238],
+        [-122.296899, 47.4452236],
+        [-122.2968946, 47.4451755],
+        [-122.2968925, 47.4451856],
+        [-122.2968603, 47.4451861],
+        [-122.2968359, 47.4451865]
+      ],
+      "kerbs": [
+        {
+          "p": [-122.2968946, 47.4451755],
+          "kind": "lift"
+        }
+      ],
+      "osmWays": [
+        103929483,
+        98374246,
+        827129944,
+        827129945,
+        827129946
+      ],
+      "crossings": [],
+      "inclines": [],
+      "lifts": [
+        7722076237
+      ],
+      "metres": 39.2
+    },
+    {
+      "id": "detour",
+      "owner": "transit",
+      "kind": "move",
+      "label": "Try the north elevator",
+      "who": "At SeaTac/Airport",
+      "source": "st-1line-pdf",
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 5,
+          "unhurried": 7
+        }
+      },
+      "scene": {
+        "title": "What if the south elevator is out?",
+        "text": "The map shows a second elevator north of the entrance. The airport lists service until 1:00 am, but the last train to Westlake leaves at 12:06 am.",
+        "plates": [
+          {
+            "source": "port-link-hours",
+            "kind": "normal",
+            "quote": "Link Light Rail service runs from 5 a.m. to 1 a.m. on Monday through Saturday"
+          },
+          {
+            "source": "st-1line-pdf",
+            "kind": "normal",
+            "quote": "12:06 a.m."
+          }
+        ],
+        "facts": [
+          {
+            "n": "61 m",
+            "t": "extra to the north elevator"
+          },
+          {
+            "n": "5 or 7 min",
+            "t": "in all at a steady or unhurried pace"
+          }
+        ],
+        "task": "Call or text Sound Transit Security at 206-398-5268 to check the north elevator.",
+        "art": "art/airport/gap.jpg"
+      },
+      "when": {
+        "lift": false
+      },
+      "path": [
+        [-122.2971824, 47.4453102],
+        [-122.2971179, 47.4453501],
+        [-122.2969092, 47.4452238],
+        [-122.296899, 47.4452236],
+        [-122.2968946, 47.4451755],
+        [-122.296899, 47.4452236],
+        [-122.2969092, 47.4452238],
+        [-122.2971179, 47.4453501],
+        [-122.2969496, 47.4454724],
+        [-122.2969551, 47.4455609],
+        [-122.2969348, 47.4455614],
+        [-122.2969203, 47.4455619],
+        [-122.296922, 47.4455831],
+        [-122.2969222, 47.4455748],
+        [-122.2968636, 47.4455768]
+      ],
+      "kerbs": [
+        {
+          "p": [-122.2968946, 47.4451755],
+          "kind": "lift"
+        },
+        {
+          "p": [-122.296922, 47.4455831],
+          "kind": "lift"
+        }
+      ],
+      "osmWays": [
+        103929483,
+        98374246,
+        827129944,
+        98374667,
+        827129949,
+        827129952,
+        827129954,
+        827129953
+      ],
+      "crossings": [],
+      "inclines": [],
+      "lifts": [
+        7722076237,
+        7722076252
+      ],
+      "metres": 99.7
+    },
+    {
+      "id": "link",
+      "owner": "transit",
+      "kind": "move",
+      "label": "Train to Westlake",
+      "who": "On the 1 Line",
+      "source": "st-1line-pdf",
+      "minutes": {
+        "fixed": 0
+      },
+      "scene": {
+        "title": "If you catch the last train",
+        "text": "The 12:06 am train reaches Westlake at 12:45 am. The map shows a rough route.",
+        "plates": [
+          {
+            "source": "st-1line-pdf",
+            "kind": "normal",
+            "quote": "12:45 a.m."
+          }
+        ],
+        "facts": [
+          {
+            "n": "39 min",
+            "t": "on the last train to Westlake"
+          }
+        ],
+        "task": "Ask which elevator will take you to 3rd and Pine near Exit C1.",
+        "art": "art/airport/arrive.jpg"
+      },
+      "path": [
+        [-122.2968266, 47.4453482],
+        [-122.2968663, 47.4458924],
+        [-122.2968928, 47.4462296],
+        [-122.2968965, 47.4462935],
+        [-122.2969056, 47.4463588],
+        [-122.2969191, 47.4464497],
+        [-122.2969526, 47.4466421],
+        [-122.2969961, 47.4469522],
+        [-122.2970023, 47.4470117],
+        [-122.2970067, 47.4470507],
+        [-122.2970101, 47.447087],
+        [-122.2970123, 47.4471258],
+        [-122.2970235, 47.4474102],
+        [-122.2970265, 47.4480107],
+        [-122.2970167, 47.4483691],
+        [-122.2970188, 47.4485059],
+        [-122.297024, 47.4486157],
+        [-122.2970371, 47.4487388],
+        [-122.2970528, 47.4488253],
+        [-122.2970829, 47.4489379],
+        [-122.2971235, 47.4490489],
+        [-122.2971746, 47.4491579],
+        [-122.2972358, 47.4492644],
+        [-122.297307, 47.4493681],
+        [-122.2973878, 47.4494685],
+        [-122.2974779, 47.4495651],
+        [-122.297577, 47.4496576],
+        [-122.297661, 47.4497273],
+        [-122.2977595, 47.4498013],
+        [-122.2978869, 47.4498893],
+        [-122.298062, 47.4500031],
+        [-122.2985637, 47.4503254],
+        [-122.2988261, 47.4504963],
+        [-122.2989958, 47.4506138],
+        [-122.2990626, 47.4506627],
+        [-122.2992189, 47.4507849],
+        [-122.2993669, 47.4509117],
+        [-122.2995065, 47.4510429],
+        [-122.2996372, 47.4511782],
+        [-122.2997588, 47.4513174],
+        [-122.2998711, 47.4514601],
+        [-122.2999739, 47.4516061],
+        [-122.3000669, 47.4517551],
+        [-122.3001499, 47.4519067],
+        [-122.300186, 47.4519794],
+        [-122.3002229, 47.4520608],
+        [-122.3002856, 47.4522169],
+        [-122.3003379, 47.4523747],
+        [-122.3003796, 47.452534],
+        [-122.3004109, 47.4526944],
+        [-122.3004314, 47.4528555],
+        [-122.3004381, 47.4529428],
+        [-122.3004423, 47.4530411],
+        [-122.3004433, 47.4533128],
+        [-122.3004472, 47.4542569],
+        [-122.3004366, 47.4551001],
+        [-122.3004303, 47.4559347],
+        [-122.3004134, 47.4563057],
+        [-122.3003712, 47.4566138],
+        [-122.3002594, 47.4570318],
+        [-122.3001159, 47.4573628],
+        [-122.2999682, 47.4576225],
+        [-122.2997255, 47.457962],
+        [-122.2994365, 47.4582873],
+        [-122.2991094, 47.4585897],
+        [-122.2986326, 47.4589792],
+        [-122.298122, 47.45937],
+        [-122.2973328, 47.4599977],
+        [-122.2963601, 47.4607752],
+        [-122.2962264, 47.4608818],
+        [-122.3279766, 47.5997474],
+        [-122.3280644, 47.5999918],
+        [-122.3282064, 47.6002243],
+        [-122.3283994, 47.6004395],
+        [-122.3286388, 47.6006323],
+        [-122.3304056, 47.6018209],
+        [-122.3305344, 47.601912],
+        [-122.3306526, 47.6020094],
+        [-122.3307593, 47.6021126],
+        [-122.3317016, 47.6031492],
+        [-122.3317503, 47.6032027],
+        [-122.3319307, 47.6034351],
+        [-122.3351838, 47.6069978],
+        [-122.3354605, 47.6072662],
+        [-122.3363054, 47.6081879],
+        [-122.3363872, 47.6082772],
+        [-122.3366053, 47.608547],
+        [-122.3380928, 47.6101657],
+        [-122.3381526, 47.6102332],
+        [-122.3381999, 47.6103051],
+        [-122.338234, 47.6103803],
+        [-122.3382544, 47.6104577],
+        [-122.3382609, 47.6105362],
+        [-122.3382532, 47.6106146],
+        [-122.3382316, 47.6106919],
+        [-122.3381963, 47.6107668],
+        [-122.3381479, 47.6108384],
+        [-122.338087, 47.6109054],
+        [-122.3380146, 47.610967],
+        [-122.3379317, 47.6110224],
+        [-122.3378395, 47.6110705],
+        [-122.3358957, 47.6118801],
+        [-122.338384, 47.6110112]
+      ],
+      "sketch": true,
+      "rideMinutes": 39
+    },
+    {
+      "id": "hotel",
+      "owner": "none",
+      "kind": "move",
+      "label": "Westlake to the hotel",
+      "who": "From Westlake Exit C1",
+      "source": "mayflower-room",
+      "minutes": {
+        "fixed": 0
+      },
+      "scene": {
+        "title": "Who can meet you at Exit C1?",
+        "text": "From 3rd and Pine, cross 4th Avenue at Pine and head toward Olive Way. The map ends beside the Mayflower Park Hotel at 405 Olive Way. The entrance isn’t marked.",
+        "plates": [
+          {
+            "source": "mayflower-room",
+            "kind": "normal",
+            "quote": "Mayflower Park Hotel 405 Olive Way, Seattle, WA 98101"
+          }
+        ],
+        "facts": [
+          {
+            "n": "187 m",
+            "t": "from Exit C1 to the side of the hotel on the map"
+          },
+          {
+            "n": "1 crossing",
+            "t": "with two lowered curbs and no audible signal on the map"
+          },
+          {
+            "n": "4 or 7 min",
+            "t": "at a steady or unhurried pace, plus time to cross"
+          }
+        ],
+        "task": "Ask hotel staff to meet you at Exit C1 and show you the step-free way in.",
+        "art": "art/airport/arrive.jpg"
+      },
+      "path": [
+        [-122.338384, 47.6110112],
+        [-122.338361, 47.6109867],
+        [-122.3378556, 47.611199],
+        [-122.3378239, 47.6112122],
+        [-122.3378065, 47.6112357],
+        [-122.337814, 47.6112595],
+        [-122.3377846, 47.6112713],
+        [-122.3377746, 47.6112755],
+        [-122.3377233, 47.6112988],
+        [-122.3376374, 47.6113378],
+        [-122.337571, 47.6113662],
+        [-122.3376597, 47.6114623],
+        [-122.3377382, 47.6115473],
+        [-122.3378079, 47.6116228],
+        [-122.3378444, 47.6116624],
+        [-122.3383085, 47.6121645],
+        [-122.338318, 47.6121896],
+        [-122.3383089, 47.6122008]
+      ],
+      "kerbs": [
+        {
+          "p": [-122.3377846, 47.6112713],
+          "kind": "lowered"
+        },
+        {
+          "p": [-122.3377233, 47.6112988],
+          "kind": "crossing-no-sound"
+        },
+        {
+          "p": [-122.3376374, 47.6113378],
+          "kind": "lowered"
+        }
+      ],
+      "osmWays": [
+        550963176,
+        1151017635,
+        1151017638,
+        550968437,
+        550968439,
+        550968448,
+        1151017639,
+        175907745,
+        1150019718,
+        1150019719
+      ],
+      "crossings": [
+        10707424081
+      ],
+      "inclines": [],
+      "lifts": [],
+      "metres": 186.9
+    }
+  ],
+  "deadline": {
+    "t": 56,
+    "label": "last train to Westlake at 12:06 am",
+    "source": "st-1line-pdf"
+  },
+  "departures": [
+    {
+      "t": 24,
+      "label": "11:34 pm to Westlake"
+    },
+    {
+      "t": 40,
+      "label": "11:50 pm to Westlake"
+    },
+    {
+      "t": 56,
+      "label": "12:06 am, last to Westlake",
+      "last": true
+    }
+  ],
+  "verdict": {
+    "mode": "deadline",
+    "tightBelow": 5,
+    "ok": {
+      "k": "In time for the last train",
+      "n": "{slack} min to spare",
+      "s": "With help carrying your bag, you reach the platform in {arrive} minutes."
+    },
+    "tight": {
+      "k": "Just in time",
+      "n": "{slack} min to spare",
+      "s": "There’s little time to board the 12:06 am train. Arrange help with your bag."
+    },
+    "miss": {
+      "k": "You missed the 12:06 am train",
+      "n": "by {late} min",
+      "s": "Call SP Plus at 206-708-6504 for a wheelchair taxi. For Night Bus 597, check the next departure. Ask Sound Transit Security if the bridge and elevator to Bay 2 are open."
+    }
+  },
+  "sources": [
+    {
+      "id": "ecfr-chair",
+      "title": "Getting your chair back",
+      "publisher": "eCFR, U.S. Government",
+      "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-D/part-382/subpart-I/section-382.125",
+      "read": "2026-12-11T23:50:20-08:00",
+      "via": "direct",
+      "quote": "timely return of passengers' wheelchairs",
+      "finding": "The airline must return your chair promptly. There’s no set wait in minutes.",
+      "flag": "ok",
+      "archive": "evidence/ecfr-14-382-125.html",
+      "expect": "How soon must the airline return a checked wheelchair?",
+      "pin": {
+        "at": [-122.3013007, 47.445462],
+        "owner": "airline",
+        "label": "Chair return",
+        "sub": "No set wait"
+      },
+      "quote2": "as close as possible to the door of the aircraft"
+    },
+    {
+      "id": "port-wheelchair",
+      "title": "Airline help at Sea-Tac",
+      "publisher": "Port of Seattle (SEA Airport)",
+      "url": "https://www.portseattle.org/Wheelchair",
+      "read": "2026-12-11T23:41:00-08:00",
+      "via": "both",
+      "quote": "From arrival gates to the baggage claim and ground transportation locations",
+      "finding": "Airline staff can help you get from the gate to baggage claim.",
+      "flag": "ok",
+      "archive": "evidence/www_portseattle_org_node_9897.html",
+      "expect": "Does airline wheelchair help cover the trip from the gate to baggage claim?",
+      "pin": {
+        "at": [-122.3006609, 47.4448687],
+        "owner": "airline",
+        "label": "Airline help",
+        "sub": "To baggage claim"
+      }
+    },
+    {
+      "id": "st-prospect",
+      "title": "Wheelchair help to the station",
+      "publisher": "Sound Transit",
+      "url": "https://www.soundtransit.org/ride-with-us/know-before-you-go/transit-accessibility",
+      "read": "2026-12-11T23:44:03-08:00",
+      "via": "both",
+      "quote": "The service operates daily from 4 a.m. to 1:30 a.m.",
+      "finding": "Call ahead for wheelchair help to the station until 1:30 am.",
+      "flag": "ok",
+      "archive": "evidence/www_soundtransit_org_ride-with-us_know-before-you-go_transit-accessibility.html",
+      "expect": "How late can I get wheelchair help to the station if I call ahead?",
+      "pin": {
+        "at": [-122.2971824, 47.4453102],
+        "owner": "port",
+        "label": "Wheelchair help",
+        "sub": "Call ahead"
+      },
+      "quote2": "If you need assistance traveling between SeaTac/Airport Station (Link light rail) and the terminal, call Prospect Airport Services at 206-246-1550 in advance"
+    },
+    {
+      "id": "port-directions",
+      "title": "Skybridge to the garage",
+      "publisher": "Port of Seattle (SEA Airport)",
+      "url": "https://www.portseattle.org/page/public-transit-link-light-rail",
+      "read": "2026-12-11T23:41:00-08:00",
+      "via": "both",
+      "quote": "head up to the fourth floor and cross the skybridge to the parking garage level.",
+      "finding": "Take the fourth-floor skybridge to the garage.",
+      "flag": "ok",
+      "archive": "evidence/www_portseattle_org_page_public-transit-link-light-rail.html",
+      "expect": "Which floor has the skybridge from baggage claim to the garage?",
+      "pin": {
+        "at": [-122.30041, 47.4447816],
+        "owner": "port",
+        "label": "Skybridge 6",
+        "sub": "Fourth floor"
+      }
+    },
+    {
+      "id": "port-cart-skybridge",
+      "title": "Free cart to the station",
+      "publisher": "Port of Seattle (SEA Airport)",
+      "url": "https://www.portseattle.org/services-amenities/accessible-transportation-and-wheelchair-services",
+      "read": "2026-12-11T23:43:29-08:00",
+      "via": "both",
+      "quote": "Shuttles load near the entrance to the skybridge to the main terminal and operate continuously between 5 a.m. and 12 a.m.",
+      "finding": "The free cart between the terminal and the station stops at midnight.",
+      "flag": "ok",
+      "archive": "evidence/www_portseattle_org_services-amenities_accessible-transportation-and-wheelchair-services.html",
+      "expect": "When does the free shuttle between the skybridge and the train station stop running?",
+      "pin": {
+        "at": [-122.2994396, 47.4449046],
+        "owner": "none",
+        "label": "Free cart",
+        "sub": "Until midnight"
+      }
+    },
+    {
+      "id": "port-link-hours",
+      "title": "Airport train hours",
+      "publisher": "Port of Seattle",
+      "url": "https://www.portseattle.org/projects/sound-transit-link-light-rail",
+      "read": "2026-12-11T23:41:03-08:00",
+      "via": "both",
+      "quote": "Link Light Rail service runs from 5 a.m. to 1 a.m. on Monday through Saturday",
+      "finding": "The airport lists Saturday train service until 1:00 am.",
+      "flag": "clash",
+      "archive": "evidence/www_portseattle_org_projects_sound-transit-link-light-rail.html",
+      "expect": "What end time does the airport list for Saturday train service?",
+      "pin": {
+        "at": [-122.2971179, 47.4453501],
+        "owner": "port",
+        "label": "Until 1:00 am",
+        "sub": "Airport’s Link hours"
+      },
+      "clashesWith": "st-1line-pdf"
+    },
+    {
+      "id": "st-1line-pdf",
+      "title": "Last train from Sea-Tac to Westlake, page 24",
+      "publisher": "Sound Transit",
+      "url": "https://www.soundtransit.org/sites/default/files/documents/schedule-link-1-line.pdf",
+      "read": "2026-12-11T23:42:18-08:00",
+      "via": "direct",
+      "quote": "12:06 a.m. 12:09 a.m. 12:18 a.m.",
+      "finding": "The last train to Westlake leaves Sea-Tac at 12:06 am.",
+      "flag": "clash",
+      "archive": "evidence/st-1-line-schedule.txt",
+      "expect": "When does the last train to Westlake leave SeaTac/Airport on Saturday night (page 24, third column toward Lynnwood)?",
+      "pin": {
+        "at": [-122.2968266, 47.4453482],
+        "owner": "transit",
+        "label": "12:06 am",
+        "sub": "Last to Westlake"
+      },
+      "clashesWith": "port-link-hours"
+    },
+    {
+      "id": "mayflower-room",
+      "title": "Mayflower Park Hotel address",
+      "publisher": "Mayflower Park Hotel",
+      "url": "https://www.mayflowerpark.com/seattle-hotel-rooms/accessible-guestroom/",
+      "read": "2026-12-11T23:45:33-08:00",
+      "via": "direct",
+      "quote": "Mayflower Park Hotel 405 Olive Way, Seattle, WA 98101",
+      "finding": "The Mayflower Park Hotel is at 405 Olive Way.",
+      "flag": "ok",
+      "archive": "evidence/mayflowerpark_seattle-hotel-rooms_accessible-guestroom.html",
+      "expect": "What street address does the Mayflower Park Hotel give in Seattle?"
+    },
+    {
+      "id": "port-bridge-closed",
+      "title": "The bridge to Bay 2",
+      "publisher": "Port of Seattle (SEA Airport)",
+      "url": "https://www.portseattle.org/services-amenities/bicycle-resources",
+      "read": "2026-12-11T23:49:54-08:00",
+      "via": "both",
+      "quote": "the pedestrian bridge across Pacific Highway South is closed between midnight and 4 a.m.",
+      "finding": "The airport gives conflicting hours for the bridge after midnight.",
+      "flag": "clash",
+      "archive": "evidence/www_portseattle_org_services-amenities_bicycle-resources.html",
+      "expect": "Does the airport give consistent hours for the pedestrian bridge after midnight?",
+      "pin": {
+        "at": [-122.2960019, 47.445694],
+        "owner": "port",
+        "label": "Bridge to Bay 2",
+        "sub": "Check after midnight"
+      },
+      "quote2": "The bridge is open 24/7."
+    }
+  ],
+  "more_sources": [
+    {
+      "id": "port-distance",
+      "title": "The walkway to Link, October 2019",
+      "publisher": "Port of Seattle",
+      "url": "https://portseattle.org/blog/all-you-ever-wanted-know-about-link-light-rail-sea-airport",
+      "read": "2026-12-11T23:41:03-08:00",
+      "via": "both",
+      "archived_quote": "The distance from the station to the terminal is 950 feet or 316 yards.",
+      "finding": "The Port puts the terminal about 950 feet from the station.",
+      "flag": "ok",
+      "archive": "evidence/portseattle_org_blog_all-you-ever-wanted-know-about-link-light-rail-sea-airport.html",
+      "expect": "How far does the airport say the terminal is from the train station?",
+      "pin": {
+        "at": [-122.2994396, 47.4449046],
+        "owner": "none",
+        "label": "293 m mapped",
+        "sub": "Who takes your bag?"
+      }
+    },
+    {
+      "id": "st-597",
+      "title": "Night Bus 597",
+      "publisher": "Sound Transit",
+      "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/597",
+      "read": "2026-12-11T23:48:58-08:00",
+      "via": "direct",
+      "finding": "Night Bus 597 to downtown Seattle stops at Bay 2.",
+      "flag": "ok",
+      "archive": "evidence/st-route-597.html",
+      "expect": "Which bay does Night Bus 597 use at International Boulevard and South 176th Street for downtown Seattle?",
+      "pin": {
+        "at": [-122.29608, 47.4456176],
+        "owner": "transit",
+        "label": "Night Bus 597",
+        "sub": "Bay 2"
+      },
+      "archived_quote": "International Blvd & S 176th St - Bay 2"
+    },
+    {
+      "id": "port-taxi",
+      "title": "Wheelchair taxis",
+      "publisher": "Port of Seattle (SEA Airport)",
+      "url": "https://www.portseattle.org/services-amenities/accessible-transportation-and-wheelchair-services",
+      "read": "2026-12-11T23:43:29-08:00",
+      "via": "both",
+      "finding": "Call SP Plus at 206-708-6504 for a wheelchair taxi.",
+      "flag": "ok",
+      "archive": "evidence/www_portseattle_org_services-amenities_accessible-transportation-and-wheelchair-services.html",
+      "expect": "What number should I call for a wheelchair taxi at Sea-Tac?",
+      "pin": {
+        "at": [-122.3010223, 47.4443694],
+        "owner": "port",
+        "label": "Wheelchair taxi",
+        "sub": "Door 22"
+      },
+      "archived_quote": "To request a wheelchair taxi, please contact SP Plus Taxi Service at (206) 708-6504."
+    }
+  ],
+  "findings": [
+    {
+      "n": "293 m",
+      "t": "from Skybridge 6 to the station on the map. No one promises to take your bag.",
+      "source": "port-cart-skybridge"
+    },
+    {
+      "n": "2 pages",
+      "t": "The airport lists service until 1:00 am, but the last train to Westlake leaves at 12:06 am.",
+      "source": "st-1line-pdf"
+    },
+    {
+      "n": "No set wait",
+      "t": "for your chair at the plane door",
+      "source": "ecfr-chair"
+    }
+  ],
+  "before": [
+    {
+      "owner": "port",
+      "title": "Call Prospect Airport Services at 206-246-1550.",
+      "text": "Book wheelchair help to the station before you fly. Can someone meet you at baggage claim and take your bag to the platform?",
+      "tel": "+12062461550"
+    },
+    {
+      "owner": "transit",
+      "title": "Call or text Sound Transit Security at 206-398-5268.",
+      "text": "Check the elevators at Sea-Tac and near Westlake Exit C1. Ask if the bridge and elevator to Bay 2 are open after midnight.",
+      "tel": "+12063985268"
+    }
+  ],
+  "unknowns": [
+    {
+      "q": "When will I get my chair back?",
+      "how": "Ask your airline how long it usually takes at the plane door."
+    },
+    {
+      "q": "Who takes my suitcase to the train?",
+      "how": "When you call for wheelchair help, ask if someone can take your bag from baggage claim to the platform."
+    },
+    {
+      "q": "Can I reach Night Bus 597?",
+      "how": "The airport gives conflicting bridge hours. Ask Sound Transit Security if the bridge and elevator to Bay 2 are open after midnight."
+    },
+    {
+      "q": "When does Night Bus 597 leave after midnight?",
+      "how": "The saved schedule is for Friday. Check with Sound Transit for the next bus to downtown Seattle after your Saturday flight."
+    },
+    {
+      "q": "Who can meet me at Westlake?",
+      "how": "Check which elevator serves Exit C1 at that hour. Ask hotel staff to meet you there and help with your bag."
+    }
+  ],
+  "origin": {
+    "question": "Where will your plane arrive at Sea-Tac?",
+    "station": "Sea-Tac",
+    "options": [
+      {
+        "id": "main",
+        "label": "Main terminal",
+        "checks": [
+          "Ask your airline for help getting to baggage claim.",
+          "Check which elevator takes you to Skybridge 6."
+        ]
+      },
+      {
+        "id": "satellite",
+        "label": "N or S gates",
+        "checks": [
+          "Ask about the underground train and elevators.",
+          "Allow extra time to reach baggage claim."
+        ]
+      },
+      {
+        "id": "unsure",
+        "label": "I don’t know my gate yet",
+        "checks": [
+          "Ask your airline how you’ll get from the plane to baggage claim."
+        ]
+      }
+    ],
+    "notes": [
+      "Before you fly, ask the airline to return your chair at the plane door.",
+      "The clock starts at the gate. This example assumes you arrive at the main terminal."
+    ]
+  },
+  "card": {
+    "title": "My Saturday night at Sea-Tac",
+    "steps": [
+      {
+        "owner": "airline",
+        "text": "Ask the airline to bring my chair to the plane door and help me get to baggage claim."
+      },
+      {
+        "owner": "none",
+        "text": "Call Prospect Airport Services at 206-246-1550 for wheelchair help before I fly. Who can take my bag the 293 meters from Skybridge 6 to the station?"
+      },
+      {
+        "owner": "port",
+        "text": "Take the elevator to the fourth floor. Cross Skybridge 6 and follow the signs to the train. The free cart stops at midnight."
+      },
+      {
+        "owner": "transit",
+        "text": "Take the elevator up to the 1 Line toward Lynnwood. The last train leaves at 12:06 am and reaches Westlake at 12:45 am."
+      },
+      {
+        "owner": "none",
+        "text": "Check which elevator serves Westlake Exit C1. Ask Mayflower Park Hotel staff to meet me there and help with my bag. It’s about 187 meters to 405 Olive Way."
+      },
+      {
+        "owner": "transit",
+        "text": "Missed the train? Check the next Night Bus 597 from Bay 2 at International Boulevard and South 176th Street. Ask Sound Transit Security if the bridge and elevator to Bay 2 are open."
+      },
+      {
+        "owner": "port",
+        "text": "For a wheelchair taxi, call SP Plus at 206-708-6504. Ask for pickup at baggage claim by Door 10 at Skybridge 2 or Door 22 at Skybridge 5."
+      }
+    ],
+    "help": {
+      "label": "Call Sound Transit Security",
+      "tel": "206-398-5268"
+    },
+    "closing": "Everyone deserves to get all the way to the door."
+  },
+  "script": {
+    "to": "Prospect Airport Services",
+    "owner": "port",
+    "tel": "206-246-1550",
+    "say": "I’m flying into Sea-Tac late on Saturday, December 12. I’d like to arrange wheelchair help to the station. I use a power chair and can’t pull my suitcase. The last train to Westlake leaves at 12:06 am.",
+    "asks": [
+      {
+        "q": "Can someone meet me at baggage claim and take my suitcase to the 1 Line platform?"
+      },
+      {
+        "q": "Once I have my bag, how many minutes might I wait for you?",
+        "dial": "pickup"
+      },
+      {
+        "q": "Where should we meet if my flight is late?"
+      },
+      {
+        "q": "Before midnight, can the free cart take my bag while I roll alongside?"
+      }
+    ]
+  },
+  "map": {
+    "zones": [
+      {
+        "owner": "port",
+        "polygon": [
+          [-122.2989294, 47.4462201],
+          [-122.2990016, 47.4461735],
+          [-122.2990403, 47.4461469],
+          [-122.2991126, 47.4460971],
+          [-122.2991687, 47.4461338],
+          [-122.2992049, 47.4461094],
+          [-122.2993084, 47.4460402],
+          [-122.2994187, 47.4461166],
+          [-122.2994774, 47.446079],
+          [-122.299539, 47.4460376],
+          [-122.2995935, 47.4460748],
+          [-122.2998689, 47.4458898],
+          [-122.2999306, 47.4459318],
+          [-122.3001384, 47.4457868],
+          [-122.3000833, 47.4457488],
+          [-122.3001024, 47.4457361],
+          [-122.3000246, 47.4456833],
+          [-122.3000174, 47.4456901],
+          [-122.2999777, 47.445654],
+          [-122.2999853, 47.4456475],
+          [-122.2999434, 47.4456083],
+          [-122.2999406, 47.445612],
+          [-122.2999333, 47.4456065],
+          [-122.2997162, 47.4457048],
+          [-122.2993259, 47.4458841],
+          [-122.2990598, 47.4460063],
+          [-122.2988461, 47.4458589],
+          [-122.2991085, 47.4457222],
+          [-122.2995726, 47.4454854],
+          [-122.2999545, 47.4452817],
+          [-122.3001679, 47.445186],
+          [-122.3003099, 47.4453118],
+          [-122.3002166, 47.4453905],
+          [-122.3001, 47.4454848],
+          [-122.2999967, 47.4455699],
+          [-122.3001628, 47.4456846],
+          [-122.3009226, 47.4451483],
+          [-122.3009182, 47.4451324],
+          [-122.3007083, 47.445274],
+          [-122.3006543, 47.4452379],
+          [-122.3005094, 47.4453322],
+          [-122.3003272, 47.4452051],
+          [-122.3003393, 47.445197],
+          [-122.3006262, 47.4450046],
+          [-122.3003941, 47.4448431],
+          [-122.3003564, 47.4448179],
+          [-122.30041, 47.4447816],
+          [-122.3004414, 47.4447615],
+          [-122.3004628, 47.4447479],
+          [-122.3005356, 47.4446996],
+          [-122.3006072, 47.444651],
+          [-122.3007043, 47.4445851],
+          [-122.3008676, 47.4444743],
+          [-122.3010223, 47.4443694],
+          [-122.301064, 47.4443391],
+          [-122.3012391, 47.4442203],
+          [-122.3012752, 47.4441958],
+          [-122.301423, 47.4440979],
+          [-122.3015561, 47.4440098],
+          [-122.3016313, 47.4439569],
+          [-122.301688, 47.4438938],
+          [-122.3017248, 47.4438375],
+          [-122.3017436, 47.4438058],
+          [-122.3017514, 47.4437844],
+          [-122.3017774, 47.4437128],
+          [-122.3017886, 47.4436174],
+          [-122.3017768, 47.443522],
+          [-122.3017425, 47.4434292],
+          [-122.3016864, 47.4433413],
+          [-122.301631, 47.4432808],
+          [-122.3015561, 47.4432171],
+          [-122.3014869, 47.4431691],
+          [-122.3012552, 47.4430084],
+          [-122.3011731, 47.4429514],
+          [-122.3010479, 47.4428645],
+          [-122.3009813, 47.4428164],
+          [-122.3008737, 47.4427449],
+          [-122.3007773, 47.4426809],
+          [-122.3005597, 47.4425364],
+          [-122.300459, 47.4424656],
+          [-122.3002513, 47.4423196],
+          [-122.300184, 47.442272],
+          [-122.2999974, 47.4421401],
+          [-122.300029, 47.442117],
+          [-122.3000512, 47.4421007],
+          [-122.2999668, 47.4420446],
+          [-122.29994, 47.4420243],
+          [-122.299926, 47.4420137],
+          [-122.2998119, 47.4419066],
+          [-122.2997083, 47.4417777],
+          [-122.2996543, 47.4416734],
+          [-122.2996331, 47.4416149],
+          [-122.2996334, 47.4415674],
+          [-122.2996766, 47.4415094],
+          [-122.2996914, 47.4414947],
+          [-122.2997121, 47.441476],
+          [-122.2997185, 47.4414703],
+          [-122.2997492, 47.4414508],
+          [-122.2997874, 47.4414356],
+          [-122.2997504, 47.4414057],
+          [-122.2997212, 47.4414221],
+          [-122.2996944, 47.4414039],
+          [-122.2995101, 47.4412783],
+          [-122.299366, 47.441183],
+          [-122.298784, 47.4407771],
+          [-122.2987677, 47.4407883],
+          [-122.2986696, 47.4407216],
+          [-122.2986863, 47.4407113],
+          [-122.298178, 47.4403642],
+          [-122.2981123, 47.4404083],
+          [-122.298052, 47.4404487],
+          [-122.2976708, 47.440185],
+          [-122.2975484, 47.4401004],
+          [-122.2976793, 47.4400076],
+          [-122.2975736, 47.4398475],
+          [-122.2975417, 47.4398471],
+          [-122.297552, 47.4391233],
+          [-122.2972888, 47.4391208],
+          [-122.2972909, 47.4390259],
+          [-122.2973456, 47.4390251],
+          [-122.297348, 47.4386944],
+          [-122.2975324, 47.4386946],
+          [-122.2975325, 47.4386734],
+          [-122.2975325, 47.4386199],
+          [-122.2975332, 47.4385825],
+          [-122.2975341, 47.4384531],
+          [-122.2975341, 47.4384463],
+          [-122.2975931, 47.4384459],
+          [-122.2979709, 47.4384468],
+          [-122.2980119, 47.4384469],
+          [-122.2980058, 47.4386155],
+          [-122.2980387, 47.438616],
+          [-122.2980719, 47.4386153],
+          [-122.2980688, 47.4390373],
+          [-122.298007, 47.439037],
+          [-122.2980072, 47.439051],
+          [-122.2980052, 47.4392029],
+          [-122.2980046, 47.4392394],
+          [-122.2980025, 47.4392769],
+          [-122.2980021, 47.4393556],
+          [-122.297937, 47.4393694],
+          [-122.2979338, 47.4397774],
+          [-122.2979067, 47.439778],
+          [-122.2979033, 47.4398535],
+          [-122.2979803, 47.4399044],
+          [-122.2980008, 47.4398917],
+          [-122.2995495, 47.4409548],
+          [-122.2995302, 47.4409664],
+          [-122.2996057, 47.4410187],
+          [-122.2997969, 47.4408963],
+          [-122.3011328, 47.4418183],
+          [-122.3012425, 47.4418941],
+          [-122.3017416, 47.44223],
+          [-122.3021705, 47.4425184],
+          [-122.3021912, 47.4425322],
+          [-122.3021739, 47.4425446],
+          [-122.3022513, 47.4425971],
+          [-122.3022701, 47.4425862],
+          [-122.302316, 47.4425559],
+          [-122.3022897, 47.4425368],
+          [-122.3023433, 47.4425018],
+          [-122.3022839, 47.442463],
+          [-122.3024552, 47.4423468],
+          [-122.3025135, 47.4423872],
+          [-122.3025584, 47.4423554],
+          [-122.3026262, 47.4424028],
+          [-122.3028801, 47.4422318],
+          [-122.30304, 47.4423373],
+          [-122.3032037, 47.4422284],
+          [-122.3032833, 47.4422862],
+          [-122.303377, 47.4422226],
+          [-122.3034502, 47.4422706],
+          [-122.3036511, 47.442135],
+          [-122.3036544, 47.4420553],
+          [-122.30357, 47.4420556],
+          [-122.3035373, 47.4420553],
+          [-122.3035379, 47.4419941],
+          [-122.3035385, 47.441939],
+          [-122.3035394, 47.4418502],
+          [-122.3035403, 47.4417631],
+          [-122.3035413, 47.44167],
+          [-122.3035414, 47.4416583],
+          [-122.3035439, 47.441459],
+          [-122.3035439, 47.441436],
+          [-122.3036039, 47.4414362],
+          [-122.303605, 47.4413792],
+          [-122.3036043, 47.4412727],
+          [-122.3036368, 47.4412728],
+          [-122.3036387, 47.4410579],
+          [-122.3035928, 47.4410577],
+          [-122.3035928, 47.4410509],
+          [-122.3035931, 47.4409992],
+          [-122.3036391, 47.4409993],
+          [-122.3036399, 47.4409471],
+          [-122.3036003, 47.4409468],
+          [-122.3036011, 47.4409006],
+          [-122.3036013, 47.4408897],
+          [-122.3036409, 47.44089],
+          [-122.3036418, 47.4408433],
+          [-122.3037417, 47.4408438],
+          [-122.303742, 47.4408124],
+          [-122.3038766, 47.4408131],
+          [-122.3038936, 47.4408131],
+          [-122.3038932, 47.4408447],
+          [-122.3040231, 47.4408453],
+          [-122.3040226, 47.440896],
+          [-122.3040403, 47.4408961],
+          [-122.3040627, 47.4408962],
+          [-122.3040621, 47.4409503],
+          [-122.3040229, 47.4409502],
+          [-122.3040225, 47.4410022],
+          [-122.3040616, 47.4410024],
+          [-122.304061, 47.4410532],
+          [-122.304061, 47.4410601],
+          [-122.3040219, 47.4410599],
+          [-122.3040223, 47.4410738],
+          [-122.3040222, 47.4410904],
+          [-122.3040222, 47.4411068],
+          [-122.304021, 47.4411459],
+          [-122.3040196, 47.4412717],
+          [-122.304041, 47.4412718],
+          [-122.3040405, 47.4413174],
+          [-122.3040401, 47.4413497],
+          [-122.3040395, 47.4413956],
+          [-122.3039417, 47.4413951],
+          [-122.3039404, 47.4414292],
+          [-122.3039871, 47.4414294],
+          [-122.3039869, 47.4414443],
+          [-122.3039866, 47.4414888],
+          [-122.3039399, 47.4414887],
+          [-122.3039388, 47.4415475],
+          [-122.3039922, 47.4415472],
+          [-122.3039864, 47.4418137],
+          [-122.3039864, 47.4418353],
+          [-122.3039378, 47.4418359],
+          [-122.3039383, 47.4418978],
+          [-122.3039847, 47.4418986],
+          [-122.3039847, 47.4419475],
+          [-122.3039846, 47.4419619],
+          [-122.3039352, 47.4419613],
+          [-122.3039356, 47.4419857],
+          [-122.3039708, 47.4419856],
+          [-122.3039708, 47.4419792],
+          [-122.3039865, 47.4419796],
+          [-122.3039992, 47.4419865],
+          [-122.303999, 47.4420104],
+          [-122.3039915, 47.442013],
+          [-122.3039907, 47.4421606],
+          [-122.3039909, 47.4421701],
+          [-122.3039748, 47.4421786],
+          [-122.3040043, 47.4422],
+          [-122.3039366, 47.4422445],
+          [-122.3039056, 47.4422236],
+          [-122.303885, 47.442237],
+          [-122.3038706, 47.4422467],
+          [-122.3039045, 47.4422696],
+          [-122.3035303, 47.4425197],
+          [-122.3031419, 47.4427823],
+          [-122.3031069, 47.4427587],
+          [-122.3030703, 47.4427826],
+          [-122.3031007, 47.4428042],
+          [-122.3030419, 47.4428431],
+          [-122.3030251, 47.4428529],
+          [-122.3029945, 47.4428323],
+          [-122.3029445, 47.442868],
+          [-122.3030552, 47.442941],
+          [-122.3031177, 47.4429826],
+          [-122.3033613, 47.4431486],
+          [-122.3032944, 47.4431876],
+          [-122.303371, 47.4432498],
+          [-122.303443, 47.4433266],
+          [-122.3034983, 47.4434095],
+          [-122.3035359, 47.4434968],
+          [-122.3035548, 47.4435869],
+          [-122.3035548, 47.4436778],
+          [-122.3035359, 47.4437679],
+          [-122.3035049, 47.44384],
+          [-122.3034984, 47.4438552],
+          [-122.3034431, 47.4439381],
+          [-122.3033711, 47.4440149],
+          [-122.3032836, 47.4440842],
+          [-122.3033261, 47.4441131],
+          [-122.3031272, 47.444248],
+          [-122.3032739, 47.4443506],
+          [-122.3037666, 47.444685],
+          [-122.3038273, 47.4447279],
+          [-122.3038707, 47.4446999],
+          [-122.3040018, 47.4447961],
+          [-122.3039672, 47.4448183],
+          [-122.3039968, 47.4448363],
+          [-122.3040581, 47.4448372],
+          [-122.3040588, 47.4448947],
+          [-122.304047, 47.4448947],
+          [-122.3040474, 47.4450627],
+          [-122.3040008, 47.4450629],
+          [-122.3040015, 47.4451108],
+          [-122.3040505, 47.4451113],
+          [-122.3040495, 47.4452318],
+          [-122.3040013, 47.4452323],
+          [-122.3040008, 47.4452767],
+          [-122.3040527, 47.4452774],
+          [-122.3040522, 47.44534],
+          [-122.3039983, 47.4453408],
+          [-122.3039978, 47.4453838],
+          [-122.3040986, 47.4453853],
+          [-122.3040962, 47.4455964],
+          [-122.304095, 47.4456623],
+          [-122.3040952, 47.4456716],
+          [-122.3039979, 47.445672],
+          [-122.3039965, 47.4457156],
+          [-122.3040428, 47.4457165],
+          [-122.3040433, 47.4457761],
+          [-122.3040028, 47.445776],
+          [-122.3040014, 47.4458205],
+          [-122.3041368, 47.4458231],
+          [-122.3043127, 47.4458242],
+          [-122.3043117, 47.4458397],
+          [-122.3043092, 47.4459729],
+          [-122.3043088, 47.446077],
+          [-122.3043076, 47.4463274],
+          [-122.3043068, 47.4463671],
+          [-122.3041371, 47.4463652],
+          [-122.3041382, 47.4463315],
+          [-122.3041014, 47.4463311],
+          [-122.3040014, 47.4463312],
+          [-122.3039846, 47.4463312],
+          [-122.303984, 47.4463652],
+          [-122.3037365, 47.4463639],
+          [-122.3037353, 47.4463291],
+          [-122.3036838, 47.446329],
+          [-122.3036855, 47.4463579],
+          [-122.3036146, 47.4463568],
+          [-122.3035976, 47.4463585],
+          [-122.3035976, 47.4463295],
+          [-122.3035657, 47.4463279],
+          [-122.3035683, 47.4461399],
+          [-122.3035216, 47.4461387],
+          [-122.3035232, 47.4461302],
+          [-122.3035248, 47.4460798],
+          [-122.3035688, 47.4460799],
+          [-122.3035688, 47.4460663],
+          [-122.3035242, 47.4460662],
+          [-122.3035237, 47.4460176],
+          [-122.3035237, 47.4460076],
+          [-122.3035698, 47.4460081],
+          [-122.3035721, 47.445708],
+          [-122.3036033, 47.4457085],
+          [-122.3037354, 47.4457091],
+          [-122.3037364, 47.44567],
+          [-122.3036867, 47.4456694],
+          [-122.3036873, 47.4456348],
+          [-122.3036903, 47.4454796],
+          [-122.3036887, 47.4453925],
+          [-122.3036899, 47.4453359],
+          [-122.3036935, 47.4451621],
+          [-122.3037333, 47.4451613],
+          [-122.3037308, 47.4449482],
+          [-122.3036802, 47.4449119],
+          [-122.3036544, 47.4448933],
+          [-122.3036236, 47.4448735],
+          [-122.3035069, 47.4449619],
+          [-122.3034478, 47.4449221],
+          [-122.3032425, 47.4450598],
+          [-122.3030723, 47.4450313],
+          [-122.303069, 47.445044],
+          [-122.3028379, 47.4450105],
+          [-122.3028928, 47.4448349],
+          [-122.3024411, 47.4445202],
+          [-122.3024142, 47.4445386],
+          [-122.3023887, 47.4445553],
+          [-122.302361, 47.4445738],
+          [-122.3024571, 47.444642],
+          [-122.3022442, 47.4447827],
+          [-122.3020914, 47.4446785],
+          [-122.3020198, 47.4447272],
+          [-122.3018316, 47.4448513],
+          [-122.301413, 47.4451341],
+          [-122.3013829, 47.4451534],
+          [-122.3012876, 47.445217],
+          [-122.3012114, 47.4452691],
+          [-122.3011704, 47.4452977],
+          [-122.3011213, 47.4453308],
+          [-122.3010031, 47.4454077],
+          [-122.3008625, 47.4455025],
+          [-122.300747, 47.4455808],
+          [-122.3005491, 47.4457125],
+          [-122.3005786, 47.4457318],
+          [-122.3005198, 47.4457717],
+          [-122.3005057, 47.4457803],
+          [-122.3004734, 47.4457603],
+          [-122.3004257, 47.4457942],
+          [-122.3004607, 47.4458193],
+          [-122.3003693, 47.4458796],
+          [-122.3003408, 47.445898],
+          [-122.3002711, 47.4459449],
+          [-122.3001728, 47.446012],
+          [-122.2999995, 47.4461284],
+          [-122.2999599, 47.4461553],
+          [-122.2998672, 47.446217],
+          [-122.2997262, 47.4463108],
+          [-122.299705, 47.4463241],
+          [-122.2997364, 47.4463432],
+          [-122.2995992, 47.4464347],
+          [-122.2994692, 47.4465213],
+          [-122.2994192, 47.4465554],
+          [-122.299363, 47.446517],
+          [-122.2991345, 47.4463622],
+          [-122.2990189, 47.4462821],
+          [-122.2989294, 47.4462201]
+        ],
+        "label": "Sea-Tac",
+        "sub": "Main terminal",
+        "tagAt": [-122.3006609, 47.4448687]
+      },
+      {
+        "owner": "transit",
+        "polygon": [
+          [-122.2968181, 47.4458754],
+          [-122.2970701, 47.4458673],
+          [-122.2970438, 47.445494],
+          [-122.297134, 47.4454203],
+          [-122.2972326, 47.4453411],
+          [-122.2971824, 47.4453102],
+          [-122.297141, 47.4452839],
+          [-122.2971268, 47.4452744],
+          [-122.2970236, 47.4452061],
+          [-122.2969767, 47.4445423],
+          [-122.2967245, 47.4445504],
+          [-122.2968051, 47.4456913],
+          [-122.296806, 47.4457038],
+          [-122.2968088, 47.445744],
+          [-122.2968181, 47.4458754]
+        ],
+        "label": "SeaTac/Airport",
+        "sub": "1 Line to Westlake",
+        "tagAt": [-122.296922, 47.4455831]
+      },
+      {
+        "owner": "hotel",
+        "polygon": [
+          [-122.3381455, 47.6120306],
+          [-122.3382905, 47.6121925],
+          [-122.3379129, 47.6123462],
+          [-122.3378053, 47.6122261],
+          [-122.3380101, 47.6121428],
+          [-122.3379774, 47.6121062],
+          [-122.3379727, 47.612101],
+          [-122.3381397, 47.612033],
+          [-122.3381455, 47.6120306]
+        ],
+        "label": "Mayflower Park Hotel",
+        "sub": "405 Olive Way",
+        "tagAt": [-122.3381017, 47.6122694]
+      }
+    ],
+    "movers": [
+      {
+        "kind": "train",
+        "label": "1 Line to Westlake",
+        "path": [
+          [-122.2968266, 47.4453482],
+          [-122.2968663, 47.4458924],
+          [-122.2968928, 47.4462296],
+          [-122.2968965, 47.4462935],
+          [-122.2969056, 47.4463588],
+          [-122.2969191, 47.4464497],
+          [-122.2969526, 47.4466421],
+          [-122.2969961, 47.4469522],
+          [-122.2970023, 47.4470117],
+          [-122.2970067, 47.4470507],
+          [-122.2970101, 47.447087],
+          [-122.2970123, 47.4471258],
+          [-122.2970235, 47.4474102],
+          [-122.2970265, 47.4480107],
+          [-122.2970167, 47.4483691],
+          [-122.2970188, 47.4485059],
+          [-122.297024, 47.4486157],
+          [-122.2970371, 47.4487388],
+          [-122.2970528, 47.4488253],
+          [-122.2970829, 47.4489379],
+          [-122.2971235, 47.4490489],
+          [-122.2971746, 47.4491579],
+          [-122.2972358, 47.4492644],
+          [-122.297307, 47.4493681],
+          [-122.2973878, 47.4494685],
+          [-122.2974779, 47.4495651],
+          [-122.297577, 47.4496576],
+          [-122.297661, 47.4497273],
+          [-122.2977595, 47.4498013],
+          [-122.2978869, 47.4498893],
+          [-122.298062, 47.4500031],
+          [-122.2985637, 47.4503254],
+          [-122.2988261, 47.4504963],
+          [-122.2989958, 47.4506138],
+          [-122.2990626, 47.4506627],
+          [-122.2992189, 47.4507849],
+          [-122.2993669, 47.4509117],
+          [-122.2995065, 47.4510429],
+          [-122.2996372, 47.4511782],
+          [-122.2997588, 47.4513174],
+          [-122.2998711, 47.4514601],
+          [-122.2999739, 47.4516061],
+          [-122.3000669, 47.4517551],
+          [-122.3001499, 47.4519067],
+          [-122.300186, 47.4519794],
+          [-122.3002229, 47.4520608],
+          [-122.3002856, 47.4522169],
+          [-122.3003379, 47.4523747],
+          [-122.3003796, 47.452534],
+          [-122.3004109, 47.4526944],
+          [-122.3004314, 47.4528555],
+          [-122.3004381, 47.4529428],
+          [-122.3004423, 47.4530411],
+          [-122.3004433, 47.4533128],
+          [-122.3004472, 47.4542569],
+          [-122.3004366, 47.4551001],
+          [-122.3004303, 47.4559347],
+          [-122.3004134, 47.4563057],
+          [-122.3003712, 47.4566138],
+          [-122.3002594, 47.4570318],
+          [-122.3001159, 47.4573628],
+          [-122.2999682, 47.4576225],
+          [-122.2997255, 47.457962],
+          [-122.2994365, 47.4582873],
+          [-122.2991094, 47.4585897],
+          [-122.2986326, 47.4589792],
+          [-122.298122, 47.45937],
+          [-122.2973328, 47.4599977],
+          [-122.2963601, 47.4607752],
+          [-122.2962264, 47.4608818]
+        ],
+        "departures": [
+          24,
+          40,
+          56
+        ]
+      }
+    ],
+    "alerts": []
+  }
+}

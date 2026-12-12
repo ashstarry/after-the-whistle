@@ -1,0 +1,292 @@
+[
+ {
+  "id": "wsf-bulletins",
+  "title": "Ferry alert bulletins (all routes)",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://wsdot.com/ferries/schedule/bulletin.aspx",
+  "read": "2026-12-11T23:41:58-08:00",
+  "via": "both",
+  "quote": "The #2 Tacoma passenger elevator is limited to the passenger and vehicle decks. Please let a crew member know if you need assistance.",
+  "finding": "Live ADA alert for Seattle/Bainbridge, last updated Wed Dec 9, 9:54 am: the M/V Tacoma's #2 passenger elevator only serves the passenger and vehicle decks.",
+  "flag": "alert",
+  "clashesWith": "wsf-tacoma",
+  "archive": "evidence/wsf-bulletins.html",
+  "pinAt": [
+   -122.339841,
+   47.602895
+  ],
+  "expect": "Whether the Tacoma elevator alert is still listed, and its Last Updated time."
+ },
+ {
+  "id": "wsf-tacoma",
+  "title": "M/V Tacoma vessel page",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://wsdot.com/ferries/vesselwatch/VesselDetail.aspx?vessel_id=32",
+  "read": "2026-12-11T23:41:59-08:00",
+  "via": "both",
+  "quote": "The M/V Tacoma has elevator access from both auto deck levels to all of the passenger cabin areas.",
+  "finding": "The Tacoma's own page, with no date, still promises elevator access to all passenger areas, which the live alert contradicts.",
+  "flag": "clash",
+  "clashesWith": "wsf-bulletins",
+  "archive": "evidence/wsf-vessel-tacoma.html",
+  "expect": "Whether the ADA notes now mention the elevator limit."
+ },
+ {
+  "id": "wsf-schedule",
+  "title": "Fall 2026 sailing schedule, Seattle / Bainbridge Island",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://wsdot.com/Ferries/Schedule/ScheduleDetailByRoute.aspx?route=sea-bi",
+  "read": "2026-12-11T23:40:51-08:00",
+  "via": "both",
+  "quote": "Leave Seattle (Saturday, Sunday and Holidays)",
+  "finding": "Sunday Dec 13 departures from Seattle include 9:35 am (Tacoma), 10:40 am (Wenatchee), 11:25 am (Tacoma) and 12:30 pm (Wenatchee); crossing about 35 minutes. Legend: 1 = Tacoma, 2 = Wenatchee.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wsf-sched-sea-bi.html",
+  "pinAt": [
+   -122.339841,
+   47.602895
+  ],
+  "note": "Tavily returned a cached copy (0.02 s) that still listed an alert 'Sea/BI - Tacoma, cancelled sailings due to unplanned...' which the live page no longer shows. Times match.",
+  "expect": "Any change to the 10:40 am and 11:25 am Sunday sailings or a new route alert."
+ },
+ {
+  "id": "wsf-terminal",
+  "title": "Seattle Ferry Terminal (Colman Dock) page",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://wsdot.com/ferries/vesselwatch/terminaldetail.aspx?terminalid=7",
+  "read": "2026-12-11T23:40:50-08:00",
+  "via": "both",
+  "quote": "Please arrive about 15 minutes before your scheduled sailing.",
+  "finding": "The terminal page tells walk-ons to arrive about 15 minutes early; the same page still says final work 'will be completed in 2024' and shows a January 2020 temporary schedule as project news.",
+  "flag": "clash",
+  "clashesWith": "wsf-commitment",
+  "archive": "evidence/wsf-seattle-terminal.html",
+  "pinAt": [
+   -122.33928,
+   47.60274
+  ],
+  "also": [
+   {
+    "quote": "There are two elevators at Colman Dock:",
+    "finding": "One elevator is in the entry building on Alaskan Way, the other by the passenger-only ferry terminal."
+   },
+   {
+    "quote": "Additional and final improvements will be completed in 2024",
+    "finding": "Out-of-date construction note still on the page in December 2026."
+   },
+   {
+    "quote": "Phones are open daily from 7 a.m. to 5:30 p.m.",
+    "finding": "WSF information agents (206-464-6400) answer 7 am to 5:30 pm."
+   },
+   {
+    "quote": "Additional Terminal ADA & Medical Info",
+    "finding": "The terminal's ADA section holds only this link, which redirects to the general riders-with-disabilities page: there is no Seattle-specific ADA text."
+   }
+  ],
+  "expect": "Whether the arrival advice or the 2024 / 2020 notes have changed."
+ },
+ {
+  "id": "wsf-commitment",
+  "title": "Our Commitment to Accessibility (brochure, undated PDF)",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://www.wsdot.wa.gov/publications/fulltext/access/WSDOTCommitmenttoAccessibility.pdf",
+  "read": "2026-12-11T23:40:51-08:00",
+  "via": "both",
+  "quote": "Washington State Ferries recommends walk-on passengers arrive at least 20 minutes before most sailings.",
+  "finding": "The undated brochure says 20 minutes, asks for 48 hours' notice, and warns that people needing boarding help may have to wait for the next sailing.",
+  "flag": "clash",
+  "clashesWith": "wsf-terminal",
+  "archive": "evidence/wsf-commitment.pdf",
+  "also": [
+   {
+    "quote": "Depending on the availability of staff, passengers needing boarding assistance may have to wait for the next sailing.",
+    "finding": "Help depends on staff; the fallback is the next sailing."
+   },
+   {
+    "quote": "We suggest notification 48 hours in advance of travel for any passengers who will require assistance from ferry staff.",
+    "finding": "48 hours, while the riders page asks for 24 hours."
+   },
+   {
+    "quote": "For more information and to apply for the WSF Disability Travel Permit",
+    "finding": "Still invites applications for a permit the current riders page says is no longer issued, so the brochure is out of date."
+   }
+  ],
+  "expect": "Whether the PDF is still served and still says 20 minutes and 48 hours."
+ },
+ {
+  "id": "wsf-riders",
+  "title": "Riders with disabilities",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://wsdot.com/travel/washington-state-ferries/rider-information/riders-disabilities/disability-discounted-fare",
+  "read": "2026-12-11T23:40:50-08:00",
+  "via": "both",
+  "quote": "Walk-on passengers may ask terminal and vessel personnel for help. This includes, but is not limited to, getting on or off a ferry, using a WSF wheelchair if one is available and notification when boarding begins.",
+  "finding": "WSF help (including being told when boarding begins) is given on request inside the terminal, 'depending on time, safety and if staff employee are available'.",
+  "flag": "clash",
+  "clashesWith": "wsf-commitment",
+  "archive": "evidence/wsf-riders-disabilities.html",
+  "pinAt": [
+   -122.3379,
+   47.60295
+  ],
+  "also": [
+   {
+    "quote": "If possible, please make your request at least 24 hours in advance so we have time to make arrangements.",
+    "finding": "24 hours here, 48 hours in the brochure."
+   },
+   {
+    "quote": "The booth is open daily from 9 a.m. to 7 p.m. and it is located on the upper level of the terminal in the northeast corner, near the entrance/exit of the pedestrian bridge.",
+    "finding": "The first staffed WSF desk sits where the Marion Street bridge enters the terminal."
+   },
+   {
+    "quote": "Washington State Ferries Disability Travel Permit (no longer issued but still accepted).",
+    "finding": "Shows the brochure's permit text is out of date."
+   }
+  ],
+  "expect": "Whether the 24-hour request advice or the booth hours changed."
+ },
+ {
+  "id": "wsf-terminal-feed",
+  "title": "Terminal feed behind the Seattle terminal page (bulletins)",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://wsdot.com/ferries/vesselwatch/Terminals.ashx",
+  "read": "2026-12-11T23:41:22-08:00",
+  "via": "direct",
+  "quote": "Sea/BI - ADA Alert - #2 Tacoma passenger elevator- Limited availability",
+  "finding": "At 11:41 pm Friday the Seattle terminal carried only the Tacoma alert and a survey notice; no terminal elevator outage was posted.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wsf-terminals-ashx.json",
+  "pinAt": [
+   -122.340472,
+   47.602501
+  ],
+  "expect": "Any new Seattle terminal elevator or bridge bulletin."
+ },
+ {
+  "id": "wsf-vesselwatch",
+  "title": "VesselWatch feed",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://wsdot.com/ferries/vesselwatch/Vessels.ashx",
+  "read": "2026-12-11T23:42:01-08:00",
+  "via": "direct",
+  "quote": "\"name\" : \"Tacoma\"",
+  "finding": "On Friday night the Tacoma and the Wenatchee were the two boats on the Seattle/Bainbridge route.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wsf-vessels-ashx.json",
+  "expect": "Which boats are on SEA-BI on Sunday morning."
+ },
+ {
+  "id": "st-pioneer-square",
+  "title": "Pioneer Square Station",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/pioneer-square-station",
+  "read": "2026-12-11T23:40:54-08:00",
+  "via": "both",
+  "quote": "This station offers voice, visual, and touch signal instructions to station platforms, elevators, and ORCA card readers through the GoodMaps app.",
+  "finding": "Sound Transit guides a blind rider inside the station (GoodMaps); the page lists 'Accessible: Yes' and 'There are no alerts for this station.' Guidance stops at the street.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-pioneer-square.html",
+  "pinAt": [
+   -122.331938,
+   47.602649
+  ],
+  "also": [
+   {
+    "quote": "There are no alerts for this station.",
+    "finding": "No lift or service alert at Pioneer Square on Friday night."
+   },
+   {
+    "quote": "Call or text security 24/7",
+    "finding": "Sound Transit security, +1 206-398-5268, around the clock."
+   }
+  ],
+  "expect": "Any new Pioneer Square alert."
+ },
+ {
+  "id": "st-alerts",
+  "title": "Sound Transit service alerts feed",
+  "publisher": "Sound Transit",
+  "url": "https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json",
+  "read": "2026-12-11T23:40:54-08:00",
+  "via": "direct",
+  "quote": "King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage.",
+  "finding": "Seven alerts are active; none is for Pioneer Square.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-alerts-feed.json",
+  "expect": "Any alert that names Pioneer Square."
+ },
+ {
+  "id": "sdot-signals",
+  "title": "Traffic Signal Assemblies (open data)",
+  "publisher": "Seattle Department of Transportation",
+  "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Traffic_Signal_Assemblies_CDL/FeatureServer/0",
+  "read": "2026-12-11T23:45:42-08:00",
+  "via": "direct",
+  "quote": "1ST AVE AND COLUMBIA ST",
+  "finding": "SDOT's own signal records show no audible pedestrian device (PEDAUDIODEVICEYN = N) at any signal on the walk, including 2nd & Cherry, 2nd & Columbia, 1st & Columbia, 1st & Marion and Alaskan Way & Marion; the nearest one with sound is Columbia St & Western Ave (installed 2024-12-18).",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/sdot-signals-route.json",
+  "pinAt": [
+   -122.334935,
+   47.603269
+  ],
+  "note": "In the same rows the field PEDSIGNALYN is N for 22 of 23 signals, which we could not interpret; we rely only on PEDAUDIODEVICEYN.",
+  "expect": "Whether any signal on the route now shows an audible device."
+ },
+ {
+  "id": "seattle-marion",
+  "title": "Marion Street Pedestrian Bridge",
+  "publisher": "City of Seattle, Waterfront Seattle",
+  "url": "https://www.seattle.gov/waterfront/projects/marion-street-bridge",
+  "read": "2026-12-11T23:40:51-08:00",
+  "via": "both",
+  "quote": "The City of Seattle, in partnership with the WSDOT, rebuilt the Marion Street Pedestrian bridge",
+  "finding": "The city built the bridge with WSDOT and says it meets ADA requirements; the page names no one who staffs, maintains or answers for it day to day, and has no date or status.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/seattle-marion-bridge.html",
+  "pinAt": [
+   -122.33572,
+   47.60387
+  ],
+  "expect": "Any closure or status note."
+ },
+ {
+  "id": "wsf-weekly-jan",
+  "title": "WSF Weekly Update: Marion Street Pedestrian Bridge temporarily closed (Jan 8, 2026)",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://content.govdelivery.com/accounts/WADOT/bulletins/4036700",
+  "read": "2026-12-11T23:48:38-08:00",
+  "via": "both",
+  "quote": "Signs are up at Colman Dock showing the two pedestrian street-level routes.",
+  "finding": "When the city closed the bridge for about four weeks in January 2026, the detour was street level across Alaskan Way, announced by signs; WSF called the closure 'a city decision'.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wsf-weekly-marion-closure.html",
+  "pinAt": [
+   -122.337583,
+   47.603146
+  ],
+  "expect": "Not time-sensitive; shows what happens when the bridge closes."
+ },
+ {
+  "id": "wsf-pets",
+  "title": "Pets",
+  "publisher": "Washington State Ferries (WSDOT)",
+  "url": "https://wsdot.wa.gov/travel/washington-state-ferries/rider-information/what-you-can-bring-aboard/pets",
+  "read": "2026-12-11T23:46:42-08:00",
+  "via": "both",
+  "quote": "About half of the indoor passenger cabin on the galley end of the vessel, as will eventually be marked by signs.",
+  "finding": "Leashed pet dogs are allowed in most passenger areas; the pet-free half of the cabin is to be marked only by signs.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/wsf-pets.html",
+  "expect": "Whether the pet-free area is marked in a non-visual way."
+ }
+]

@@ -1,0 +1,1815 @@
+{
+  "id": "show",
+  "status": "ready",
+  "title": "Can we stay for the encore and catch the last train?",
+  "summary": "The Paramount to Westlake Station",
+  "persona": {
+    "who": "My sister and me",
+    "line": "I’m Sam. I use forearm crutches.",
+    "fictional": true,
+    "story": [
+      "I’m Sam, 34. I use forearm crutches after knee surgery.",
+      "My sister and I have had one song on repeat all week.",
+      "If they save it for the encore, I want to see her face when it starts.",
+      "Can we stay for the encore and catch the last train?"
+    ],
+    "portrait": "art/show/portrait.jpg",
+    "hero": "art/show/hero.jpg"
+  },
+  "trip": [
+    {
+      "k": "Show",
+      "v": "Angine de Poitrine with zouz, Sunday, December 13, 2026"
+    },
+    {
+      "k": "Paramount Theatre",
+      "v": "911 Pine Street. Doors open at 7:00 pm. The show starts at 8:00 pm."
+    },
+    {
+      "k": "From Columbia City",
+      "v": "Take the 1 Line to Westlake for the show."
+    },
+    {
+      "k": "Last train",
+      "v": "The last southbound 1 Line leaves Westlake at 11:46 pm."
+    }
+  ],
+  "place": {
+    "label": "Paramount Theatre",
+    "center": [
+      -122.3314,
+      47.61325
+    ],
+    "view": {
+      "center": [
+        -122.33465,
+        47.61242
+      ],
+      "zoom": 15,
+      "pitch": 40,
+      "bearing": -24
+    }
+  },
+  "clock": {
+    "zero": "you check the time",
+    "zeroClock": "10:30 pm",
+    "max": 85,
+    "speed": 1.6
+  },
+  "gap": {
+    "n": "518 m",
+    "t": "down Pine without a staff escort"
+  },
+  "owners": {
+    "host": {
+      "label": "Paramount staff",
+      "kind": "host"
+    },
+    "none": {
+      "label": "No one",
+      "kind": "none"
+    },
+    "transit": {
+      "label": "Sound Transit staff",
+      "kind": "transit"
+    },
+    "mall": {
+      "label": "Westlake Center",
+      "kind": "host"
+    },
+    "metro": {
+      "label": "King County Metro",
+      "kind": "transit"
+    }
+  },
+  "dials": [
+    {
+      "id": "end",
+      "type": "range",
+      "label": "Time left in the show at 10:30 pm",
+      "unit": "min",
+      "min": 0,
+      "max": 90,
+      "default": 50,
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "pace",
+      "type": "choice",
+      "label": "Your pace on crutches",
+      "options": [
+        {
+          "id": "steady",
+          "label": "Steady"
+        },
+        {
+          "id": "slow",
+          "label": "Unhurried"
+        }
+      ],
+      "default": "steady",
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "lift",
+      "type": "switch",
+      "label": "Elevator at 5th and Pine is open",
+      "default": true,
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "down",
+      "type": "range",
+      "label": "Time to reach the platform, including waits",
+      "unit": "min",
+      "min": 1,
+      "max": 30,
+      "default": 6,
+      "unknown": true
+    }
+  ],
+  "assumptions": [
+    {
+      "what": "From your seat to Pine Street",
+      "minutes": 6,
+      "why": "This estimate includes the crowd. The Paramount doesn’t give a time."
+    }
+  ],
+  "legs": [
+    {
+      "id": "show",
+      "owner": "host",
+      "kind": "stay",
+      "label": "Until the show ends",
+      "who": "You and your sister",
+      "source": "stg-event",
+      "minutes": {
+        "dial": "end"
+      },
+      "scene": {
+        "art": "art/show/hero.jpg",
+        "title": "One more song?",
+        "text": "You check the time at 10:30 pm. Your sister is still singing along. The Paramount doesn’t say when the show ends.",
+        "plates": [
+          {
+            "quote": "Show at 8pm",
+            "source": "stg-event",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "8:00 pm",
+            "t": "show starts",
+            "source": "stg-event"
+          },
+          {
+            "n": "11:46 pm",
+            "t": "last train to Columbia City",
+            "source": "oba-westlake-sun"
+          }
+        ],
+        "task": "Try 50 minutes for an 11:20 pm finish. What if the band plays five more minutes?"
+      },
+      "at": [
+        -122.3314,
+        47.61325
+      ]
+    },
+    {
+      "id": "exit",
+      "owner": "host",
+      "kind": "move",
+      "label": "Out to Pine Street",
+      "who": "At the Paramount",
+      "source": "stg-escort",
+      "minutes": {
+        "fixed": 6
+      },
+      "scene": {
+        "art": "art/show/hero.jpg",
+        "title": "Which way out avoids stairs?",
+        "text": "You can ask for help getting to your seat. The Paramount doesn’t say if you can leave through the accessible entrance.",
+        "plates": [
+          {
+            "quote": "STG provides complimentary escort service upon request to patrons who need assistance accessing their seats.",
+            "source": "stg-escort",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "6 min",
+            "t": "our estimate to get outside"
+          },
+          {
+            "n": "9th and Pine",
+            "t": "accessible entrance",
+            "source": "stg-escort"
+          }
+        ],
+        "task": "Before the show, ask an usher to point out a step-free exit."
+      },
+      "path": [
+        [
+          -122.3314,
+          47.61325
+        ],
+        [
+          -122.33128,
+          47.61292
+        ],
+        [
+          -122.3312882,
+          47.6128186
+        ]
+      ],
+      "schematic": true
+    },
+    {
+      "id": "gap",
+      "owner": "none",
+      "kind": "move",
+      "label": "Down Pine Street",
+      "who": "Just the two of you",
+      "source": "westlake-center-hours",
+      "mapSource": "osm-lift-5th",
+      "scene": {
+        "art": "art/show/gap.jpg",
+        "title": "518 meters without a staff escort",
+        "text": "The shortcut through Westlake Center closes at 7:00 pm Sunday. Walk downhill together to 5th and Pine. The map shows five crossings with lights, ten lowered curbs and no stairs.",
+        "plates": [
+          {
+            "quote": "Sunday, December 13 11:00 AM - 7:00 PM",
+            "source": "westlake-center-hours",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "11 or 15 min",
+            "t": "at a steady or unhurried pace"
+          },
+          {
+            "n": "About 15 m",
+            "t": "drop from the Paramount",
+            "moreSource": "usgs-elevation"
+          }
+        ],
+        "task": "We haven’t checked this walk in person. Allow time for rests and red lights."
+      },
+      "path": [
+        [
+          -122.3312882,
+          47.6128186
+        ],
+        [
+          -122.3318911,
+          47.61347
+        ],
+        [
+          -122.3318979,
+          47.6134844
+        ],
+        [
+          -122.3319198,
+          47.6134829
+        ],
+        [
+          -122.3319943,
+          47.6134485
+        ],
+        [
+          -122.3320324,
+          47.6134305
+        ],
+        [
+          -122.3320668,
+          47.6134122
+        ],
+        [
+          -122.3321047,
+          47.6134115
+        ],
+        [
+          -122.3321338,
+          47.6134413
+        ],
+        [
+          -122.3321671,
+          47.6134747
+        ],
+        [
+          -122.3322289,
+          47.6135366
+        ],
+        [
+          -122.3322434,
+          47.6135524
+        ],
+        [
+          -122.3326788,
+          47.6133679
+        ],
+        [
+          -122.3330873,
+          47.6131948
+        ],
+        [
+          -122.3331206,
+          47.6131808
+        ],
+        [
+          -122.333144,
+          47.6131824
+        ],
+        [
+          -122.3331652,
+          47.6131666
+        ],
+        [
+          -122.3332382,
+          47.6131453
+        ],
+        [
+          -122.3332927,
+          47.6131294
+        ],
+        [
+          -122.3333051,
+          47.6131259
+        ],
+        [
+          -122.3333295,
+          47.6131161
+        ],
+        [
+          -122.3333539,
+          47.6130897
+        ],
+        [
+          -122.3337781,
+          47.612913
+        ],
+        [
+          -122.3342323,
+          47.6127237
+        ],
+        [
+          -122.3342464,
+          47.6127224
+        ],
+        [
+          -122.3342577,
+          47.6127269
+        ],
+        [
+          -122.3342925,
+          47.6127047
+        ],
+        [
+          -122.3343459,
+          47.6126844
+        ],
+        [
+          -122.3343827,
+          47.6126703
+        ],
+        [
+          -122.3344172,
+          47.6126572
+        ],
+        [
+          -122.3344455,
+          47.6126452
+        ],
+        [
+          -122.3344488,
+          47.6126283
+        ],
+        [
+          -122.3353614,
+          47.6122498
+        ],
+        [
+          -122.3353728,
+          47.6122509
+        ],
+        [
+          -122.3353935,
+          47.6122409
+        ],
+        [
+          -122.3354524,
+          47.6122166
+        ],
+        [
+          -122.3355354,
+          47.6121823
+        ],
+        [
+          -122.3355501,
+          47.6121761
+        ],
+        [
+          -122.3355652,
+          47.6121622
+        ],
+        [
+          -122.3358811,
+          47.6120308
+        ],
+        [
+          -122.3364085,
+          47.6118111
+        ],
+        [
+          -122.3364373,
+          47.6117992
+        ],
+        [
+          -122.3364626,
+          47.6117955
+        ],
+        [
+          -122.3364874,
+          47.6118007
+        ],
+        [
+          -122.3365047,
+          47.6118136
+        ],
+        [
+          -122.3365853,
+          47.6119022
+        ],
+        [
+          -122.3365408,
+          47.6119208
+        ]
+      ],
+      "kerbs": [
+        {
+          "p": [
+            -122.3319198,
+            47.6134829
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3320324,
+            47.6134305
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3321338,
+            47.6134413
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3322289,
+            47.6135366
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3331652,
+            47.6131666
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3333051,
+            47.6131259
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3342925,
+            47.6127047
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3344172,
+            47.6126572
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3353935,
+            47.6122409
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3355354,
+            47.6121823
+          ],
+          "kind": "lowered"
+        }
+      ],
+      "metres": 518,
+      "crossings": [
+        {
+          "way": 608805274,
+          "kind": "traffic_signals"
+        },
+        {
+          "way": 608805270,
+          "kind": "traffic_signals"
+        },
+        {
+          "way": 608806481,
+          "kind": "traffic_signals"
+        },
+        {
+          "way": 585970949,
+          "kind": "traffic_signals"
+        },
+        {
+          "way": 550967809,
+          "kind": "traffic_signals"
+        }
+      ],
+      "otherCrossingNodes": [
+        10707590125,
+        10707590131
+      ],
+      "inclines": [],
+      "lifts": [
+        3397455479
+      ],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 11,
+          "slow": 15
+        }
+      }
+    },
+    {
+      "id": "detour",
+      "when": {
+        "lift": false
+      },
+      "owner": "none",
+      "kind": "move",
+      "label": "Along Pine to 3rd",
+      "who": "Still together",
+      "source": "st-alert-expired",
+      "mapSource": "osm-lift-3rd",
+      "moreSource": "st-help",
+      "scene": {
+        "art": "art/show/gap.jpg",
+        "title": "If the elevator at 5th is closed",
+        "text": "An old alert mentions elevators between 3rd and 4th. The map says a nearby indoor elevator closes at 8:00 pm Sunday.",
+        "plates": [
+          {
+            "quote": "Street level elevators at Westlake Station are located on Pine St between 3rd and 4th Ave.",
+            "source": "st-alert-expired",
+            "kind": "old"
+          }
+        ],
+        "facts": [
+          {
+            "n": "192 m",
+            "t": "farther along Pine"
+          },
+          {
+            "n": "5 or 6 min",
+            "t": "extra walking time"
+          }
+        ],
+        "task": "Before walking farther, call Sound Transit Security at 206-398-5268 to find an open elevator."
+      },
+      "path": [
+        [
+          -122.3365408,
+          47.6119208
+        ],
+        [
+          -122.3365853,
+          47.6119022
+        ],
+        [
+          -122.3365047,
+          47.6118136
+        ],
+        [
+          -122.3365379,
+          47.6117998
+        ],
+        [
+          -122.3365962,
+          47.6117753
+        ],
+        [
+          -122.3366545,
+          47.6117507
+        ],
+        [
+          -122.3366751,
+          47.6117418
+        ],
+        [
+          -122.3366896,
+          47.6117072
+        ],
+        [
+          -122.3367194,
+          47.6116833
+        ],
+        [
+          -122.3367697,
+          47.6116614
+        ],
+        [
+          -122.3369289,
+          47.6115934
+        ],
+        [
+          -122.337117,
+          47.6115131
+        ],
+        [
+          -122.3373183,
+          47.6114271
+        ],
+        [
+          -122.337527,
+          47.611338
+        ],
+        [
+          -122.337571,
+          47.6113662
+        ],
+        [
+          -122.3376374,
+          47.6113378
+        ],
+        [
+          -122.3377233,
+          47.6112988
+        ],
+        [
+          -122.3377746,
+          47.6112755
+        ],
+        [
+          -122.3377846,
+          47.6112713
+        ],
+        [
+          -122.337814,
+          47.6112595
+        ],
+        [
+          -122.3378065,
+          47.6112357
+        ],
+        [
+          -122.3378239,
+          47.6112122
+        ],
+        [
+          -122.3378556,
+          47.611199
+        ],
+        [
+          -122.338361,
+          47.6109867
+        ],
+        [
+          -122.338384,
+          47.6110112
+        ]
+      ],
+      "kerbs": [
+        {
+          "p": [
+            -122.3365379,
+            47.6117998
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3366545,
+            47.6117507
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3376374,
+            47.6113378
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3377846,
+            47.6112713
+          ],
+          "kind": "lowered"
+        }
+      ],
+      "metres": 192,
+      "crossings": [
+        {
+          "way": 550968228,
+          "kind": "traffic_signals"
+        },
+        {
+          "way": 550968439,
+          "kind": "traffic_signals"
+        }
+      ],
+      "otherCrossingNodes": [],
+      "inclines": [],
+      "lifts": [
+        3397455479
+      ],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 5,
+          "slow": 6
+        }
+      }
+    },
+    {
+      "id": "lift",
+      "when": {
+        "lift": true
+      },
+      "owner": "transit",
+      "kind": "move",
+      "label": "Elevator at 5th",
+      "who": "At 5th and Pine",
+      "source": "st-westlake",
+      "mapSource": "osm-lift-5th",
+      "minutes": {
+        "dial": "down"
+      },
+      "scene": {
+        "art": "art/show/gap.jpg",
+        "title": "Is the elevator open after the show?",
+        "text": "Sound Transit lists Westlake Station as accessible. The map shows an elevator at 5th and Pine. Neither gives its hours.",
+        "plates": [
+          {
+            "quote": "Accessible: Yes",
+            "source": "st-westlake",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "5th and Pine",
+            "t": "entrance A1 on the map"
+          }
+        ],
+        "task": "Call or text Sound Transit Security at 206-398-5268 to check before you leave."
+      },
+      "path": [
+        [
+          -122.3365408,
+          47.6119208
+        ],
+        [
+          -122.3370175,
+          47.6115817
+        ]
+      ],
+      "schematic": true
+    },
+    {
+      "id": "otherLift",
+      "when": {
+        "lift": false
+      },
+      "owner": "transit",
+      "kind": "move",
+      "label": "Elevator near 3rd",
+      "who": "At 3rd and Pine",
+      "source": "st-westlake",
+      "minutes": {
+        "dial": "down"
+      },
+      "scene": {
+        "art": "art/show/gap.jpg",
+        "title": "Is there another elevator?",
+        "text": "Use this route only if Sound Transit Security confirms an open elevator near 3rd and Pine. Ask which entrance to use.",
+        "plates": [
+          {
+            "quote": "Call or text security 24/7 +1 206-398-5268",
+            "source": "st-westlake",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "Bus 7",
+            "t": "at 3rd and Pine if the elevator is closed",
+            "source": "oba-route7-sun"
+          }
+        ],
+        "task": "Ask how long it takes to reach the southbound platform, including the wait."
+      },
+      "path": [
+        [
+          -122.338384,
+          47.6110112
+        ],
+        [
+          -122.3370175,
+          47.6115817
+        ]
+      ],
+      "schematic": true
+    },
+    {
+      "id": "platform",
+      "owner": "transit",
+      "kind": "stay",
+      "label": "The southbound platform",
+      "who": "You and your sister",
+      "source": "oba-westlake-sun",
+      "minutes": {
+        "until": "deadline"
+      },
+      "scene": {
+        "art": "art/show/arrive.jpg",
+        "title": "Look for Federal Way Downtown",
+        "text": "Take the first 1 Line train toward Federal Way Downtown. The last one leaves Westlake at 11:46 pm. If you miss it, bus 7 runs along Rainier Avenue South.",
+        "plates": [
+          {
+            "quote": "Federal Way Downtown",
+            "source": "oba-westlake-sun",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "About 12:03 am",
+            "t": "last train reaches Columbia City",
+            "moreSource": "oba-columbia-sun"
+          },
+          {
+            "n": "3rd and Pine",
+            "t": "bus 7 to Rainier Beach",
+            "source": "oba-route7-sun"
+          }
+        ],
+        "task": "If you take the bus, can someone meet you on Rainier Avenue South?"
+      },
+      "at": [
+        -122.3370175,
+        47.6115817
+      ]
+    }
+  ],
+  "deadline": {
+    "t": 76,
+    "label": "Last train to Columbia City at 11:46 pm",
+    "source": "oba-westlake-sun"
+  },
+  "departures": [
+    {
+      "t": 28,
+      "label": "10:58 pm to Columbia City"
+    },
+    {
+      "t": 40,
+      "label": "11:10 pm to Columbia City"
+    },
+    {
+      "t": 52,
+      "label": "11:22 pm to Columbia City"
+    },
+    {
+      "t": 64,
+      "label": "11:34 pm to Columbia City"
+    },
+    {
+      "t": 76,
+      "label": "11:46 pm, last train",
+      "last": true
+    }
+  ],
+  "verdict": {
+    "mode": "deadline",
+    "tightBelow": 5,
+    "ok": {
+      "k": "Time for the last song",
+      "n": "{slack} min to spare",
+      "s": "With these estimates, you can stay for the encore and still catch a train to Columbia City."
+    },
+    "tight": {
+      "k": "It’s a close call",
+      "n": "{slack} min to spare",
+      "s": "The last train to Columbia City leaves at 11:46 pm. A longer elevator wait could mean missing it."
+    },
+    "miss": {
+      "k": "You miss the last train",
+      "n": "{late} min late",
+      "s": "Check when the next bus 7 leaves 3rd and Pine for Rainier Beach. Can someone meet you on Rainier Avenue South?"
+    }
+  },
+  "sources": [
+    {
+      "id": "stg-event",
+      "title": "Angine de Poitrine at the Paramount",
+      "publisher": "Seattle Theatre Group (stgpresents.org)",
+      "url": "https://www.stgpresents.org/events/angine-de-poitrine",
+      "read": "2026-12-11T23:47:47-08:00",
+      "via": "both",
+      "quote": "Show at 8pm",
+      "finding": "The Paramount gives no end time for the show.",
+      "flag": "ok",
+      "archive": "evidence/stg-angine-de-poitrine.html",
+      "expect": "Does the Paramount give an end time for the December 13 show?",
+      "pin": {
+        "at": [
+          -122.3314,
+          47.61325
+        ],
+        "label": "No end time",
+        "sub": "Show at 8:00 pm",
+        "owner": "host"
+      }
+    },
+    {
+      "id": "stg-escort",
+      "title": "Help at the Paramount",
+      "publisher": "Seattle Theatre Group (stgpresents.org)",
+      "url": "https://www.stgpresents.org/theatres/accessibility-services",
+      "read": "2026-12-11T23:47:45-08:00",
+      "via": "both",
+      "quote": "STG provides complimentary escort service upon request to patrons who need assistance accessing their seats.",
+      "finding": "With less than 48 hours’ notice, help to your seat isn’t guaranteed.",
+      "flag": "ok",
+      "archive": "evidence/stg-accessibility.html",
+      "expect": "Does the Paramount guarantee help to your seat with less than 48 hours’ notice?",
+      "pin": {
+        "at": [
+          -122.33128,
+          47.61292
+        ],
+        "label": "Help to your seat",
+        "sub": "Ask ahead",
+        "owner": "host"
+      },
+      "quote2": "If a request is made with less than 48 hours’ notice, STG will make its best efforts to provide escort service, but cannot guarantee that escort service will be provided."
+    },
+    {
+      "id": "westlake-center-hours",
+      "title": "Westlake Center calendar",
+      "publisher": "Westlake Center (westlakecenter.com)",
+      "url": "https://www.westlakecenter.com/en/visit",
+      "read": "2026-12-11T23:47:51-08:00",
+      "via": "direct",
+      "quote": "Sunday, December 13 11:00 AM - 7:00 PM",
+      "finding": "Westlake Center closes at 7:00 pm on Sunday, December 13.",
+      "flag": "ok",
+      "clashesWith": "westlake-center-faq",
+      "archive": "evidence/westlake-center-visit.html",
+      "expect": "What time does Westlake Center close on Sunday, December 13?",
+      "pin": {
+        "at": [
+          -122.337118,
+          47.6117078
+        ],
+        "label": "Mall closes at 7:00 pm",
+        "sub": "Sunday, December 13",
+        "owner": "mall"
+      }
+    },
+    {
+      "id": "westlake-center-faq",
+      "title": "Westlake Center FAQ",
+      "publisher": "Westlake Center (westlakecenter.com)",
+      "url": "https://www.westlakecenter.com/en/visit",
+      "read": "2026-12-11T23:48:06-08:00",
+      "via": "both",
+      "quote": "Monday-Friday 11AM-7PM and Saturday 12pm-7pm.",
+      "finding": "Westlake Center’s FAQ leaves out Sunday hours.",
+      "flag": "clash",
+      "clashesWith": "westlake-center-hours",
+      "archive": "evidence/tavily/westlake-center-visit.json",
+      "expect": "Does the Westlake Center FAQ list Sunday hours?",
+      "pin": {
+        "at": [
+          -122.3373762,
+          47.6120624
+        ],
+        "label": "Sunday missing",
+        "sub": "Mall FAQ",
+        "owner": "mall"
+      }
+    },
+    {
+      "id": "st-westlake",
+      "title": "Westlake Station",
+      "publisher": "Sound Transit (soundtransit.org)",
+      "url": "https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station",
+      "read": "2026-12-11T23:47:52-08:00",
+      "via": "both",
+      "quote": "Accessible: Yes",
+      "quote2": "Call or text security 24/7 +1 206-398-5268",
+      "finding": "Sound Transit lists Westlake’s 1 Line platforms as accessible.",
+      "flag": "ok",
+      "archive": "evidence/st-westlake-station.html",
+      "expect": "Does Sound Transit list the 1 Line platforms at Westlake Station as accessible?",
+      "pin": {
+        "at": [
+          -122.33672,
+          47.611572
+        ],
+        "label": "Westlake Station",
+        "sub": "No elevator locations listed",
+        "owner": "transit"
+      }
+    },
+    {
+      "id": "st-alert-expired",
+      "title": "Old Westlake elevator notice",
+      "publisher": "Sound Transit (saved by Tavily)",
+      "url": "https://www.soundtransit.org/ride-with-us/service-alerts/symphony-station-elevator-506-unavailable-until-further-notice-due-to-1",
+      "read": "2026-12-11T23:44:00-08:00",
+      "via": "tavily",
+      "quote": "Street level elevators at Westlake Station are located on Pine St between 3rd and 4th Ave.",
+      "finding": "The old notice puts Westlake elevators on Pine between 3rd and 4th.",
+      "flag": "ok",
+      "archive": "evidence/tavily/search-westlake-elevator-alerts.json",
+      "expect": "Where did the old notice say Westlake’s street elevators were?",
+      "pin": {
+        "at": [
+          -122.3383436,
+          47.6111989
+        ],
+        "label": "Old elevator notice",
+        "sub": "Pine between 3rd and 4th",
+        "owner": "transit"
+      }
+    },
+    {
+      "id": "st-alerts-live",
+      "title": "Sound Transit service alerts",
+      "publisher": "Sound Transit (soundtransit.org)",
+      "url": "https://www.soundtransit.org/ride-with-us/service-alerts",
+      "read": "2026-12-11T23:47:53-08:00",
+      "via": "direct",
+      "quote": "Unexpected or last-minute changes to service may not be available on this page.",
+      "finding": "Friday’s alerts listed no Westlake elevator outage.",
+      "flag": "ok",
+      "archive": "evidence/st-service-alerts.html",
+      "expect": "Does Sound Transit list an elevator outage at Westlake Station?",
+      "watch": true
+    },
+    {
+      "id": "oba-westlake-sun",
+      "title": "Sunday trains from Westlake",
+      "publisher": "OneBusAway Puget Sound",
+      "url": "https://api.pugetsound.onebusaway.org/api/where/schedule-for-stop/40_1108.json?date=2026-12-13",
+      "read": "2026-12-11T23:47:55-08:00",
+      "via": "direct",
+      "quote": "Federal Way Downtown",
+      "finding": "The last southbound 1 Line leaves Westlake at 11:46 pm.",
+      "flag": "ok",
+      "archive": "evidence/oba-westlake-1108-sun.json",
+      "expect": "When does the last southbound 1 Line train leave Westlake on Sunday, December 13?",
+      "pin": {
+        "at": [
+          -122.337532,
+          47.61145
+        ],
+        "label": "11:46 pm to Columbia City",
+        "sub": "Last southbound 1 Line",
+        "owner": "transit"
+      },
+      "live": false
+    },
+    {
+      "id": "oba-route7-sun",
+      "title": "Metro bus 7 at 3rd and Pine",
+      "publisher": "OneBusAway Puget Sound",
+      "url": "https://api.pugetsound.onebusaway.org/api/where/schedule-for-stop/1_430.json?date=2026-12-13",
+      "read": "2026-12-11T23:47:55-08:00",
+      "via": "direct",
+      "quote": "Rainier Beach Via Rainier Ave S",
+      "finding": "Bus 7 runs every 30 minutes from 12:01 am through 1:31 am.",
+      "flag": "ok",
+      "archive": "evidence/oba-3rd-pine-430-sun.json",
+      "expect": "How often does bus 7 leave 3rd and Pine for Rainier Beach between midnight and 1:31 am?",
+      "pin": {
+        "at": [
+          -122.338966,
+          47.610897
+        ],
+        "label": "Bus 7 to Rainier Beach",
+        "sub": "3rd and Pine",
+        "owner": "metro"
+      },
+      "live": false
+    }
+  ],
+  "more_sources": [
+    {
+      "id": "stg-seating",
+      "title": "Paramount seating chart",
+      "publisher": "Seattle Theatre Group (stgpresents.org)",
+      "url": "https://www.stgpresents.org/stg-venues/paramount-theatre/seating-chart",
+      "read": "2026-12-11T23:47:46-08:00",
+      "via": "both",
+      "archived_quote": "In our flat floor configuration, most seats are removed but our accessible seating sections remain.",
+      "finding": "The main floor still has accessible seating on the sides during standing shows.",
+      "flag": "ok",
+      "archive": "evidence/stg-paramount-seating.html",
+      "expect": "Is there accessible seating on the main floor for a standing show?",
+      "pin": {
+        "at": [
+          -122.3314,
+          47.61325
+        ],
+        "label": "Accessible side sections",
+        "sub": "Main floor",
+        "owner": "host"
+      }
+    },
+    {
+      "id": "stg-elevators",
+      "title": "Paramount elevators",
+      "publisher": "Seattle Theatre Group (stgpresents.org)",
+      "url": "https://www.stgpresents.org/theatres/accessibility-services",
+      "read": "2026-12-11T23:47:45-08:00",
+      "via": "both",
+      "archived_quote": "Due to their historic nature, there are no elevators in any of our theatres saving for the 5th Avenue.",
+      "finding": "There’s no elevator to the Paramount balcony.",
+      "flag": "ok",
+      "archive": "evidence/stg-accessibility.html",
+      "expect": "Is there an elevator to the Paramount balcony?",
+      "pin": {
+        "at": [
+          -122.3314,
+          47.61325
+        ],
+        "label": "No balcony elevator",
+        "sub": "Paramount Theatre",
+        "owner": "host"
+      }
+    },
+    {
+      "id": "stg-box-office",
+      "title": "Paramount box office",
+      "publisher": "Seattle Theatre Group (stgpresents.org)",
+      "url": "https://www.stgpresents.org/events/angine-de-poitrine",
+      "read": "2026-12-11T23:47:47-08:00",
+      "via": "both",
+      "archived_quote": "The Paramount Theatre Box Office, Monday through Friday, 10am to 6pm.",
+      "finding": "The box office lists weekday hours only. You may need to email over the weekend.",
+      "flag": "ok",
+      "archive": "evidence/stg-angine-de-poitrine.html",
+      "expect": "When is the Paramount box office staffed?",
+      "pin": {
+        "at": [
+          -122.33128,
+          47.61292
+        ],
+        "label": "Weekdays",
+        "sub": "10:00 am to 6:00 pm",
+        "owner": "host"
+      }
+    },
+    {
+      "id": "stg-dropoff",
+      "title": "Paramount drop-off",
+      "publisher": "Seattle Theatre Group (stgpresents.org)",
+      "url": "https://www.stgpresents.org/theatres/accessibility-services",
+      "read": "2026-12-11T23:47:45-08:00",
+      "via": "both",
+      "archived_quote": "Passenger drop off zone in front of theatre on Pine St (Pine is one-way heading west).",
+      "finding": "The Paramount lists a drop-off out front on Pine.",
+      "flag": "ok",
+      "archive": "evidence/stg-accessibility.html",
+      "expect": "Where does the Paramount accessibility guide say to drop off passengers?",
+      "pin": {
+        "at": [
+          -122.33128,
+          47.61292
+        ],
+        "label": "Drop-off on Pine",
+        "sub": "Accessibility guide",
+        "owner": "host"
+      }
+    },
+    {
+      "id": "stg-directions",
+      "title": "Paramount directions",
+      "publisher": "Seattle Theatre Group (stgpresents.org)",
+      "url": "https://www.stgpresents.org/theatres/directions-parking/the-paramount-theatre",
+      "read": "2026-12-11T23:47:49-08:00",
+      "via": "both",
+      "archived_quote": "There is a loading zone on 9th Avenue and Pine to drop off passengers.",
+      "finding": "The directions page puts the loading zone at 9th and Pine.",
+      "flag": "ok",
+      "archive": "evidence/stg-paramount-directions.html",
+      "expect": "Where does the theater direct drivers to drop people off?",
+      "pin": {
+        "at": [
+          -122.33128,
+          47.61292
+        ],
+        "label": "9th and Pine",
+        "sub": "Paramount directions",
+        "owner": "host"
+      }
+    },
+    {
+      "id": "usgs-elevation",
+      "title": "Ground level along Pine Street",
+      "publisher": "U.S. Geological Survey (epqs.nationalmap.gov)",
+      "url": "https://epqs.nationalmap.gov/v1/json",
+      "read": "2026-12-11T23:49:30-08:00",
+      "via": "direct",
+      "archived_quote": "\"value\":\"51.664878845\"",
+      "finding": "The map shows a drop of about 15 meters from the Paramount to 5th and Pine.",
+      "flag": "ok",
+      "archive": "evidence/usgs-elevation.txt",
+      "expect": "What is the difference in ground level between the Paramount corner and 5th and Pine?",
+      "pin": {
+        "at": [
+          -122.3365408,
+          47.6119208
+        ],
+        "label": "About 15 m downhill",
+        "sub": "Along the 518 m walk to 5th",
+        "owner": "none"
+      }
+    },
+    {
+      "id": "st-help",
+      "title": "Westlake station help",
+      "publisher": "Sound Transit (soundtransit.org)",
+      "url": "https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station",
+      "read": "2026-12-11T23:47:52-08:00",
+      "via": "both",
+      "archived_quote": "Call or text security 24/7 +1 206-398-5268",
+      "finding": "Call or text Sound Transit Security at any hour.",
+      "flag": "ok",
+      "archive": "evidence/st-westlake-station.html",
+      "expect": "How can we reach Security by phone or text late on Sunday?",
+      "pin": {
+        "at": [
+          -122.33672,
+          47.611572
+        ],
+        "label": "Security",
+        "sub": "Call or text anytime",
+        "owner": "transit"
+      }
+    },
+    {
+      "id": "st-1-line",
+      "title": "Sunday 1 Line service",
+      "publisher": "Sound Transit (soundtransit.org)",
+      "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/1-line",
+      "read": "2026-12-11T23:47:53-08:00",
+      "via": "direct",
+      "archived_quote": "Last trip (from Lynnwood to Federal Way): 11:15 p.m.",
+      "finding": "The last southbound train starts at Lynnwood at 11:15 pm.",
+      "flag": "ok",
+      "archive": "evidence/st-1-line.html",
+      "expect": "When does the final Sunday trip toward Federal Way begin at Lynnwood?"
+    },
+    {
+      "id": "st-1-line-freq",
+      "title": "Weekend 1 Line frequency",
+      "publisher": "Sound Transit (soundtransit.org)",
+      "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/1-line",
+      "read": "2026-12-11T23:47:53-08:00",
+      "via": "direct",
+      "archived_quote": "11:00 p.m. to last train - every 16 minutes.",
+      "finding": "Sound Transit says trains run every 16 minutes after 11:00 pm. Sunday’s last four at Westlake are 12 minutes apart.",
+      "flag": "clash",
+      "clashesWith": "oba-westlake-sun",
+      "archive": "evidence/st-1-line.html",
+      "expect": "How often does the weekend schedule say trains run after 11:00 pm?",
+      "pin": {
+        "at": [
+          -122.33672,
+          47.611572
+        ],
+        "label": "Every 16 min",
+        "sub": "Weekends after 11:00 pm",
+        "owner": "transit"
+      }
+    },
+    {
+      "id": "st-columbia-city",
+      "title": "Columbia City Station",
+      "publisher": "Sound Transit (soundtransit.org)",
+      "url": "https://www.soundtransit.org/ride-with-us/stops-stations/columbia-city-station",
+      "read": "2026-12-11T23:47:53-08:00",
+      "via": "both",
+      "archived_quote": "No Sound Transit parking is available at this station.",
+      "finding": "Sound Transit has no parking at Columbia City Station.",
+      "flag": "ok",
+      "archive": "evidence/st-columbia-city-station.html",
+      "expect": "Does Sound Transit have parking at Columbia City Station?",
+      "pin": {
+        "at": [
+          -122.292389,
+          47.559025
+        ],
+        "label": "Columbia City",
+        "sub": "No Sound Transit parking",
+        "owner": "transit"
+      }
+    },
+    {
+      "id": "oba-columbia-sun",
+      "title": "Columbia City arrivals for Sunday service",
+      "publisher": "OneBusAway Puget Sound",
+      "url": "https://api.pugetsound.onebusaway.org/api/where/schedule-for-stop/40_56039.json?date=2026-12-13",
+      "read": "2026-12-11T23:50:30-08:00",
+      "via": "direct",
+      "archived_quote": "Columbia City",
+      "finding": "The 11:46 pm trip reaches Columbia City at about 12:03 am on Monday.",
+      "flag": "ok",
+      "archive": "evidence/oba-columbia-city-40_56039-sun.json",
+      "expect": "When does the last train from Westlake reach Columbia City?",
+      "pin": {
+        "at": [
+          -122.292389,
+          47.559025
+        ],
+        "label": "Home station",
+        "sub": "Around 12:03 am",
+        "owner": "transit"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "n": "518 m",
+      "t": "down Pine without a staff escort",
+      "source": "stg-escort",
+      "mapSource": "osm-lift-5th"
+    },
+    {
+      "n": "7:00 pm",
+      "t": "Only the mall calendar lists Sunday’s hours.",
+      "source": "westlake-center-hours",
+      "clashesWith": "westlake-center-faq"
+    },
+    {
+      "n": "No end time",
+      "t": "for the show",
+      "source": "stg-event"
+    }
+  ],
+  "before": [
+    {
+      "owner": "host",
+      "title": "Call the Paramount at 206-682-1414 and press 5.",
+      "text": "Ask when the show ends and request help to your seat. With less than 48 hours’ notice, help isn’t guaranteed. You can also email accessibility@stgpresents.org.",
+      "tel": "+12066821414",
+      "source": "stg-escort"
+    },
+    {
+      "owner": "transit",
+      "title": "Call or text Sound Transit Security at 206-398-5268.",
+      "text": "Ask which Westlake elevator is open after 11:00 pm Sunday and how long it takes to reach the platform.",
+      "tel": "+12063985268",
+      "source": "st-westlake"
+    }
+  ],
+  "unknowns": [
+    {
+      "q": "When will the show end?",
+      "how": "Ask the Paramount for an estimate. The listing gives only the start time and when doors open."
+    },
+    {
+      "q": "Can you leave at 9th and Pine?",
+      "how": "Ask an usher which exit avoids stairs and how long to allow for the crowd."
+    },
+    {
+      "q": "How long will the walk take?",
+      "how": "Allow for the hill, the lights and any rests you need."
+    },
+    {
+      "q": "Which elevator will be open?",
+      "how": "Check Sunday’s alerts and ask Security about the wait. The indoor route on the map is only a sketch."
+    },
+    {
+      "q": "Will bus 7 get you close enough to home?",
+      "how": "Check the walk home or arrange a ride from Rainier Avenue South."
+    }
+  ],
+  "origin": {
+    "question": "How will you get to Columbia City Station and back home after midnight?",
+    "station": "Columbia City Station",
+    "options": [
+      {
+        "id": "driven",
+        "label": "Someone drives us",
+        "checks": [
+          "Find a drop-off with a step-free way to the train.",
+          "Pick a place to meet after midnight."
+        ]
+      },
+      {
+        "id": "ride",
+        "label": "We book a ride",
+        "checks": [
+          "Tell the driver which entrance works for you.",
+          "Check if you can change the pickup spot if you take bus 7."
+        ]
+      },
+      {
+        "id": "own",
+        "label": "We walk together",
+        "checks": [
+          "Check the crossings on the way to the station.",
+          "Choose a spot to rest on the way home."
+        ]
+      }
+    ],
+    "notes": [
+      "Columbia City Station is at 4818 Martin Luther King Jr Way S. Sound Transit lists it as accessible.",
+      "There’s no Sound Transit parking. Ticket machines are on the platform near the entrances.",
+      "The last train from Westlake arrives around 12:03 am Monday."
+    ],
+    "moreSource": "st-columbia-city"
+  },
+  "card": {
+    "title": "Sunday night with your sister",
+    "steps": [
+      {
+        "owner": "host",
+        "source": "stg-escort",
+        "text": "Ask an usher about a step-free exit at 9th and Pine."
+      },
+      {
+        "owner": "transit",
+        "source": "westlake-center-hours",
+        "text": "Westlake Center closes at 7:00 pm. Before the encore, check whether the elevator at 5th and Pine is open."
+      },
+      {
+        "owner": "none",
+        "source": "st-westlake",
+        "text": "Walk 518 meters downhill together to 5th and Pine. If the elevator is closed, call Security to check for an open one before walking another 192 meters to 3rd."
+      },
+      {
+        "owner": "transit",
+        "source": "oba-westlake-sun",
+        "text": "Take the 1 Line toward Federal Way Downtown. The last train leaves Westlake at 11:46 pm and reaches Columbia City around 12:03 am."
+      },
+      {
+        "owner": "metro",
+        "source": "oba-route7-sun",
+        "text": "If you miss the train, check bus 7 at 3rd and Pine. It leaves for Rainier Beach at 12:01 am, 12:31 am, 1:01 am and 1:31 am. Can someone meet you on Rainier Avenue South?"
+      }
+    ],
+    "help": {
+      "label": "Call Sound Transit Security",
+      "tel": "206-398-5268"
+    },
+    "closing": "Everyone deserves to stay for the last song."
+  },
+  "script": {
+    "to": "Sound Transit Security",
+    "owner": "transit",
+    "tel": "206-398-5268",
+    "say": "I use forearm crutches. My sister and I need the southbound 1 Line at Westlake after 11:00 pm on Sunday, December 13.",
+    "asks": [
+      {
+        "q": "Can we use the elevator at 5th and Pine after the shops close?"
+      },
+      {
+        "q": "If it’s closed, is there a working elevator near 3rd and Pine? Could someone meet us there?"
+      },
+      {
+        "q": "How many minutes should we allow from the street to the southbound platform, including the wait for the elevator?",
+        "dial": "down"
+      }
+    ]
+  },
+  "map": {
+    "zones": [
+      {
+        "owner": "host",
+        "label": "Paramount Theatre",
+        "sub": "Paramount staff",
+        "tagAt": [
+          -122.3314,
+          47.61325
+        ],
+        "polygon": [
+          [
+            -122.3313095,
+            47.6129023
+          ],
+          [
+            -122.331314,
+            47.6129005
+          ],
+          [
+            -122.3315124,
+            47.6131185
+          ],
+          [
+            -122.3318516,
+            47.6134858
+          ],
+          [
+            -122.3314398,
+            47.613665
+          ],
+          [
+            -122.3310621,
+            47.6132536
+          ],
+          [
+            -122.3311037,
+            47.6132363
+          ],
+          [
+            -122.3310027,
+            47.6131252
+          ],
+          [
+            -122.3309428,
+            47.613055
+          ],
+          [
+            -122.3309652,
+            47.6129501
+          ],
+          [
+            -122.3312472,
+            47.6128332
+          ],
+          [
+            -122.3313095,
+            47.6129023
+          ]
+        ]
+      },
+      {
+        "owner": "transit",
+        "label": "Westlake",
+        "sub": "Southbound 1 Line",
+        "tagAt": [
+          -122.33635,
+          47.61183
+        ],
+        "polygon": [
+          [
+            -122.3370175,
+            47.6115817
+          ],
+          [
+            -122.3369682,
+            47.6115287
+          ],
+          [
+            -122.3356945,
+            47.612068
+          ],
+          [
+            -122.3357438,
+            47.612121
+          ],
+          [
+            -122.3370175,
+            47.6115817
+          ]
+        ]
+      }
+    ],
+    "movers": [
+      {
+        "kind": "train",
+        "label": "1 Line to Columbia City",
+        "path": [
+          [
+            -122.3368828,
+            47.6115534
+          ],
+          [
+            -122.3379949,
+            47.6110903
+          ],
+          [
+            -122.3380909,
+            47.6110446
+          ],
+          [
+            -122.3381774,
+            47.6109918
+          ],
+          [
+            -122.3382537,
+            47.6109323
+          ],
+          [
+            -122.3383188,
+            47.6108671
+          ],
+          [
+            -122.3383719,
+            47.6107971
+          ],
+          [
+            -122.338412,
+            47.6107233
+          ],
+          [
+            -122.3384386,
+            47.6106467
+          ],
+          [
+            -122.3384513,
+            47.6105686
+          ],
+          [
+            -122.33845,
+            47.61049
+          ],
+          [
+            -122.3384346,
+            47.610412
+          ],
+          [
+            -122.3384054,
+            47.6103359
+          ],
+          [
+            -122.3383629,
+            47.6102627
+          ],
+          [
+            -122.3383075,
+            47.6101935
+          ],
+          [
+            -122.3367413,
+            47.6084902
+          ],
+          [
+            -122.3364773,
+            47.6082388
+          ],
+          [
+            -122.3356196,
+            47.6073031
+          ],
+          [
+            -122.3355508,
+            47.6072281
+          ],
+          [
+            -122.3353201,
+            47.6069414
+          ],
+          [
+            -122.3320671,
+            47.6033788
+          ],
+          [
+            -122.3318405,
+            47.6031644
+          ],
+          [
+            -122.3309961,
+            47.6022355
+          ],
+          [
+            -122.3308438,
+            47.602068
+          ],
+          [
+            -122.330737,
+            47.6019648
+          ],
+          [
+            -122.3306189,
+            47.6018674
+          ],
+          [
+            -122.3304901,
+            47.6017763
+          ],
+          [
+            -122.3287435,
+            47.6006011
+          ],
+          [
+            -122.3285041,
+            47.6004083
+          ],
+          [
+            -122.3283111,
+            47.6001931
+          ],
+          [
+            -122.3281691,
+            47.5999606
+          ],
+          [
+            -122.3280814,
+            47.5997162
+          ]
+        ],
+        "departures": [
+          28,
+          40,
+          52,
+          64,
+          76
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "at": [
+          -122.337118,
+          47.6117078
+        ],
+        "label": "Mall closed",
+        "sub": "From 7:00 pm Sunday"
+      }
+    ],
+    "mappedSources": [
+      {
+        "id": "osm-lift-5th",
+        "node": 3397455479,
+        "title": "OpenStreetMap elevator at 5th and Pine",
+        "publisher": "OpenStreetMap contributors (openstreetmap.org)",
+        "read": "2026-12-11T23:45:21-08:00",
+        "archive": "osm.json",
+        "expect": "Does the mapped walk to the elevator at 5th and Pine still avoid stairs?",
+        "pin": {
+          "owner": "none",
+          "at": [
+            -122.3365408,
+            47.6119208
+          ],
+          "label": "518 m to 5th and Pine",
+          "sub": "From the map, unverified"
+        },
+        "via": "direct",
+        "finding": "OpenStreetMap shows an elevator at 5th and Pine, 518 meters from the Paramount. It lists no hours.",
+        "tags": {
+          "bicycle": "yes",
+          "highway": "elevator",
+          "railway": "subway_entrance",
+          "ref": "A1",
+          "wheelchair": "yes"
+        }
+      },
+      {
+        "id": "osm-lift-3rd",
+        "node": 4839184525,
+        "title": "OpenStreetMap elevator near 3rd and Pine",
+        "publisher": "OpenStreetMap contributors (openstreetmap.org)",
+        "read": "2026-12-11T23:45:21-08:00",
+        "archive": "osm.json",
+        "expect": "What Sunday hours does the map give for the indoor elevator?",
+        "pin": {
+          "owner": "none",
+          "at": [
+            -122.3383436,
+            47.6111989
+          ],
+          "label": "Indoor elevator near 3rd",
+          "sub": "Map says 8:00 pm on Sunday"
+        },
+        "via": "direct",
+        "finding": "The map says a nearby indoor elevator closes at 8:00 pm on Sundays.",
+        "tags": {
+          "highway": "elevator",
+          "opening_hours": "Mo-We 10:00-20:00; Th,Fr 10:00-21:00; Sa 10:00-22:00; Su 11:00-20:00",
+          "wheelchair": "yes"
+        }
+      }
+    ]
+  }
+}

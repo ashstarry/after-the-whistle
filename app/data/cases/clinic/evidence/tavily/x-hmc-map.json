@@ -1,0 +1,12 @@
+{
+  "results": [],
+  "failed_results": [
+    {
+      "url": "https://www.uwmedicine.org/sites/stevie/files/2019-04/harborview-campus-map.pdf",
+      "error": "Failed to fetch url"
+    }
+  ],
+  "response_time": 4.76,
+  "request_id": "3f46be42-cf1b-4894-b40a-5430a0ab6115",
+  "auth_mode": "keyed"
+}

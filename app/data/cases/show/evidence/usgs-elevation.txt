@@ -1,0 +1,6 @@
+paramount -122.33128 47.61292 {"location":{"x":-122.33128,"y":47.61292,"spatialReference":{"wkid":4326,"latestWkid":4326}},"locationId":0,"value":"51.664878845","rasterId":104709,"resolution":1}
+pine_7th -122.33330 47.61313 {"location":{"x":-122.3333,"y":47.61313,"spatialReference":{"wkid":4326,"latestWkid":4326}},"locationId":0,"value":"43.843891144","rasterId":104709,"resolution":1}
+pine_5th -122.33590 47.61200 {"location":{"x":-122.3359,"y":47.612,"spatialReference":{"wkid":4326,"latestWkid":4326}},"locationId":0,"value":"36.939224243","rasterId":105568,"resolution":1}
+wl_5th_pine_lift -122.3365408 47.6119208 {"location":{"x":-122.3365408,"y":47.6119208,"spatialReference":{"wkid":4326,"latestWkid":4326}},"locationId":0,"value":"36.326263428","rasterId":105568,"resolution":1}
+wl_3rd_pine -122.3383436 47.6111989 {"location":{"x":-122.3383436,"y":47.6111989,"spatialReference":{"wkid":4326,"latestWkid":4326}},"locationId":0,"value":"40.119064331","rasterId":105568,"resolution":1}
+# fetched 2026-12-11 ~23:49 -08:00 from https://epqs.nationalmap.gov/v1/json (USGS 3DEP, 1 m)

@@ -1,0 +1,338 @@
+[
+ {
+  "id": "stg-escort",
+  "title": "Accessibility Services",
+  "publisher": "Seattle Theatre Group (stgpresents.org)",
+  "url": "https://www.stgpresents.org/theatres/accessibility-services",
+  "read": "2026-12-11T23:47:45-08:00",
+  "via": "both",
+  "quote": "STG will request that patrons notify STG of the need for escort service within 48 hours of the start of the event.",
+  "finding": "Seat escort is free but asked for 48 hours ahead, so for Sunday 8 pm the window closed Friday 8 pm and only best efforts remain.",
+  "flag": "alert",
+  "clashesWith": null,
+  "archive": "evidence/stg-accessibility.html",
+  "pinAt": [
+   -122.33128,
+   47.61292
+  ]
+ },
+ {
+  "id": "stg-elevators",
+  "title": "Accessibility Services: Accessible Seating",
+  "publisher": "Seattle Theatre Group (stgpresents.org)",
+  "url": "https://www.stgpresents.org/theatres/accessibility-services",
+  "read": "2026-12-11T23:47:45-08:00",
+  "via": "both",
+  "quote": "Due to their historic nature, there are no elevators in any of our theatres saving for the 5th Avenue.",
+  "finding": "The Paramount has no lift, so accessible places are on the main floor only.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/stg-accessibility.html",
+  "pinAt": [
+   -122.3314,
+   47.61325
+  ]
+ },
+ {
+  "id": "stg-dropoff",
+  "title": "Accessibility Services: Accessible Parking",
+  "publisher": "Seattle Theatre Group (stgpresents.org)",
+  "url": "https://www.stgpresents.org/theatres/accessibility-services",
+  "read": "2026-12-11T23:47:45-08:00",
+  "via": "both",
+  "quote": "Passenger drop off zone in front of theatre on Pine St (Pine is one-way heading west).",
+  "finding": "There is no ADA parking at the Paramount, only a drop-off zone on Pine St; the directions page instead says the loading zone is on 9th Avenue and Pine.",
+  "flag": "ok",
+  "clashesWith": "stg-directions",
+  "archive": "evidence/stg-accessibility.html",
+  "pinAt": [
+   -122.33128,
+   47.61292
+  ]
+ },
+ {
+  "id": "stg-seating",
+  "title": "Paramount Seating Chart",
+  "publisher": "Seattle Theatre Group (stgpresents.org)",
+  "url": "https://www.stgpresents.org/stg-venues/paramount-theatre/seating-chart",
+  "read": "2026-12-11T23:47:46-08:00",
+  "via": "both",
+  "quote": "In our flat floor configuration, most seats are removed but our accessible seating sections remain.",
+  "finding": "On a standing-floor night the raised accessible side sections stay, first come, first served; the balcony has no lift.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/stg-paramount-seating.html",
+  "pinAt": [
+   -122.3314,
+   47.61325
+  ]
+ },
+ {
+  "id": "stg-event",
+  "title": "Angine de Poitrine, Sunday, Dec. 13, 2026",
+  "publisher": "Seattle Theatre Group (stgpresents.org)",
+  "url": "https://www.stgpresents.org/events/angine-de-poitrine",
+  "read": "2026-12-11T23:47:47-08:00",
+  "via": "both",
+  "quote": "Doors at 7pm Show at 8pm General Admission Flat Floor, General Admission Seated Balcony",
+  "finding": "Doors and start time are published (with a support act, zouz); the end time is not.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/stg-angine-de-poitrine.html",
+  "pinAt": [
+   -122.3314,
+   47.61325
+  ]
+ },
+ {
+  "id": "stg-box-office",
+  "title": "Angine de Poitrine: Box Office",
+  "publisher": "Seattle Theatre Group (stgpresents.org)",
+  "url": "https://www.stgpresents.org/events/angine-de-poitrine",
+  "read": "2026-12-11T23:47:47-08:00",
+  "via": "both",
+  "quote": "The Paramount Theatre Box Office, Monday through Friday, 10am to 6pm.",
+  "finding": "The box office is open weekdays only, so nobody may answer the phone line between now and Sunday's show.",
+  "flag": "alert",
+  "clashesWith": null,
+  "archive": "evidence/stg-angine-de-poitrine.html",
+  "pinAt": null
+ },
+ {
+  "id": "stg-directions",
+  "title": "Directions & Parking: The Paramount Theatre",
+  "publisher": "Seattle Theatre Group (stgpresents.org)",
+  "url": "https://www.stgpresents.org/theatres/directions-parking/the-paramount-theatre",
+  "read": "2026-12-11T23:47:49-08:00",
+  "via": "both",
+  "quote": "There is a loading zone on 9th Avenue and Pine to drop off passengers.",
+  "finding": "Under the heading Light Rail & Bus Service the page names only Metro buses and no Link station.",
+  "flag": "ok",
+  "clashesWith": "stg-dropoff",
+  "archive": "evidence/stg-paramount-directions.html",
+  "pinAt": null
+ },
+ {
+  "id": "westlake-center-hours",
+  "title": "Westlake Center: Hours & Info (dated hours)",
+  "publisher": "Westlake Center (westlakecenter.com)",
+  "url": "https://www.westlakecenter.com/en/visit",
+  "read": "2026-12-11T23:47:51-08:00",
+  "via": "direct",
+  "quote": "Sunday, December 13 11:00 AM - 7:00 PM",
+  "finding": "The mall, with its indoor Link entrance and lifts, closes at 7 pm on Sunday, before the show even starts.",
+  "flag": "alert",
+  "clashesWith": "westlake-center-faq",
+  "archive": "evidence/westlake-center-visit.html",
+  "pinAt": [
+   -122.337118,
+   47.6117078
+  ]
+ },
+ {
+  "id": "westlake-center-faq",
+  "title": "Westlake Center FAQs",
+  "publisher": "Westlake Center (westlakecenter.com)",
+  "url": "https://www.westlakecenter.com/en/visit",
+  "read": "2026-12-11T23:48:06-08:00",
+  "via": "both",
+  "quote": "The hours for Westlake Center are Monday-Friday 11AM-7PM and Saturday 12pm-7pm.",
+  "finding": "The FAQ on the same page gives other hours (no Sunday at all, Friday 7 pm where the dated list says 8 pm); Tavily's copy carries only the FAQ.",
+  "flag": "clash",
+  "clashesWith": "westlake-center-hours",
+  "archive": "evidence/tavily/westlake-center-visit.json",
+  "pinAt": [
+   -122.3373762,
+   47.6120624
+  ]
+ },
+ {
+  "id": "st-westlake",
+  "title": "Westlake Station",
+  "publisher": "Sound Transit (soundtransit.org)",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station",
+  "read": "2026-12-11T23:47:52-08:00",
+  "via": "both",
+  "quote": "Accessible: Yes",
+  "finding": "The station page says accessible but lists no entrances or lifts; for those it points to the GoodMaps app, and the Westlake Center monorail stop is marked Unknown.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-westlake-station.html",
+  "pinAt": [
+   -122.33672,
+   47.611572
+  ]
+ },
+ {
+  "id": "st-help",
+  "title": "Westlake Station: Need assistance?",
+  "publisher": "Sound Transit (soundtransit.org)",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station",
+  "read": "2026-12-11T23:47:52-08:00",
+  "via": "both",
+  "quote": "Call or text security 24/7 +1 206-398-5268",
+  "finding": "Sound Transit security answers calls and texts at any hour; general rider inquiries are weekdays 8 am to 6 pm only.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-westlake-station.html",
+  "pinAt": null
+ },
+ {
+  "id": "st-alerts-live",
+  "title": "Sound Transit service alerts feed",
+  "publisher": "Sound Transit (s3.amazonaws.com/st-service-alerts-prod)",
+  "url": "https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json",
+  "read": "2026-12-11T23:47:54-08:00",
+  "via": "direct",
+  "quote": "King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage.",
+  "finding": "Tonight's live lift alerts cover King Street, Kent Des Moines and Lakewood; there is none for Westlake, Symphony or Columbia City.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-alerts-feed.json",
+  "pinAt": null
+ },
+ {
+  "id": "st-alert-expired",
+  "title": "Symphony Station - Elevator 506 unavailable (expired alert, search-index copy)",
+  "publisher": "Sound Transit (soundtransit.org), via Tavily search index",
+  "url": "https://www.soundtransit.org/ride-with-us/service-alerts/symphony-station-elevator-506-unavailable-until-further-notice-due-to-1",
+  "read": "2026-12-11T23:44:00-08:00",
+  "via": "tavily",
+  "quote": "Street level elevators at Westlake Station are located on Pine St between 3rd and 4th Ave.",
+  "finding": "The only official words found on where Westlake's street lifts are come from an old alert whose page now redirects to the general list; they name Pine St between 3rd and 4th, not 5th and Pine.",
+  "flag": "clash",
+  "clashesWith": "osm-lift-5th",
+  "archive": "evidence/tavily/search-westlake-elevator-alerts.json",
+  "pinAt": [
+   -122.3383436,
+   47.6111989
+  ]
+ },
+ {
+  "id": "osm-lift-5th",
+  "title": "OpenStreetMap node 3397455479 (Westlake entrance A1, lift)",
+  "publisher": "OpenStreetMap contributors (openstreetmap.org)",
+  "url": "https://www.openstreetmap.org/node/3397455479",
+  "read": "2026-12-11T23:45:21-08:00",
+  "via": "direct",
+  "quote": "highway=elevator railway=subway_entrance ref=A1 wheelchair=yes",
+  "finding": "OSM maps a station lift at 5th Ave and Pine St on the Nordstrom building outline, 518 m step-free from the Paramount; not surveyed, and no hours recorded.",
+  "flag": "clash",
+  "clashesWith": "st-alert-expired",
+  "archive": "osm.json",
+  "pinAt": [
+   -122.3365408,
+   47.6119208
+  ]
+ },
+ {
+  "id": "osm-lift-3rd",
+  "title": "OpenStreetMap node 4839184525 (lift near 3rd Ave and Pine St)",
+  "publisher": "OpenStreetMap contributors (openstreetmap.org)",
+  "url": "https://www.openstreetmap.org/node/4839184525",
+  "read": "2026-12-11T23:45:21-08:00",
+  "via": "direct",
+  "quote": "opening_hours=Mo-We 10:00-20:00; Th,Fr 10:00-21:00; Sa 10:00-22:00; Su 11:00-20:00",
+  "finding": "The lift OSM maps near 3rd and Pine sits on an indoor corridor with shop hours ending 8 pm Sunday, tagged once in 2017 and never updated.",
+  "flag": "alert",
+  "clashesWith": null,
+  "archive": "osm.json",
+  "pinAt": [
+   -122.3383436,
+   47.6111989
+  ]
+ },
+ {
+  "id": "st-1-line",
+  "title": "1 Line: Operating hours, Sunday",
+  "publisher": "Sound Transit (soundtransit.org)",
+  "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/1-line",
+  "read": "2026-12-11T23:47:53-08:00",
+  "via": "direct",
+  "quote": "Last trip (from Lynnwood to Federal Way): 11:15 p.m.",
+  "finding": "Sunday has the earliest last trains of the week; the last southbound train starts at Lynnwood at 11:15 pm.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-1-line.html",
+  "pinAt": null
+ },
+ {
+  "id": "st-1-line-freq",
+  "title": "1 Line: Arrival frequencies, Saturday & Sunday",
+  "publisher": "Sound Transit (soundtransit.org)",
+  "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/1-line",
+  "read": "2026-12-11T23:47:53-08:00",
+  "via": "direct",
+  "quote": "11:00 p.m. to last train - every 16 minutes.",
+  "finding": "The page says every 16 minutes after 11 pm, but Sunday's schedule data has southbound trains leaving Westlake every 12 minutes (11:10, 11:22, 11:34, 11:46).",
+  "flag": "clash",
+  "clashesWith": "oba-westlake-sun",
+  "archive": "evidence/st-1-line.html",
+  "pinAt": null
+ },
+ {
+  "id": "oba-westlake-sun",
+  "title": "Schedule for stop Westlake (1108), Sunday 2026-12-13",
+  "publisher": "OneBusAway Puget Sound (api.pugetsound.onebusaway.org)",
+  "url": "https://api.pugetsound.onebusaway.org/api/where/schedule-for-stop/40_1108.json?date=2026-12-13",
+  "read": "2026-12-11T23:47:55-08:00",
+  "via": "direct",
+  "quote": "\"tripHeadsign\":\"Federal Way Downtown\"",
+  "finding": "The last southbound 1 Line train leaves Westlake at 11:46 pm on Sunday and reaches Columbia City at 12:03 am.",
+  "flag": "ok",
+  "clashesWith": "st-1-line-freq",
+  "archive": "evidence/oba-westlake-1108-sun.json",
+  "pinAt": [
+   -122.337532,
+   47.61145
+  ]
+ },
+ {
+  "id": "oba-route7-sun",
+  "title": "Schedule for stop 3rd Ave & Pine St (430), Sunday 2026-12-13",
+  "publisher": "OneBusAway Puget Sound (api.pugetsound.onebusaway.org)",
+  "url": "https://api.pugetsound.onebusaway.org/api/where/schedule-for-stop/1_430.json?date=2026-12-13",
+  "read": "2026-12-11T23:47:55-08:00",
+  "via": "direct",
+  "quote": "\"tripHeadsign\":\"Rainier Beach Via Rainier Ave S\"",
+  "finding": "If the last train is missed, Metro route 7 leaves 3rd Ave and Pine St for Rainier Ave S at 11:46 pm, 12:01, 12:31, 1:01 and 1:31 am, then hourly.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/oba-3rd-pine-430-sun.json",
+  "pinAt": [
+   -122.338966,
+   47.610897
+  ]
+ },
+ {
+  "id": "st-columbia-city",
+  "title": "Columbia City Station",
+  "publisher": "Sound Transit (soundtransit.org)",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/columbia-city-station",
+  "read": "2026-12-11T23:47:53-08:00",
+  "via": "both",
+  "quote": "No Sound Transit parking is available at this station.",
+  "finding": "The home station is marked accessible, has no parking, and sells tickets on the platform.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-columbia-city-station.html",
+  "pinAt": [
+   -122.292389,
+   47.559025
+  ]
+ },
+ {
+  "id": "usgs-elevation",
+  "title": "Elevation Point Query Service (3DEP 1 m)",
+  "publisher": "U.S. Geological Survey (epqs.nationalmap.gov)",
+  "url": "https://epqs.nationalmap.gov/v1/json",
+  "read": "2026-12-11T23:49:30-08:00",
+  "via": "direct",
+  "quote": "\"value\":\"51.664878845\"",
+  "finding": "The ground falls about 15 m from the Paramount corner (51.7 m) to the 5th and Pine lift (36.3 m), steepest between 9th and 7th Ave; OSM records no incline.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/usgs-elevation.txt",
+  "pinAt": null
+ }
+]

@@ -1,0 +1,517 @@
+{
+  "header": {
+    "gtfs_realtime_version": "2.0",
+    "incrementality": "FULL_DATASET",
+    "timestamp": 1797053840
+  },
+  "entity": [
+    {
+      "id": "16623",
+      "alert": {
+        "effect": "OTHER_EFFECT",
+        "effect_detail": {
+          "translation": [
+            {
+              "text": "ANNOUNCEMENT",
+              "language": "en"
+            }
+          ]
+        },
+        "cause": "UNKNOWN_CAUSE",
+        "cause_detail": {
+          "translation": [
+            {
+              "text": "UNKNOWN_CAUSE",
+              "language": "en"
+            }
+          ]
+        },
+        "header_text": {
+          "translation": [
+            {
+              "text": "Starting Monday, March 16, Sound Transit will close Kent Station’s northwest Sounder surface parking lot.",
+              "language": "en"
+            }
+          ]
+        },
+        "description_text": {
+          "translation": [
+            {
+              "text": "The only available spots for this lot will be three ADA parking spots. This closure will last the duration of this project phase. We expect this phase to be completed in December 2026. We encourage drivers to use the existing Kent garage at W Smith St and 1st Ave N.  \r\n\nFor more information on the project, visit the Kent Station Parking and Access Improvement Project page. \r\n",
+              "language": "en"
+            }
+          ]
+        },
+        "severity_level": "WARNING",
+        "url": {
+          "translation": [
+            {
+              "text": "https://www.soundtransit.org/system-expansion/kent-station-parking-access-improvements",
+              "language": "en"
+            }
+          ]
+        },
+        "active_period": [
+          {
+            "start": 1773655200,
+            "end": 1798799400
+          }
+        ],
+        "informed_entity": [
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_KE_NB"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_KE_SB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "19773",
+      "alert": {
+        "effect": "OTHER_EFFECT",
+        "effect_detail": {
+          "translation": [
+            {
+              "text": "ANNOUNCEMENT",
+              "language": "en"
+            }
+          ]
+        },
+        "cause": "MAINTENANCE",
+        "cause_detail": {
+          "translation": [
+            {
+              "text": "MAINTENANCE_ACTIVITY",
+              "language": "en"
+            }
+          ]
+        },
+        "header_text": {
+          "translation": [
+            {
+              "text": "From Aug. 10, 2026, through Feb. 15, 2027, parking capacity will be reduced at Kent Sounder Station Garage due to construction.",
+              "language": "en"
+            }
+          ]
+        },
+        "description_text": {
+          "translation": [
+            {
+              "text": "Passengers can continue to park in the garage and access Kent Sounder Station throughout construction.\r\n\nThis project will repair and improve the garage’s concrete structure, helping ensure a safe and reliable facility for riders for years to come.\r\n\nAs construction is underway, please remain aware of work activities and follow all posted signage when entering and moving through the garage.\r\n\nWe understand that construction may cause some disruption to your daily commute, and we appreciate your patience and understanding as this important work is completed. We’re committed to keeping you informed and will continue to share updates as more information becomes available.\r\n\nStay informed by subscribing to Rider Alerts to receive the latest news and updates about construction activities and potential impacts to your commute.\r\n",
+              "language": "en"
+            }
+          ]
+        },
+        "severity_level": "WARNING",
+        "url": {
+          "translation": [
+            {
+              "text": "https://www.soundtransit.org/ride-with-us/stops-stations/kent-station?route_tab=arrivals",
+              "language": "en"
+            }
+          ]
+        },
+        "active_period": [
+          {
+            "start": 1786356000,
+            "end": 1802773800
+          }
+        ],
+        "informed_entity": [
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_KE_NB"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_KE_SB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "21093",
+      "alert": {
+        "effect": "OTHER_EFFECT",
+        "effect_detail": {
+          "translation": [
+            {
+              "text": "ANNOUNCEMENT",
+              "language": "en"
+            }
+          ]
+        },
+        "cause": "UNKNOWN_CAUSE",
+        "cause_detail": {
+          "translation": [
+            {
+              "text": "UNKNOWN_CAUSE",
+              "language": "en"
+            }
+          ]
+        },
+        "header_text": {
+          "translation": [
+            {
+              "text": "Starting Oct. 14, the Sumner Station surface parking lot on Narrow Street will be closed, except for four ADA-accessible parking spaces. New parking spaces on Harrison Street will open on Oct. 12. ",
+              "language": "en"
+            }
+          ]
+        },
+        "description_text": {
+          "translation": [
+            {
+              "text": "The surface lot closure will remain in effect until construction of the new parking garage on Harrison Street is complete. \r\n\nNew parking spaces will become available adjacent to the new garage beginning Monday, Oct. 12. Alternative parking is also available at the Puyallup Station parking garage and surface lot. \r\n\nFor more information about other transit parking options, click the link below. \r\n\nPlease note that schedules may change. Subscribe to service alerts to receive the latest updates. \r\n\nAffected lines:\r\nS Line",
+              "language": "en"
+            }
+          ]
+        },
+        "severity_level": "WARNING",
+        "url": {
+          "translation": [
+            {
+              "text": "https://www.soundtransit.org/ride-with-us/parking/parking-locations",
+              "language": "en"
+            }
+          ]
+        },
+        "active_period": [
+          {
+            "start": 1791972000
+          }
+        ],
+        "informed_entity": [
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_SU_NB"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_SU_SB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "22708",
+      "alert": {
+        "effect": "ACCESSIBILITY_ISSUE",
+        "effect_detail": {
+          "translation": [
+            {
+              "text": "ELEVATOR_CLOSURE",
+              "language": "en"
+            }
+          ]
+        },
+        "cause": "MAINTENANCE",
+        "cause_detail": {
+          "translation": [
+            {
+              "text": "MAINTENANCE",
+              "language": "en"
+            }
+          ]
+        },
+        "header_text": {
+          "translation": [
+            {
+              "text": "Kent Des Moines Station - Elevator 1 unavailable until further notice due to maintenance.",
+              "language": "en"
+            }
+          ]
+        },
+        "description_text": {
+          "translation": [
+            {
+              "text": "To ride the 1 Line:\r\n\n1. Exit the station and cross S 236th St to the opposite end of the station.\r\n2. Take the elevator up to the platform.\r\n\nTo exit the station:\r\n\n1. Go to the opposite end of the platform.\r\n2. Take the elevator down to the street.",
+              "language": "en"
+            }
+          ]
+        },
+        "severity_level": "WARNING",
+        "url": {
+          "translation": [
+            {
+              "text": "https://SoundTransit.org/alert/st/22708",
+              "language": "en"
+            }
+          ]
+        },
+        "active_period": [
+          {
+            "start": 1796134620
+          }
+        ],
+        "informed_entity": [
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "100479",
+            "stop_id": "S03-E-00001"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "100479",
+            "stop_id": "S03-E-00002"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "100479",
+            "stop_id": "S03-E-00003"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "100479",
+            "stop_id": "S03-E-00004"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "100479",
+            "stop_id": "S03-T1"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "100479",
+            "stop_id": "S03-T2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "22718",
+      "alert": {
+        "effect": "ACCESSIBILITY_ISSUE",
+        "effect_detail": {
+          "translation": [
+            {
+              "text": "ELEVATOR_CLOSURE",
+              "language": "en"
+            }
+          ]
+        },
+        "cause": "UNKNOWN_CAUSE",
+        "cause_detail": {
+          "translation": [
+            {
+              "text": "UNKNOWN_CAUSE",
+              "language": "en"
+            }
+          ]
+        },
+        "header_text": {
+          "translation": [
+            {
+              "text": "Lakewood Station Garage - Elevator 2 unavailable until further notice.",
+              "language": "en"
+            }
+          ]
+        },
+        "description_text": {
+          "translation": [
+            {
+              "text": "To ride the Sounder:\r\n\nPlease use the adjacent elevator to access the parking garage and Sounder platforms.",
+              "language": "en"
+            }
+          ]
+        },
+        "severity_level": "WARNING",
+        "url": {
+          "translation": [
+            {
+              "text": "https://SoundTransit.org/alert/st/22718",
+              "language": "en"
+            }
+          ]
+        },
+        "active_period": [
+          {
+            "start": 1796164020
+          }
+        ],
+        "informed_entity": [
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_LW"
+          }
+        ]
+      }
+    },
+    {
+      "id": "22767",
+      "alert": {
+        "effect": "OTHER_EFFECT",
+        "effect_detail": {
+          "translation": [
+            {
+              "text": "ANNOUNCEMENT",
+              "language": "en"
+            }
+          ]
+        },
+        "cause": "MAINTENANCE",
+        "cause_detail": {
+          "translation": [
+            {
+              "text": "MAINTENANCE_ACTIVITY",
+              "language": "en"
+            }
+          ]
+        },
+        "header_text": {
+          "translation": [
+            {
+              "text": "From Nov. 3, 2026, through Jan. 29, 2027, on weekdays from 3 a.m. to 1 p.m., Northgate Parking Garage will have reduced parking capacity due to construction. ",
+              "language": "en"
+            }
+          ]
+        },
+        "description_text": {
+          "translation": [
+            {
+              "text": "Passengers can still access Northgate Station during construction.  \r\n\nParking capacity will be reduced on levels B3 and B4.  \r\n\n*On Saturday, Dec. 7, parking will temporarily be restored for one day and planned work will resume after.  \r\n\nThis work will improve the parking garage’s structural integrity.\r\n\n\r\nSubscribe to alerts to learn about any changes.",
+              "language": "en"
+            }
+          ]
+        },
+        "severity_level": "WARNING",
+        "url": {
+          "translation": [
+            {
+              "text": "https://www.soundtransit.org/ride-with-us/stops-stations/northgate-station?route_tab=arrivals",
+              "language": "en"
+            }
+          ]
+        },
+        "active_period": [
+          {
+            "start": 1796319600,
+            "end": 1801305000
+          }
+        ],
+        "informed_entity": [
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "100479",
+            "stop_id": "990005"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "100479",
+            "stop_id": "990006"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "2LINE",
+            "stop_id": "990005"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 0,
+            "route_id": "2LINE",
+            "stop_id": "990006"
+          }
+        ]
+      }
+    },
+    {
+      "id": "23002",
+      "alert": {
+        "effect": "ACCESSIBILITY_ISSUE",
+        "effect_detail": {
+          "translation": [
+            {
+              "text": "ELEVATOR_CLOSURE",
+              "language": "en"
+            }
+          ]
+        },
+        "cause": "MAINTENANCE",
+        "cause_detail": {
+          "translation": [
+            {
+              "text": "UNSCHEDULED_OUTAGE",
+              "language": "en"
+            }
+          ]
+        },
+        "header_text": {
+          "translation": [
+            {
+              "text": "King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage.",
+              "language": "en"
+            }
+          ]
+        },
+        "description_text": {
+          "translation": [
+            {
+              "text": "To ride the Sounder:\r\n\n1. Please proceed to the southwest corner of the Amtrak Depot.\r\n2. A Station Agent and/or security will provide detour route assistance.\r\n\nTo exit the station:\r\n\n1. Please wait for assistance, a Station Agent and/or security will provide detour route assistance.\r\n\nPlease call Sound Transit Security at 206-398-5268 to assist you.",
+              "language": "en"
+            }
+          ]
+        },
+        "severity_level": "WARNING",
+        "url": {
+          "translation": [
+            {
+              "text": "https://SoundTransit.org/alert/st/23002",
+              "language": "en"
+            }
+          ]
+        },
+        "active_period": [
+          {
+            "start": 1797044340
+          }
+        ],
+        "informed_entity": [
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_EV",
+            "stop_id": "S_KS_T3"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_KS"
+          },
+          {
+            "agency_id": "40",
+            "route_type": 2,
+            "route_id": "SNDR_TL",
+            "stop_id": "S_KS_T9"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip card · After the Whistle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="a11y.css">
+  <link rel="stylesheet" href="takeaway.css">
+  <link rel="stylesheet" href="textplan.css">
+  <script type="module" src="a11y.js"></script>
+  <style>
+    .care-dev { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .75rem; padding: 1rem; }
+    .care-dev [aria-current] { background: var(--cocoa); color: var(--white); }
+  </style>
+</head>
+<body>
+  <nav class="care-dev" aria-label="Review screens">
+    <select class="chip" aria-label="Trip">
+      <option>whistle</option><option>encore</option><option>ferry</option><option>airport</option>
+      <option>clinic</option><option>dimsum</option><option>market</option><option>show</option>
+    </select>
+    <a class="chip" href="#/trip/whistle/card">Trip card</a>
+    <a class="chip" href="#/trip/whistle/plan">Text plan</a>
+    <button type="button" class="chip" id="shell-comfort" aria-haspopup="dialog">Comfort settings</button>
+  </nav>
+  <main id="screen" tabindex="-1"></main>
+  <script type="module">
+    import { initComfort, openComfort } from './a11y.js';
+    import * as card from './takeaway.js';
+    import * as plan from './textplan.js';
+
+    const settings = initComfort();
+    document.querySelector('.care-dev button').addEventListener('click', openComfort);
+    const main = document.querySelector('main');
+    const trips = document.querySelector('select');
+    const staticFiles = location.pathname.endsWith('/web/care-dev.html');
+    trips.addEventListener('change', () => {
+      const route = location.hash.split('?')[0].endsWith('/plan') ? 'plan' : 'card';
+      location.hash = '#/trip/' + trips.value + '/' + route;
+    });
+    let unmount, generation = 0;
+    async function show() {
+      const version = ++generation;
+      unmount?.();
+      unmount = null;
+      const [path, query] = location.hash.split('?');
+      const id = path.match(/^#\/trip\/([\w-]+)/)?.[1] ?? 'whistle';
+      trips.value = id;
+      const params = new URLSearchParams(query);
+      if (path.endsWith('/play')) {
+        params.set('id', id);
+        location.replace('stage-dev.html?' + params);
+        return;
+      }
+      const screen = path.endsWith('/plan') ? plan : card;
+      const route = screen === plan ? 'plan' : 'card';
+      for (const link of document.querySelectorAll('nav a')) {
+        link.hash = '#/trip/' + id + '/' + link.hash.split('/').at(-1);
+        if (link.hash.endsWith('/' + route)) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      const data = await load(staticFiles ? '../data/cases/' + id + '/case.json' : '/api/cases/' + id).catch(() => null);
+      if (version !== generation) return;
+      if (!data) {
+        main.textContent = 'Open this page from the app server or serve the app folder to see the trip.';
+        return;
+      }
+      document.title = (screen === plan ? 'Text plan' : 'Trip card') + ' · ' + data.title;
+      unmount = screen.mount(main, { settings, params, staticFiles }, data);
+      window.scrollTo(0, 0);
+      main.focus({ preventScroll: true });
+    }
+
+    async function load(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Case unavailable');
+      return response.json();
+    }
+    window.addEventListener('hashchange', show);
+    show();
+  </script>
+</body>
+</html>

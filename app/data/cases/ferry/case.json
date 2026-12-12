@@ -1,0 +1,1793 @@
+{
+  "id": "ferry",
+  "status": "ready",
+  "title": "Can you and Juniper catch the 10:40 am ferry to Bainbridge?",
+  "summary": "Pioneer Square to Colman Dock",
+  "persona": {
+    "who": "You and Juniper",
+    "line": "You’re Walter. Juniper is your guide dog.",
+    "fictional": true,
+    "story": [
+      "You’re Walter. Your daughter’s making Sunday lunch on Bainbridge.",
+      "You promised to call her when the ferry pulls away.",
+      "You’re blind, and Juniper is your guide dog.",
+      "Your phone can guide you through Pioneer Square Station. Who can walk with you from there to the ferry?"
+    ],
+    "portrait": "art/ferry/portrait.jpg",
+    "hero": "art/ferry/hero.jpg"
+  },
+  "trip": [
+    {
+      "k": "When",
+      "v": "Sunday, December 13, 2026"
+    },
+    {
+      "k": "Start",
+      "v": "Suppose you step off Link at Pioneer Square at 10:05 am."
+    },
+    {
+      "k": "Ferry",
+      "v": "From Colman Dock to Bainbridge Island at 10:40 am"
+    },
+    {
+      "k": "Crossing",
+      "v": "About 35 minutes on the water"
+    },
+    {
+      "k": "Walking pace",
+      "v": "Allow 12 to 17 minutes from 3rd and James to the information booth, or 15 to 20 minutes from Yesler Way."
+    }
+  ],
+  "place": {
+    "label": "Colman Dock",
+    "center": [
+      -122.3385,
+      47.6027
+    ],
+    "view": {
+      "center": [
+        -122.3356,
+        47.60299
+      ],
+      "zoom": 15,
+      "pitch": 35,
+      "bearing": -22
+    }
+  },
+  "clock": {
+    "zero": "stepping off Link at Pioneer Square",
+    "max": 80,
+    "speed": 1,
+    "zeroClock": "10:05 am"
+  },
+  "gap": {
+    "n": "625 m",
+    "t": "with no staff guide listed"
+  },
+  "owners": {
+    "link": {
+      "label": "Sound Transit",
+      "kind": "transit"
+    },
+    "none": {
+      "label": "No one",
+      "kind": "none"
+    },
+    "city": {
+      "label": "Seattle traffic signals",
+      "kind": "city"
+    },
+    "wsf": {
+      "label": "Ferry staff",
+      "kind": "transit"
+    }
+  },
+  "dials": [
+    {
+      "id": "pace",
+      "type": "choice",
+      "label": "Your walking pace",
+      "options": [
+        {
+          "id": "steady",
+          "label": "Steady"
+        },
+        {
+          "id": "careful",
+          "label": "Careful at crossings"
+        }
+      ],
+      "default": "steady",
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "help",
+      "type": "range",
+      "label": "Booth to boat with help",
+      "unit": "min",
+      "min": 5,
+      "max": 45,
+      "default": 15,
+      "unknown": true,
+      "main": true
+    },
+    {
+      "id": "lift",
+      "type": "switch",
+      "label": "James Street elevator works",
+      "default": true,
+      "main": true
+    }
+  ],
+  "assumptions": [
+    {
+      "what": "Train to the James Street exit",
+      "minutes": 2,
+      "why": "About 70 meters at a steady pace. Allow extra time to wait for and ride the elevator."
+    },
+    {
+      "what": "Train to the Yesler Way exit",
+      "minutes": 3,
+      "why": "About 141 meters at a steady pace if the James Street elevator is out. Allow extra time for the elevator."
+    }
+  ],
+  "legs": [
+    {
+      "id": "station",
+      "owner": "link",
+      "kind": "move",
+      "when": {
+        "lift": true
+      },
+      "label": "James Street exit",
+      "who": "You and Juniper",
+      "source": "st-pioneer-square",
+      "scene": {
+        "title": "Finding your way to James Street",
+        "text": "You step off Link at 10:05 am, 35 minutes before the ferry leaves. The GoodMaps app can talk you through the station.",
+        "art": "art/ferry/hero.jpg",
+        "plates": [
+          {
+            "quote": "This station offers voice, visual, and touch signal instructions to station platforms, elevators, and ORCA card readers through the GoodMaps app.",
+            "source": "st-pioneer-square",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "2 min",
+            "t": "to walk to the elevator, plus time to wait and ride"
+          }
+        ],
+        "task": "Ask which elevator takes you to the exit at 3rd and James."
+      },
+      "path": [
+        [
+          -122.3318446,
+          47.6030899
+        ],
+        [
+          -122.3316026,
+          47.6028239
+        ],
+        [
+          -122.3318373,
+          47.6027268
+        ],
+        [
+          -122.3319626,
+          47.6026763
+        ],
+        [
+          -122.3319377,
+          47.6026486
+        ]
+      ],
+      "metres": 69.9,
+      "kerbs": [],
+      "crossings": [],
+      "lifts": [
+        [
+          -122.3318373,
+          47.6027268
+        ]
+      ],
+      "inclines": [],
+      "minutes": {
+        "fixed": 2
+      }
+    },
+    {
+      "id": "other-lift",
+      "owner": "link",
+      "kind": "move",
+      "when": {
+        "lift": false
+      },
+      "label": "Yesler Way exit",
+      "who": "You and Juniper",
+      "source": "st-pioneer-square",
+      "scene": {
+        "title": "What if the James Street elevator is out?",
+        "text": "Ask about the exit near Yesler Way. GoodMaps can give you spoken directions to the elevator.",
+        "art": "art/ferry/hero.jpg",
+        "plates": [
+          {
+            "quote": "Call or text security 24/7 +1 206-398-5268",
+            "source": "st-pioneer-square",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "3 min",
+            "t": "to walk to the Yesler Way elevator, plus time to wait and ride"
+          }
+        ],
+        "task": "Call or text 206-398-5268 to check which elevator you can reach from your platform."
+      },
+      "path": [
+        [
+          -122.3318446,
+          47.6030899
+        ],
+        [
+          -122.3310249,
+          47.6021889
+        ],
+        [
+          -122.330893,
+          47.6019941
+        ]
+      ],
+      "metres": 141.3,
+      "kerbs": [],
+      "crossings": [],
+      "lifts": [
+        [
+          -122.330893,
+          47.6019941
+        ]
+      ],
+      "inclines": [],
+      "minutes": {
+        "fixed": 3
+      }
+    },
+    {
+      "id": "gap",
+      "owner": "none",
+      "kind": "move",
+      "label": "Walk to the booth",
+      "who": "You and Juniper",
+      "source": "sdot-signals",
+      "scene": {
+        "title": "Who’s with you for the next 625 meters?",
+        "text": "We found no offer of a staff guide from 3rd and James to the information booth. Seattle’s December 11 records list no audible walk signal at 2nd and Cherry, 2nd and Columbia or 1st and Columbia.",
+        "art": "art/ferry/gap.jpg",
+        "plates": [
+          {
+            "quote": "the bridge ties into the second level of the Colman Dock Entry Building",
+            "source": "seattle-marion",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "About 625 m",
+            "t": "to the booth via the Marion Street bridge"
+          },
+          {
+            "n": "12–17 min",
+            "t": "depending on your pace at the crossings"
+          }
+        ],
+        "task": "If you’d like company, ask someone to meet you at 3rd and James."
+      },
+      "path": [
+        [
+          -122.3319377,
+          47.6026486
+        ],
+        [
+          -122.3319343,
+          47.6026449
+        ],
+        [
+          -122.3320194,
+          47.6026092
+        ],
+        [
+          -122.3324649,
+          47.6024227
+        ],
+        [
+          -122.3330079,
+          47.6030154
+        ],
+        [
+          -122.333004,
+          47.6030189
+        ],
+        [
+          -122.333023,
+          47.6030375
+        ],
+        [
+          -122.3330554,
+          47.6030786
+        ],
+        [
+          -122.3330957,
+          47.6031298
+        ],
+        [
+          -122.3331097,
+          47.6031449
+        ],
+        [
+          -122.3331282,
+          47.6031436
+        ],
+        [
+          -122.333353,
+          47.6033912
+        ],
+        [
+          -122.3336398,
+          47.603705
+        ],
+        [
+          -122.3336685,
+          47.6036926
+        ],
+        [
+          -122.3336802,
+          47.6036893
+        ],
+        [
+          -122.3337941,
+          47.6036575
+        ],
+        [
+          -122.3338762,
+          47.6036347
+        ],
+        [
+          -122.3338999,
+          47.6036243
+        ],
+        [
+          -122.3339318,
+          47.6036109
+        ],
+        [
+          -122.3343076,
+          47.6034448
+        ],
+        [
+          -122.3347403,
+          47.6032758
+        ],
+        [
+          -122.3347506,
+          47.6032636
+        ],
+        [
+          -122.334775,
+          47.6032707
+        ],
+        [
+          -122.3348215,
+          47.6033278
+        ],
+        [
+          -122.3348626,
+          47.6033783
+        ],
+        [
+          -122.3348759,
+          47.6033934
+        ],
+        [
+          -122.3348945,
+          47.6033938
+        ],
+        [
+          -122.3349178,
+          47.6033777
+        ],
+        [
+          -122.3350138,
+          47.6033409
+        ],
+        [
+          -122.3351142,
+          47.6033025
+        ],
+        [
+          -122.3351355,
+          47.6033025
+        ],
+        [
+          -122.3351365,
+          47.603315
+        ],
+        [
+          -122.3356477,
+          47.603873
+        ],
+        [
+          -122.3356719,
+          47.6038783
+        ],
+        [
+          -122.335692,
+          47.6038782
+        ],
+        [
+          -122.3357152,
+          47.6038681
+        ],
+        [
+          -122.3366032,
+          47.6034958
+        ],
+        [
+          -122.3369225,
+          47.6033666
+        ],
+        [
+          -122.337243,
+          47.6032285
+        ],
+        [
+          -122.3379029,
+          47.602947
+        ]
+      ],
+      "metres": 626.3,
+      "kerbs": [
+        {
+          "p": [
+            -122.333023,
+            47.6030375
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3330554,
+            47.6030786
+          ],
+          "kind": "crossing-no-sound"
+        },
+        {
+          "p": [
+            -122.3330957,
+            47.6031298
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3336685,
+            47.6036926
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3337941,
+            47.6036575
+          ],
+          "kind": "crossing-no-sound"
+        },
+        {
+          "p": [
+            -122.3338762,
+            47.6036347
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.334775,
+            47.6032707
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3348215,
+            47.6033278
+          ],
+          "kind": "crossing-no-sound"
+        },
+        {
+          "p": [
+            -122.3348626,
+            47.6033783
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3349178,
+            47.6033777
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3351142,
+            47.6033025
+          ],
+          "kind": "lowered"
+        }
+      ],
+      "crossings": [
+        [
+          -122.3320194,
+          47.6026092
+        ],
+        [
+          -122.3330554,
+          47.6030786
+        ],
+        [
+          -122.3336802,
+          47.6036893
+        ],
+        [
+          -122.3337941,
+          47.6036575
+        ],
+        [
+          -122.3348215,
+          47.6033278
+        ],
+        [
+          -122.3350138,
+          47.6033409
+        ]
+      ],
+      "lifts": [],
+      "inclines": [],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 12,
+          "careful": 17
+        }
+      },
+      "when": {
+        "lift": true
+      }
+    },
+    {
+      "id": "detour",
+      "owner": "none",
+      "kind": "move",
+      "when": {
+        "lift": false
+      },
+      "label": "Walk from Yesler Way",
+      "who": "You and Juniper",
+      "source": "sdot-signals",
+      "scene": {
+        "title": "One more crossing from Yesler Way",
+        "text": "We found no offer of a staff guide from Yesler Way to the information booth. Seattle’s December 11 records list no audible walk signal at 3rd and James, 2nd and Cherry, 2nd and Columbia or 1st and Columbia.",
+        "art": "art/ferry/gap.jpg",
+        "plates": [
+          {
+            "quote": "the bridge ties into the second level of the Colman Dock Entry Building",
+            "source": "seattle-marion",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "About 760 m",
+            "t": "to the booth via the Marion Street bridge"
+          },
+          {
+            "n": "15–20 min",
+            "t": "depending on your pace at the crossings"
+          }
+        ],
+        "task": "If someone’s meeting you, tell them you’ll be at the Yesler Way exit."
+      },
+      "path": [
+        [
+          -122.330893,
+          47.6019941
+        ],
+        [
+          -122.3308657,
+          47.6020047
+        ],
+        [
+          -122.330919,
+          47.6020628
+        ],
+        [
+          -122.3309354,
+          47.6020808
+        ],
+        [
+          -122.3314785,
+          47.6026588
+        ],
+        [
+          -122.3314733,
+          47.6026725
+        ],
+        [
+          -122.3315199,
+          47.6027297
+        ],
+        [
+          -122.3315773,
+          47.6028001
+        ],
+        [
+          -122.3315949,
+          47.6028007
+        ],
+        [
+          -122.3315966,
+          47.6028117
+        ],
+        [
+          -122.3318996,
+          47.6031529
+        ],
+        [
+          -122.3319417,
+          47.6031698
+        ],
+        [
+          -122.3321338,
+          47.6033819
+        ],
+        [
+          -122.3325656,
+          47.6032018
+        ],
+        [
+          -122.333004,
+          47.6030189
+        ],
+        [
+          -122.333023,
+          47.6030375
+        ],
+        [
+          -122.3330554,
+          47.6030786
+        ],
+        [
+          -122.3330957,
+          47.6031298
+        ],
+        [
+          -122.3331097,
+          47.6031449
+        ],
+        [
+          -122.3331282,
+          47.6031436
+        ],
+        [
+          -122.333353,
+          47.6033912
+        ],
+        [
+          -122.3336398,
+          47.603705
+        ],
+        [
+          -122.3336685,
+          47.6036926
+        ],
+        [
+          -122.3336802,
+          47.6036893
+        ],
+        [
+          -122.3337941,
+          47.6036575
+        ],
+        [
+          -122.3338762,
+          47.6036347
+        ],
+        [
+          -122.3338999,
+          47.6036243
+        ],
+        [
+          -122.3339318,
+          47.6036109
+        ],
+        [
+          -122.3343076,
+          47.6034448
+        ],
+        [
+          -122.3347403,
+          47.6032758
+        ],
+        [
+          -122.3347506,
+          47.6032636
+        ],
+        [
+          -122.334775,
+          47.6032707
+        ],
+        [
+          -122.3348215,
+          47.6033278
+        ],
+        [
+          -122.3348626,
+          47.6033783
+        ],
+        [
+          -122.3348759,
+          47.6033934
+        ],
+        [
+          -122.3348945,
+          47.6033938
+        ],
+        [
+          -122.3349178,
+          47.6033777
+        ],
+        [
+          -122.3350138,
+          47.6033409
+        ],
+        [
+          -122.3351142,
+          47.6033025
+        ],
+        [
+          -122.3351355,
+          47.6033025
+        ],
+        [
+          -122.3351365,
+          47.603315
+        ],
+        [
+          -122.3356477,
+          47.603873
+        ],
+        [
+          -122.3356719,
+          47.6038783
+        ],
+        [
+          -122.335692,
+          47.6038782
+        ],
+        [
+          -122.3357152,
+          47.6038681
+        ],
+        [
+          -122.3366032,
+          47.6034958
+        ],
+        [
+          -122.3369225,
+          47.6033666
+        ],
+        [
+          -122.337243,
+          47.6032285
+        ],
+        [
+          -122.3379029,
+          47.602947
+        ]
+      ],
+      "metres": 762.0,
+      "kerbs": [
+        {
+          "p": [
+            -122.3314733,
+            47.6026725
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3315199,
+            47.6027297
+          ],
+          "kind": "crossing-no-sound"
+        },
+        {
+          "p": [
+            -122.3315773,
+            47.6028001
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.333023,
+            47.6030375
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3330554,
+            47.6030786
+          ],
+          "kind": "crossing-no-sound"
+        },
+        {
+          "p": [
+            -122.3330957,
+            47.6031298
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3336685,
+            47.6036926
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3337941,
+            47.6036575
+          ],
+          "kind": "crossing-no-sound"
+        },
+        {
+          "p": [
+            -122.3338762,
+            47.6036347
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.334775,
+            47.6032707
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3348215,
+            47.6033278
+          ],
+          "kind": "crossing-no-sound"
+        },
+        {
+          "p": [
+            -122.3348626,
+            47.6033783
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3349178,
+            47.6033777
+          ],
+          "kind": "lowered"
+        },
+        {
+          "p": [
+            -122.3351142,
+            47.6033025
+          ],
+          "kind": "lowered"
+        }
+      ],
+      "crossings": [
+        [
+          -122.3315199,
+          47.6027297
+        ],
+        [
+          -122.3325656,
+          47.6032018
+        ],
+        [
+          -122.3330554,
+          47.6030786
+        ],
+        [
+          -122.3336802,
+          47.6036893
+        ],
+        [
+          -122.3337941,
+          47.6036575
+        ],
+        [
+          -122.3348215,
+          47.6033278
+        ],
+        [
+          -122.3350138,
+          47.6033409
+        ]
+      ],
+      "lifts": [
+        [
+          -122.330893,
+          47.6019941
+        ]
+      ],
+      "inclines": [],
+      "minutes": {
+        "by": "pace",
+        "values": {
+          "steady": 15,
+          "careful": 20
+        }
+      }
+    },
+    {
+      "id": "help",
+      "owner": "wsf",
+      "kind": "move",
+      "label": "Booth to boat",
+      "who": "You and Juniper",
+      "source": "wsf-riders",
+      "minutes": {
+        "dial": "help"
+      },
+      "scene": {
+        "title": "How early should you get here?",
+        "text": "Colman Dock suggests arriving about 15 minutes early. The ferry brochure recommends at least 20 minutes for most sailings. Neither says when the gate closes.",
+        "plates": [
+          {
+            "quote": "Please arrive about 15 minutes before your scheduled sailing.",
+            "source": "wsf-terminal",
+            "kind": "normal"
+          },
+          {
+            "quote": "Washington State Ferries recommends walk-on passengers arrive at least 20 minutes before most sailings.",
+            "source": "wsf-commitment",
+            "kind": "normal"
+          }
+        ],
+        "facts": [
+          {
+            "n": "9:00 am to 7:00 pm",
+            "t": "at the information booth upstairs by the bridge"
+          }
+        ],
+        "task": "Ask staff to tell you when boarding starts and help you aboard. If no one is free, you may have to wait for the next boat.",
+        "art": "art/ferry/arrive.jpg"
+      },
+      "path": [
+        [
+          -122.3379029,
+          47.602947
+        ],
+        [
+          -122.3380178,
+          47.6029057
+        ],
+        [
+          -122.3380722,
+          47.6028947
+        ],
+        [
+          -122.3380954,
+          47.6028911
+        ],
+        [
+          -122.3381359,
+          47.6028848
+        ],
+        [
+          -122.3383327,
+          47.6028337
+        ],
+        [
+          -122.3387707,
+          47.6028331
+        ],
+        [
+          -122.3389837,
+          47.6028319
+        ],
+        [
+          -122.3389837,
+          47.6028107
+        ],
+        [
+          -122.3389837,
+          47.6025088
+        ],
+        [
+          -122.3392801,
+          47.6025109
+        ],
+        [
+          -122.3392807,
+          47.6025291
+        ],
+        [
+          -122.3392794,
+          47.6026225
+        ],
+        [
+          -122.3392793,
+          47.6027417
+        ],
+        [
+          -122.3393491,
+          47.6027455
+        ],
+        [
+          -122.3399379,
+          47.6027431
+        ],
+        [
+          -122.3399472,
+          47.6027814
+        ],
+        [
+          -122.3398411,
+          47.6028952
+        ]
+      ],
+      "metres": 236.0,
+      "kerbs": [],
+      "crossings": [],
+      "lifts": [],
+      "inclines": []
+    },
+    {
+      "id": "sailing",
+      "owner": "wsf",
+      "kind": "stay",
+      "label": "At the dock",
+      "who": "You and Juniper",
+      "source": "wsf-schedule",
+      "minutes": {
+        "until": "deadline"
+      },
+      "scene": {
+        "title": "The 10:40 am boat to Bainbridge",
+        "text": "If you miss the 10:40 am boat, the next one leaves at 11:25 am. A December 9 alert says elevator 2 on the 11:25 am boat serves only the passenger and vehicle decks.",
+        "plates": [
+          {
+            "quote": "elevator access from both auto deck levels to all of the passenger cabin areas.",
+            "source": "wsf-next-boat",
+            "kind": "normal"
+          },
+          {
+            "quote": "passenger elevator is limited to the passenger and vehicle decks.",
+            "source": "wsf-bulletins",
+            "kind": "alert"
+          }
+        ],
+        "facts": [
+          {
+            "n": "45 min",
+            "t": "between boats"
+          },
+          {
+            "n": "About 35 min",
+            "t": "on the water to Bainbridge"
+          }
+        ],
+        "task": "Ask the crew for help if you need it. Once you’re on your way, you can call your daughter.",
+        "art": "art/ferry/arrive.jpg"
+      },
+      "at": [
+        -122.3398411,
+        47.6028952
+      ]
+    }
+  ],
+  "deadline": {
+    "t": 35,
+    "label": "10:40 am to Bainbridge",
+    "source": "wsf-schedule"
+  },
+  "departures": [
+    {
+      "t": 35,
+      "label": "10:40 am to Bainbridge",
+      "last": false
+    },
+    {
+      "t": 80,
+      "label": "11:25 am, next boat",
+      "last": false
+    }
+  ],
+  "verdict": {
+    "mode": "deadline",
+    "tightBelow": 5,
+    "ok": {
+      "k": "The 10:40 am ferry looks possible",
+      "n": "{slack} min early",
+      "s": "You reach the boat {arrive} minutes after stepping off Link. Ask when the gate closes for people walking aboard."
+    },
+    "tight": {
+      "k": "The 10:40 am ferry is a close call",
+      "n": "{slack} min left",
+      "s": "Ask staff if you can still board. If the gate has closed, ask for help with the 11:25 am boat."
+    },
+    "miss": {
+      "k": "You miss the 10:40 am ferry",
+      "n": "{late} min late",
+      "s": "The next boat to Bainbridge leaves at 11:25 am. Ask staff for help boarding and check whether the December 9 alert about elevator 2 affects you."
+    }
+  },
+  "findings": [
+    {
+      "n": "625 m",
+      "t": "to the booth with no staff guide listed",
+      "source": "seattle-marion"
+    },
+    {
+      "n": "15 or 20 min",
+      "t": "early, depending on which ferry page you read",
+      "source": "wsf-commitment"
+    },
+    {
+      "n": "2 unknowns",
+      "t": "how long you’ll wait for help and when boarding closes",
+      "source": "wsf-riders"
+    }
+  ],
+  "before": [
+    {
+      "owner": "wsf",
+      "title": "Call Washington State Ferries at 206-464-6400.",
+      "text": "Call between 7:00 am and 5:30 pm to ask for help boarding. The brochure suggests 48 hours’ notice. The website’s 24 hours apply to wheelchair requests.",
+      "tel": "+12064646400"
+    },
+    {
+      "owner": "link",
+      "title": "Call or text Sound Transit Security at 206-398-5268.",
+      "text": "Check the elevator and ask if someone can meet your train and walk with you to the exit.",
+      "tel": "+12063985268"
+    }
+  ],
+  "unknowns": [
+    {
+      "q": "How long will it take to get aboard?",
+      "how": "Ask ferry staff to include the wait for help, your ticket and the walk from the booth."
+    },
+    {
+      "q": "When does boarding close?",
+      "how": "Ask when you need to be through the gate for the 10:40 am ferry."
+    },
+    {
+      "q": "Can someone meet you at the bridge?",
+      "how": "Check that the Marion Street bridge is open and agree on a spot by the booth."
+    },
+    {
+      "q": "Will you hear the boarding call?",
+      "how": "Ask a crew member to tell you directly when it’s time."
+    }
+  ],
+  "origin": {
+    "question": "How will you get to Pioneer Square Station?",
+    "station": "Pioneer Square Station",
+    "options": [
+      {
+        "id": "one",
+        "label": "Link 1 Line",
+        "checks": [
+          "Check Sunday arrivals and which platform you’ll use.",
+          "Try the spoken directions in GoodMaps before you need them."
+        ]
+      },
+      {
+        "id": "two",
+        "label": "Link 2 Line",
+        "checks": [
+          "Check when your Sunday train reaches Pioneer Square.",
+          "Ask which elevator you can reach from your platform."
+        ]
+      },
+      {
+        "id": "street",
+        "label": "Meet someone outside",
+        "checks": [
+          "Agree on an exit and how to find each other.",
+          "The clock starts on the platform, so it includes the walk out."
+        ]
+      }
+    ],
+    "notes": [
+      "Friday night’s station page showed no alerts. Check again before leaving.",
+      "The station has no Sound Transit parking or public restrooms.",
+      "Before you head home, check the return train and the elevator.",
+      "The walking distances come from OpenStreetMap. We haven’t checked the route in person. Both walks assume the Marion Street bridge is open."
+    ]
+  },
+  "card": {
+    "title": "Sunday lunch on Bainbridge",
+    "steps": [
+      {
+        "owner": "link",
+        "text": "At Pioneer Square, ask for the elevator to 3rd and James. If it’s out, ask about the Yesler Way exit."
+      },
+      {
+        "owner": "none",
+        "text": "The information booth is about 625 meters from 3rd and James or 760 meters from Yesler Way. If you’d like company, ask someone to meet you at your exit."
+      },
+      {
+        "owner": "none",
+        "text": "Seattle’s December 11 records list no audible walk signal at 2nd and Cherry, 2nd and Columbia or 1st and Columbia. From Yesler Way, you also cross at 3rd and James. No audible signal is listed there either."
+      },
+      {
+        "owner": "wsf",
+        "text": "At the booth by the Marion Street bridge, ask staff to tell you when boarding starts and help you aboard."
+      },
+      {
+        "owner": "wsf",
+        "text": "Your boat to Bainbridge leaves at 10:40 am. If you miss it, ask about boarding the 11:25 am boat and the alert about elevator 2."
+      }
+    ],
+    "help": {
+      "label": "Call ferry staff",
+      "tel": "206-464-6400"
+    },
+    "closing": "No one should be left on the dock."
+  },
+  "script": {
+    "to": "Washington State Ferries",
+    "owner": "wsf",
+    "tel": "206-464-6400",
+    "say": "I’m Walter. I’m blind and I travel with my guide dog, Juniper. I’d like help boarding the 10:40 am ferry from Seattle to Bainbridge on Sunday, December 13.",
+    "asks": [
+      {
+        "q": "How many minutes should I allow from the information booth to the boat, including the wait for help and my ticket?",
+        "dial": "help"
+      },
+      {
+        "q": "When does the gate close for people walking aboard?"
+      },
+      {
+        "q": "Can someone meet us at the information booth by the Marion Street bridge and tell me when to board? How much notice do you need?"
+      },
+      {
+        "q": "If we take the 11:25 am boat, will the alert about elevator 2 affect how we get to a seat?"
+      }
+    ]
+  },
+  "map": {
+    "zones": [
+      {
+        "owner": "link",
+        "label": "Pioneer Square",
+        "sub": "Link platform",
+        "tagAt": [
+          -122.3314347,
+          47.6026394
+        ],
+        "polygon": [
+          [
+            -122.3318091,
+            47.6031046
+          ],
+          [
+            -122.3318801,
+            47.6030753
+          ],
+          [
+            -122.3310603,
+            47.6021742
+          ],
+          [
+            -122.3309894,
+            47.6022035
+          ],
+          [
+            -122.3318091,
+            47.6031046
+          ]
+        ]
+      },
+      {
+        "owner": "wsf",
+        "label": "Colman Dock",
+        "sub": "Upper level",
+        "tagAt": [
+          -122.337884,
+          47.602742
+        ],
+        "polygon": [
+          [
+            -122.3376473,
+            47.602399
+          ],
+          [
+            -122.3376149,
+            47.6024127
+          ],
+          [
+            -122.3375592,
+            47.6024363
+          ],
+          [
+            -122.3374777,
+            47.6024711
+          ],
+          [
+            -122.3378614,
+            47.6029048
+          ],
+          [
+            -122.3378789,
+            47.6029212
+          ],
+          [
+            -122.3379029,
+            47.602947
+          ],
+          [
+            -122.3379266,
+            47.6029725
+          ],
+          [
+            -122.3379386,
+            47.6029866
+          ],
+          [
+            -122.3379629,
+            47.6030151
+          ],
+          [
+            -122.3379922,
+            47.6030459
+          ],
+          [
+            -122.338056,
+            47.6031128
+          ],
+          [
+            -122.3381005,
+            47.6031621
+          ],
+          [
+            -122.3381732,
+            47.6031327
+          ],
+          [
+            -122.3381994,
+            47.6031217
+          ],
+          [
+            -122.3382068,
+            47.6031171
+          ],
+          [
+            -122.3382786,
+            47.6030858
+          ],
+          [
+            -122.3382512,
+            47.6030593
+          ],
+          [
+            -122.3382031,
+            47.6030083
+          ],
+          [
+            -122.3381735,
+            47.6029768
+          ],
+          [
+            -122.3381189,
+            47.6029169
+          ],
+          [
+            -122.3380954,
+            47.6028911
+          ],
+          [
+            -122.3380729,
+            47.6028664
+          ],
+          [
+            -122.3380553,
+            47.6028471
+          ],
+          [
+            -122.3377836,
+            47.6025513
+          ],
+          [
+            -122.3376473,
+            47.602399
+          ]
+        ]
+      }
+    ],
+    "movers": [
+      {
+        "kind": "ferry",
+        "label": "To Bainbridge",
+        "path": [
+          [
+            -122.3398411,
+            47.6028952
+          ],
+          [
+            -122.3408157,
+            47.6028572
+          ],
+          [
+            -122.3411992,
+            47.6028536
+          ],
+          [
+            -122.3417062,
+            47.6028717
+          ],
+          [
+            -122.3567748,
+            47.6027487
+          ],
+          [
+            -122.3667527,
+            47.6024883
+          ],
+          [
+            -122.3921586,
+            47.6033274
+          ],
+          [
+            -122.438078,
+            47.6049478
+          ],
+          [
+            -122.4718523,
+            47.6068719
+          ],
+          [
+            -122.4835253,
+            47.6073349
+          ],
+          [
+            -122.4864006,
+            47.6076821
+          ],
+          [
+            -122.4891043,
+            47.608391
+          ],
+          [
+            -122.4908209,
+            47.609447
+          ],
+          [
+            -122.4920011,
+            47.6106622
+          ],
+          [
+            -122.4933958,
+            47.6131647
+          ],
+          [
+            -122.4949622,
+            47.6160867
+          ],
+          [
+            -122.4959064,
+            47.6176488
+          ],
+          [
+            -122.4973655,
+            47.6194423
+          ],
+          [
+            -122.4990392,
+            47.620339
+          ],
+          [
+            -122.5012279,
+            47.6208887
+          ],
+          [
+            -122.5069982,
+            47.6217448
+          ],
+          [
+            -122.508332,
+            47.6219853
+          ],
+          [
+            -122.5095054,
+            47.6221412
+          ]
+        ],
+        "departures": [
+          35,
+          80
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "at": [
+          -122.3398411,
+          47.6028952
+        ],
+        "label": "11:25 am boat",
+        "sub": "Check the December 9 alert about elevator 2."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "st-pioneer-square",
+      "publisher": "Sound Transit",
+      "url": "https://www.soundtransit.org/ride-with-us/stops-stations/pioneer-square-station",
+      "read": "2026-12-11T23:40:54-08:00",
+      "via": "both",
+      "flag": "ok",
+      "archive": "evidence/st-pioneer-square.html",
+      "title": "Pioneer Square Station",
+      "finding": "GoodMaps gives spoken directions to the station elevators.",
+      "expect": "Does GoodMaps give spoken directions to the elevators at Pioneer Square Station?",
+      "quote": "This station offers voice, visual, and touch signal instructions to station platforms, elevators, and ORCA card readers through the GoodMaps app.",
+      "pin": {
+        "at": [
+          -122.331938,
+          47.602649
+        ],
+        "label": "Spoken directions inside",
+        "sub": "3rd and James",
+        "owner": "link"
+      }
+    },
+    {
+      "id": "sdot-signals",
+      "publisher": "Seattle Department of Transportation",
+      "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Traffic_Signal_Assemblies_CDL/FeatureServer/0/query?where=unitid%20IN%20%28%27SGL-42%27%2C%27SGL-43%27%2C%27SGL-38%27%2C%27SGL-18%27%29&geometry=-122.3415%2C47.6010%2C-122.3300%2C47.6045&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=CURRENT_STATUS%2CUNITDESC%2CPEDAUDIODEVICEYN&returnGeometry=false&f=json",
+      "read": "2026-12-11T23:45:42-08:00",
+      "via": "direct",
+      "flag": "ok",
+      "archive": "evidence/sdot-signals-route.json",
+      "title": "Seattle’s audible walk signals",
+      "finding": "No audible signals listed at three crossings from James or four from Yesler Way.",
+      "expect": "Does Seattle list audible walk signals at the three shared crossings or the extra crossing at 3rd and James from Yesler Way? Use plain words for pedAudioDeviceYN, without codes.",
+      "quote": "N",
+      "pin": {
+        "at": [
+          -122.334935,
+          47.603269
+        ],
+        "label": "3 crossings from James",
+        "sub": "4 from Yesler Way",
+        "owner": "city"
+      }
+    },
+    {
+      "id": "seattle-marion",
+      "publisher": "City of Seattle, Waterfront Seattle",
+      "url": "https://www.seattle.gov/waterfront/projects/marion-street-bridge",
+      "read": "2026-12-11T23:40:51-08:00",
+      "via": "both",
+      "flag": "ok",
+      "archive": "evidence/seattle-marion-bridge.html",
+      "title": "Marion Street bridge",
+      "finding": "The Marion Street bridge leads to the upper level at Colman Dock.",
+      "expect": "Where does the Marion Street bridge enter Colman Dock?",
+      "quote": "the bridge ties into the second level of the Colman Dock Entry Building",
+      "pin": {
+        "at": [
+          -122.33572,
+          47.60387
+        ],
+        "label": "Marion Street bridge",
+        "sub": "No guide listed",
+        "owner": "none"
+      }
+    },
+    {
+      "id": "wsf-riders",
+      "publisher": "Washington State Ferries",
+      "url": "https://wsdot.com/travel/washington-state-ferries/rider-information/riders-disabilities/disability-discounted-fare",
+      "read": "2026-12-11T23:40:50-08:00",
+      "via": "both",
+      "flag": "ok",
+      "archive": "evidence/wsf-riders-disabilities.html",
+      "title": "Help for walk-on passengers",
+      "finding": "You can ask ferry staff for help walking aboard.",
+      "expect": "Can you ask ferry staff for help boarding on foot?",
+      "quote": "Walk-on passengers may ask terminal and vessel personnel for help."
+    },
+    {
+      "id": "wsf-terminal",
+      "publisher": "Washington State Ferries",
+      "url": "https://wsdot.com/ferries/vesselwatch/terminaldetail.aspx?terminalid=7",
+      "read": "2026-12-11T23:40:50-08:00",
+      "via": "both",
+      "flag": "clash",
+      "archive": "evidence/wsf-seattle-terminal.html",
+      "title": "Colman Dock",
+      "finding": "The terminal asks you to arrive about 15 minutes early.",
+      "expect": "How early does Colman Dock ask you to arrive on foot?",
+      "quote": "Please arrive about 15 minutes before your scheduled sailing.",
+      "clashesWith": "wsf-commitment",
+      "pin": {
+        "at": [
+          -122.3379,
+          47.60295
+        ],
+        "label": "Information booth",
+        "sub": "9:00 am to 7:00 pm",
+        "owner": "wsf"
+      }
+    },
+    {
+      "id": "wsf-commitment",
+      "publisher": "Washington State Ferries",
+      "url": "https://www.wsdot.wa.gov/publications/fulltext/access/WSDOTCommitmenttoAccessibility.pdf",
+      "read": "2026-12-11T23:40:51-08:00",
+      "via": "both",
+      "flag": "clash",
+      "archive": "evidence/wsf-commitment.txt",
+      "title": "Ferry brochure, undated",
+      "finding": "The brochure recommends arriving at least 20 minutes early for most sailings.",
+      "expect": "How early does the brochure recommend arriving on foot for most sailings?",
+      "quote": "Washington State Ferries recommends walk-on passengers arrive at least 20 minutes before most sailings.",
+      "clashesWith": "wsf-terminal"
+    },
+    {
+      "id": "wsf-schedule",
+      "publisher": "Washington State Ferries",
+      "url": "https://wsdot.com/Ferries/Schedule/ScheduleDetailByRoute.aspx?route=sea-bi",
+      "read": "2026-12-11T23:40:51-08:00",
+      "via": "both",
+      "flag": "ok",
+      "archive": "evidence/wsf-sched-sea-bi.html",
+      "title": "Seattle to Bainbridge Island",
+      "finding": "Sunday boats to Bainbridge leave Seattle at 10:40 am and 11:25 am.",
+      "expect": "Confirm the 10:40 am and 11:25 am Seattle departures for Bainbridge on Sunday, December 13, using only times and omitting boat names and numbers from the finding and quote.",
+      "quote": "Leave Seattle (Saturday, Sunday and Holidays)",
+      "pin": {
+        "at": [
+          -122.339841,
+          47.602895
+        ],
+        "label": "10:40 am to Bainbridge",
+        "sub": "11:25 am, next boat",
+        "owner": "wsf"
+      }
+    },
+    {
+      "id": "wsf-next-boat",
+      "publisher": "Washington State Ferries",
+      "url": "https://wsdot.com/ferries/vesselwatch/VesselDetail.aspx?vessel_id=32",
+      "read": "2026-12-11T23:41:59-08:00",
+      "via": "both",
+      "flag": "clash",
+      "archive": "evidence/wsf-vessel-tacoma.html",
+      "title": "Elevators on the 11:25 am boat",
+      "finding": "The 11:25 am boat’s page lists elevator access to all passenger cabin areas.",
+      "expect": "Check elevator access to all passenger cabin areas on the 11:25 am boat, omitting its name from the finding and quote.",
+      "quote": "elevator access from both auto deck levels to all of the passenger cabin areas.",
+      "clashesWith": "wsf-bulletins"
+    },
+    {
+      "id": "wsf-bulletins",
+      "publisher": "Washington State Ferries",
+      "url": "https://wsdot.com/ferries/schedule/bulletin.aspx",
+      "read": "2026-12-11T23:41:58-08:00",
+      "via": "both",
+      "flag": "alert",
+      "archive": "evidence/wsf-bulletins.html",
+      "title": "Elevator alert for the 11:25 am boat",
+      "finding": "Elevator 2 on the 11:25 am boat serves only passenger and vehicle decks.",
+      "expect": "Check the December 9 Seattle to Bainbridge restriction on elevator 2 on the 11:25 am boat, omitting its name from the finding and quote.",
+      "quote": "passenger elevator is limited to the passenger and vehicle decks.",
+      "clashesWith": "wsf-next-boat"
+    }
+  ],
+  "more_sources": [
+    {
+      "id": "st-alerts",
+      "publisher": "Sound Transit",
+      "url": "https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json",
+      "read": "2026-12-11T23:40:54-08:00",
+      "via": "direct",
+      "flag": "ok",
+      "archive": "evidence/st-alerts-feed.json",
+      "title": "Sound Transit service alerts",
+      "finding": "No alert named Pioneer Square Station on Friday night.",
+      "expect": "Does any service alert name Pioneer Square Station?",
+      "archived_quote": "King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage."
+    },
+    {
+      "id": "wsf-weekly-jan",
+      "publisher": "Washington State Ferries",
+      "url": "https://content.govdelivery.com/accounts/WADOT/bulletins/4036700",
+      "read": "2026-12-11T23:48:38-08:00",
+      "via": "both",
+      "flag": "ok",
+      "archive": "evidence/wsf-weekly-marion-closure.html",
+      "title": "January bridge closure",
+      "finding": "During January’s closure, signs pointed to two street routes.",
+      "expect": "How many street routes did the January notice give during the bridge closure?",
+      "pin": {
+        "at": [
+          -122.337583,
+          47.603146
+        ],
+        "label": "January detour",
+        "sub": "Past closure only",
+        "owner": "none"
+      },
+      "archived_quote": "Signs are up at Colman Dock showing the two pedestrian street-level routes."
+    },
+    {
+      "id": "wsf-terminal-feed",
+      "publisher": "Washington State Ferries",
+      "url": "https://wsdot.com/ferries/vesselwatch/Terminals.ashx",
+      "read": "2026-12-11T23:41:22-08:00",
+      "via": "direct",
+      "flag": "ok",
+      "archive": "evidence/wsf-terminals-ashx.json",
+      "title": "Seattle terminal notices",
+      "finding": "Friday’s elevator alert was for a boat at Colman Dock.",
+      "expect": "Does the Seattle elevator alert concern the terminal or a boat? Omit boat names from the finding and quote.",
+      "pin": {
+        "at": [
+          -122.340472,
+          47.602501
+        ],
+        "label": "Colman Dock",
+        "sub": "No terminal elevator alert Friday night",
+        "owner": "wsf"
+      },
+      "archived_quote": "passenger elevator is limited to the passenger and vehicle decks."
+    },
+    {
+      "id": "wsf-vesselwatch",
+      "publisher": "Washington State Ferries",
+      "url": "https://wsdot.com/ferries/vesselwatch/Vessels.ashx",
+      "read": "2026-12-11T23:42:01-08:00",
+      "via": "direct",
+      "flag": "ok",
+      "archive": "evidence/wsf-vessels-ashx.json",
+      "title": "Ferries in service",
+      "finding": "Two boats served Seattle and Bainbridge on Friday night.",
+      "expect": "Count boats in service between Seattle and Bainbridge Island without naming them.",
+      "archived_quote": "\"route\" : \"SEA-BI\""
+    },
+    {
+      "id": "wsf-pets",
+      "publisher": "Washington State Ferries",
+      "url": "https://wsdot.wa.gov/travel/washington-state-ferries/rider-information/what-you-can-bring-aboard/pets",
+      "read": "2026-12-11T23:46:42-08:00",
+      "via": "both",
+      "flag": "ok",
+      "archive": "evidence/wsf-pets.html",
+      "title": "Pets on board",
+      "finding": "The pet-free area is at the galley end of the cabin.",
+      "expect": "Where is the pet-free part of the passenger cabin?",
+      "archived_quote": "About half of the indoor passenger cabin on the galley end of the vessel, as will eventually be marked by signs."
+    }
+  ]
+}

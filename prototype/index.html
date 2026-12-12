@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Whistle</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#before">Skip to the plan</a>
+
+<section class="stage" id="stage" data-scene="intro">
+  <div id="map" class="map" role="application" aria-label="3D map of the way from Lumen Field to King Street Station"></div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <header class="top">
+    <p class="wordmark"><span class="wordmark-dot" aria-hidden="true"></span>After the Whistle</p>
+    <div class="top-chips">
+      <button type="button" class="chip" id="motion" aria-pressed="true">Motion: full</button>
+      <button type="button" class="chip" id="open-sources">7 sources, read Friday night</button>
+    </div>
+  </header>
+
+  <div class="intro" id="intro">
+    <div class="intro-copy">
+      <dl class="trip">
+        <div><dt>Game</dt><dd>Seahawks vs New York, Sunday, December 13, kickoff 1:25 pm</dd></div>
+        <div><dt>Route</dt><dd>Tacoma to Lumen Field and back on the Sounder train</dd></div>
+        <div><dt>Travelling</dt><dd>Dad, who uses a wheelchair, and me</dd></div>
+      </dl>
+      <h1>Can Dad and I stay until the final whistle?</h1>
+      <p class="intro-sub">The last train home leaves 45 minutes after the game ends. Play those 45 minutes and see where the plan can break.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-amber" id="start">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+          Play the 45 minutes
+        </button>
+        <a class="btn btn-ghost" href="#before">Read the plan</a>
+      </div>
+      <p class="fine">The family is made up. Every notice on this page is real and linked.</p>
+    </div>
+    <figure class="intro-art">
+      <img src="art/hero.jpg" width="1400" height="925" alt="Illustration: an older man in a wheelchair and his daughter, seen from behind, watching a floodlit football field from an accessible platform.">
+    </figure>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite" aria-label="What is happening now">
+    <article class="scene" data-scene="wait">
+      <img class="scene-art" src="art/hero.jpg" width="1400" height="925" alt="">
+      <p class="owner owner-venue">Stadium staff</p>
+      <h2>Final whistle. You wait for the escort.</h2>
+      <p>At the gate you asked for a wheelchair escort. They set a pick-up time for the end of the game.</p>
+      <figure class="plate">
+        <blockquote>A wheelchair will be dispatched and an Event Staff member will escort you to your seat, and then arrange a time for pick-up at the end of the game.</blockquote>
+        <figcaption><a href="https://www.seahawks.com/game-day/accessibility-services-guide">Seahawks Accessibility Services Guide</a><span>Read Fri 9:34 pm</span></figcaption>
+      </figure>
+    </article>
+
+    <article class="scene" data-scene="escort">
+      <img class="scene-art" src="art/gate.jpg" width="640" height="640" alt="">
+      <p class="owner owner-venue">Stadium staff</p>
+      <h2>The escort takes you to the exit, and stops there.</h2>
+      <figure class="plate">
+        <blockquote>Wheelchair escort services are only available from gate to seat, and seat to desired exit.</blockquote>
+        <figcaption><a href="https://www.seahawks.com/game-day/accessibility-services-guide">Seahawks Accessibility Services Guide</a><span>Read Fri 9:34 pm</span></figcaption>
+      </figure>
+      <p class="todo"><span class="todo-box" aria-hidden="true"></span><span>At the gate, name the northeast exit. It is the nearest one to the station on mapped sidewalks.</span></p>
+    </article>
+
+    <article class="scene scene-gap" data-scene="gap">
+      <img class="scene-art" src="art/gap.jpg" width="720" height="720" alt="">
+      <p class="owner owner-gap">No one</p>
+      <h2>No one is responsible for the next 246 metres.</h2>
+      <p>Stadium staff stopped at the exit. Station staff start at the depot. In between it is the two of you and the crowd.</p>
+      <ul class="facts">
+        <li><b>246 m</b> on mapped sidewalks, no steps</li>
+        <li><b>2 kerbs</b> mapped as lowered</li>
+        <li><b>2 kerbs</b> with no record either way</li>
+        <li><b>1</b> marked crossing</li>
+      </ul>
+      <p class="fine-dark">From OpenStreetMap. Nobody has walked it for this page.</p>
+    </article>
+
+    <article class="scene" data-scene="depot">
+      <img class="scene-art" src="art/station.jpg" width="640" height="640" alt="">
+      <p class="owner owner-rail">Sound Transit staff</p>
+      <h2>Two official pages disagree about this station.</h2>
+      <div class="clash">
+        <figure class="plate plate-old">
+          <blockquote>Accessible: Yes</blockquote>
+          <figcaption><a href="https://www.soundtransit.org/ride-with-us/stops-stations/king-street-station">Station listing</a><span>No date</span></figcaption>
+        </figure>
+        <figure class="plate plate-alert">
+          <blockquote>King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage.</blockquote>
+          <figcaption><a href="https://www.soundtransit.org/ride-with-us/service-alerts">Service alert</a><span>In effect since Fri 6:59 pm</span></figcaption>
+        </figure>
+      </div>
+      <p>The alert is newer, so the plan follows it. Staff guide you from the southwest corner of the depot. Nobody publishes how long that takes.</p>
+      <figure class="plate">
+        <blockquote>To ride the Sounder: 1. Please proceed to the southwest corner of the Amtrak Depot. 2. A Station Agent and/or security will provide detour route assistance.</blockquote>
+        <figcaption><a href="https://www.soundtransit.org/ride-with-us/service-alerts">Service alert</a><span>Read Fri 9:34 pm</span></figcaption>
+      </figure>
+    </article>
+
+    <article class="scene" data-scene="platform">
+      <img class="scene-art" src="art/train.jpg" width="640" height="640" alt="">
+      <p class="owner owner-rail">Sound Transit</p>
+      <h2 id="platform-title">On the platform.</h2>
+      <p id="platform-text"></p>
+      <figure class="plate">
+        <blockquote>S Line trains depart King Street Station approximately 10, 20 and 45 minutes after the game ends. These first two trains departing 10 and 20 minutes after the game will depart as they become full.</blockquote>
+        <figcaption><a href="https://www.soundtransit.org/get-to-know-us/news-events/calendar/seahawks-vs-new-york-2026-12-13">Sound Transit game-day schedule</a><span>Read Fri 9:34 pm</span></figcaption>
+      </figure>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="open-card">Make a card for Dad</button>
+        <button type="button" class="btn" id="replay">Play again</button>
+      </div>
+    </article>
+  </aside>
+
+  <div class="verdict" id="verdict" aria-live="polite">
+    <p class="verdict-k" id="verdict-k"></p>
+    <p class="verdict-n" id="verdict-n"></p>
+    <p class="verdict-s" id="verdict-s"></p>
+  </div>
+
+  <button type="button" class="chip follow" id="follow" hidden>Follow Dad again</button>
+
+  <div class="rail" id="rail">
+    <div class="rail-clock">
+      <button type="button" class="play" id="play" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <div>
+        <p class="clock" id="clock">+00:00</p>
+        <p class="clock-sub" id="clock-sub">after the final whistle</p>
+      </div>
+    </div>
+
+    <div class="track-wrap">
+      <div class="flags" id="flags">
+        <div class="flag" data-dep="10" style="--at:16.667%"><b>+10</b><span>leaves when full</span></div>
+        <div class="flag" data-dep="20" style="--at:33.333%"><b>+20</b><span>leaves when full</span></div>
+        <div class="flag flag-last" data-dep="45" style="--at:75%"><b>+45</b><span>last train to Tacoma</span></div>
+      </div>
+      <div class="track" id="track">
+        <div class="seg seg-venue" data-k="wait"><b>Wait for escort</b></div>
+        <div class="seg seg-venue" data-k="escort"><b>Seat to exit</b></div>
+        <div class="seg seg-gap" data-k="gap"><b>No one’s stretch</b></div>
+        <div class="seg seg-rail" data-k="detour"><b>Staff detour</b></div>
+        <div class="seg seg-wait" data-k="platform"><b>On the platform</b></div>
+        <div class="after" aria-hidden="true"><span>no more trains</span></div>
+        <div class="needle" id="needle" aria-hidden="true"></div>
+      </div>
+      <input type="range" id="scrub" class="scrub" min="0" max="60" step="0.05" value="0" aria-label="Minutes after the final whistle">
+    </div>
+
+    <div class="dials">
+      <fieldset class="pace">
+        <legend>Dad’s pace</legend>
+        <label><input type="radio" name="pace" value="steady" checked><span>Steady</span></label>
+        <label><input type="radio" name="pace" value="unhurried"><span>Unhurried</span></label>
+      </fieldset>
+      <label class="detour" for="detour">
+        <span>Staff detour takes <output id="detour-out" for="detour">10 min</output></span>
+        <input type="range" id="detour" min="2" max="25" step="1" value="10">
+      </label>
+      <p class="dials-note">Your guesses. Nobody publishes these numbers.</p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="before" id="before">
+    <h2>Two things to settle before kickoff</h2>
+    <div class="before-grid">
+      <label class="task">
+        <input type="checkbox">
+        <span class="task-box" aria-hidden="true"></span>
+        <span class="task-body"><b>Call Sound Transit Security, <a href="tel:+12063985268">206-398-5268</a>.</b> Ask how long the staff detour at King Street Station takes, whether Tacoma Dome Station is fully accessible on Sunday, and ask them to expect you after the game.</span>
+      </label>
+      <label class="task">
+        <input type="checkbox">
+        <span class="task-box" aria-hidden="true"></span>
+        <span class="task-body"><b>At the gate, ask Event Staff for a wheelchair escort.</b> Ask for pick-up at the final whistle, and to be taken to the northeast exit.</span>
+      </label>
+    </div>
+    <p class="fallback">If you miss the last train, ST Express bus 594 leaves 2nd Ave Ext S &amp; S Jackson St every 30 minutes on Sunday evenings until 11:22 pm, and reaches Tacoma Dome Station about 45 minutes later. <a href="https://www.soundtransit.org/sites/default/files/documents/schedule-590-594.pdf">Route 594 Sunday timetable</a>, read Fri 10:25 pm.</p>
+  </section>
+
+  <section class="open">
+    <h2>What we could not confirm</h2>
+    <ol class="open-list">
+      <li><p>How long the staff-guided detour at King Street Station takes.</p><p class="ask">Ask Sound Transit Security.</p></li>
+      <li><p>Whether the two unrecorded kerbs on the 246 metres are lowered.</p><p class="ask">OpenStreetMap has no record.</p></li>
+      <li><p>Whether the sidewalks stay clear of barriers after the game.</p><p class="ask">No source found.</p></li>
+      <li><p>Whether bus 594 is detoured or too full to board after the game.</p><p class="ask">The timetable does not say.</p></li>
+      <li><p>Whether Tacoma Dome Station is fully accessible on Sunday.</p><p class="ask">The page says both Yes and Unknown.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>A sample trip built from real notices read on Friday, December 11, 2026 at 9:34 pm Pacific. If the elevator is fixed by Sunday, this page says so and keeps Friday’s notice as a dated snapshot. The crowd on the map is an illustration, not a count. Map data from OpenStreetMap.</p>
+</footer>
+
+<dialog id="card" class="sheet" aria-labelledby="card-title">
+  <form method="dialog" class="sheet-close"><button class="btn btn-quiet" aria-label="Close">Close</button></form>
+  <h2 id="card-title">Sunday’s plan, Dad</h2>
+  <ol class="card-steps">
+    <li>At the gate we ask for a wheelchair escort and a pick-up at the final whistle.</li>
+    <li>We stay to the end.</li>
+    <li>The escort takes us to the northeast exit. From there I push, about 250 metres.</li>
+    <li>At the southwest corner of the Amtrak depot, station staff guide us to the platform. The elevator is out.</li>
+    <li>We take the last train, 45 minutes after the game ends.</li>
+  </ol>
+  <p class="card-phone">If we need help at the station: <a href="tel:+12063985268">206-398-5268</a></p>
+</dialog>
+
+<dialog id="sources" class="sheet sheet-wide" aria-labelledby="sources-title">
+  <form method="dialog" class="sheet-close"><button class="btn btn-quiet" aria-label="Close">Close</button></form>
+  <h2 id="sources-title">What was read, and when</h2>
+  <p class="sheet-lede">This is a snapshot. The prototype replays Friday night’s reading. It does not check live yet.</p>
+  <ul class="sources">
+    <li><a href="https://www.soundtransit.org/ride-with-us/service-alerts">Sound Transit service alerts</a><span>Fri 9:34 pm, checked again 10:23 pm</span><em>Elevator 1 at King Street Station out since Fri 6:59 pm</em></li>
+    <li><a href="https://www.soundtransit.org/ride-with-us/stops-stations/king-street-station">King Street Station listing</a><span>Fri 9:34 pm</span><em>Says “Accessible: Yes”, with no date</em></li>
+    <li><a href="https://www.soundtransit.org/get-to-know-us/news-events/calendar/seahawks-vs-new-york-2026-12-13">Sound Transit game-day schedule</a><span>Fri 9:34 pm</span><em>Trains about 10, 20 and 45 minutes after the game</em></li>
+    <li><a href="https://www.seahawks.com/game-day/accessibility-services-guide">Seahawks Accessibility Services Guide</a><span>Fri 9:34 pm</span><em>Escort from gate to seat, and seat to exit</em></li>
+    <li><a href="https://www.soundtransit.org/ride-with-us/stops-stations/tacoma-dome-station">Tacoma Dome Station listing</a><span>Fri 9:34 pm</span><em>Says both “Accessible: Yes” and “Unknown”</em></li>
+    <li><a href="https://www.soundtransit.org/sites/default/files/documents/schedule-590-594.pdf">Route 594 Sunday timetable</a><span>Fri 10:25 pm</span><em>Every 30 minutes until 11:22 pm</em></li>
+    <li><a href="https://www.openstreetmap.org/">OpenStreetMap</a><span>Fri 10:40 pm</span><em>Sidewalks, kerbs and crossings on the 246 metres</em></li>
+  </ul>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

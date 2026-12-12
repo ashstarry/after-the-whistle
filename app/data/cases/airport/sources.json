@@ -1,0 +1,450 @@
+[
+ {
+  "id": "port-wheelchair",
+  "title": "Wheelchair and Mobility Services",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/Wheelchair",
+  "read": "2026-12-11T23:41:00-08:00",
+  "via": "both",
+  "quote": "From arrival gates to the baggage claim and ground transportation locations",
+  "finding": "For arriving travellers the airline's wheelchair help runs from the gate to baggage claim and ground transportation; the page does not say whether the Link station counts.",
+  "flag": "ok",
+  "archive": "evidence/www_portseattle_org_node_9897.html",
+  "pinAt": [
+   -122.3006609,
+   47.4448687
+  ]
+ },
+ {
+  "id": "port-prospect-ticketing",
+  "title": "Wheelchair and Mobility Services (Prospect)",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/Wheelchair",
+  "read": "2026-12-11T23:41:00-08:00",
+  "via": "both",
+  "quote": "SEA Airport provides complimentary wheelchair service through Prospect Airport Services to assist travelers reaching the ticket counter.",
+  "finding": "The Port describes its own wheelchair contractor, Prospect, only as help towards the ticket counter, not from baggage claim to the train.",
+  "flag": "clash",
+  "clashesWith": "st-prospect",
+  "archive": "evidence/www_portseattle_org_node_9897.html",
+  "pinAt": [
+   -122.3006609,
+   47.4448687
+  ]
+ },
+ {
+  "id": "port-cart",
+  "title": "Wheelchair and Mobility Services (Train-to-Plane shuttle)",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/Wheelchair",
+  "read": "2026-12-11T23:41:00-08:00",
+  "via": "both",
+  "quote": "It operates seven days a week from 5 a.m. to midnight from the Link light rail station to the center of the garage",
+  "finding": "The free electric cart stops at midnight and, on this page, runs only between the station and the centre of the garage, not to the terminal.",
+  "flag": "clash",
+  "clashesWith": "port-cart-skybridge",
+  "archive": "evidence/www_portseattle_org_node_9897.html",
+  "pinAt": [
+   -122.2971824,
+   47.4453102
+  ]
+ },
+ {
+  "id": "port-cart-skybridge",
+  "title": "Accessible Parking and Transportation",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/services-amenities/accessible-transportation-and-wheelchair-services",
+  "read": "2026-12-11T23:43:29-08:00",
+  "via": "both",
+  "quote": "Shuttles load near the entrance to the skybridge to the main terminal and operate continuously between 5 a.m. and 12 a.m.",
+  "finding": "Another Port page puts the cart stop at the skybridge to the terminal, not the centre of the garage; both agree it ends at midnight.",
+  "flag": "clash",
+  "clashesWith": "port-cart",
+  "archive": "evidence/www_portseattle_org_services-amenities_accessible-transportation-and-wheelchair-services.html",
+  "pinAt": [
+   -122.30041,
+   47.4447816
+  ]
+ },
+ {
+  "id": "port-faq-prospect",
+  "title": "How do I get wheelchair assistance?",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/faq/how-do-i-get-wheelchair-assistance",
+  "read": "2026-12-11T23:43:29-08:00",
+  "via": "both",
+  "quote": "The airport provides complimentary wheelchair service to and from the Link Light Rail Station, baggage claim, and the parking garage to check-in through Prospect Airport Services",
+  "finding": "The Port FAQ names the Link station, but the sentence ends 'to check-in', so it still reads as help for departing travellers.",
+  "flag": "clash",
+  "clashesWith": "port-prospect-ticketing",
+  "archive": "evidence/www_portseattle_org_faq_how-do-i-get-wheelchair-assistance.html"
+ },
+ {
+  "id": "st-prospect",
+  "title": "Transit accessibility",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/know-before-you-go/transit-accessibility",
+  "read": "2026-12-11T23:44:03-08:00",
+  "via": "both",
+  "quote": "If you need assistance traveling between SeaTac/Airport Station (Link light rail) and the terminal, call Prospect Airport Services at 206-246-1550 in advance to arrange for complementary wheelchair assistance. The service operates daily from 4 a.m. to 1:30 a.m.",
+  "finding": "Sound Transit says Prospect covers station-to-terminal trips until 1:30 a.m. if booked ahead, which the Port's own pages do not say.",
+  "flag": "clash",
+  "clashesWith": "port-prospect-ticketing",
+  "archive": "evidence/www_soundtransit_org_ride-with-us_know-before-you-go_transit-accessibility.html",
+  "pinAt": [
+   -122.2971824,
+   47.4453102
+  ]
+ },
+ {
+  "id": "st-boarding",
+  "title": "Transit accessibility (Link boarding)",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/know-before-you-go/transit-accessibility",
+  "read": "2026-12-11T23:44:03-08:00",
+  "via": "both",
+  "quote": "All light rail vehicles feature two spaces for riders who use wheelchairs or other mobility devices.",
+  "finding": "Link has level boarding at every station and two wheelchair spaces per car; no booking is needed to board.",
+  "flag": "ok",
+  "archive": "evidence/www_soundtransit_org_ride-with-us_know-before-you-go_transit-accessibility.html"
+ },
+ {
+  "id": "st-layout-claim",
+  "title": "Transit accessibility (station layout)",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/know-before-you-go/transit-accessibility",
+  "read": "2026-12-11T23:44:03-08:00",
+  "via": "direct",
+  "quote": "General station layout, including elevator locations, can be found on the station web pages for each Link light rail and Sounder station.",
+  "finding": "Sound Transit says station pages show where the elevators are, but the SeaTac/Airport, Westlake and Symphony pages read tonight list no elevators at all.",
+  "flag": "clash",
+  "clashesWith": "st-westlake",
+  "archive": "evidence/www_soundtransit_org_ride-with-us_know-before-you-go_transit-accessibility.html"
+ },
+ {
+  "id": "port-link-hours",
+  "title": "Sound Transit Link Light Rail",
+  "publisher": "Port of Seattle",
+  "url": "https://www.portseattle.org/projects/sound-transit-link-light-rail",
+  "read": "2026-12-11T23:41:03-08:00",
+  "via": "both",
+  "quote": "Link Light Rail service runs from 5 a.m. to 1 a.m. on Monday through Saturday and 6 a.m. to midnight on Sundays and holidays.",
+  "finding": "The Port says trains run until 1 a.m. on Saturdays and midnight on Sundays, about an hour later than Sound Transit's timetable.",
+  "flag": "clash",
+  "clashesWith": "st-1line-pdf",
+  "archive": "evidence/www_portseattle_org_projects_sound-transit-link-light-rail.html",
+  "pinAt": [
+   -122.2971824,
+   47.4453102
+  ]
+ },
+ {
+  "id": "st-1line-pdf",
+  "title": "1 Line schedule, Sept. 30, 2026 - March 26, 2027 (PDF)",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/sites/default/files/documents/schedule-link-1-line.pdf",
+  "read": "2026-12-11T23:42:18-08:00",
+  "via": "direct",
+  "quote": "Saturday: 5 a.m.–midnight",
+  "finding": "Saturday's last train towards Lynnwood leaves SeaTac/Airport at 12:06 a.m. and reaches Westlake at 12:45 a.m. (the train before: 11:50 p.m.); on Sundays the last one leaves SeaTac/Airport at 11:18 p.m.",
+  "flag": "ok",
+  "clashesWith": "port-link-hours",
+  "archive": "evidence/st-1-line-schedule.pdf",
+  "pinAt": [
+   -122.2971824,
+   47.4453102
+  ]
+ },
+ {
+  "id": "st-1line",
+  "title": "1 Line - Lynnwood – Federal Way",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/1-line",
+  "read": "2026-12-11T23:42:08-08:00",
+  "via": "direct",
+  "quote": "Last trip (from Federal Way to Lynnwood): 11:49 p.m.",
+  "finding": "The web page gives Saturday's last northbound trip from Federal Way as 11:49 p.m., matching the PDF row that reaches SeaTac/Airport at 12:06 a.m.; late trains run every 16 minutes.",
+  "flag": "ok",
+  "archive": "evidence/st-1-line.html"
+ },
+ {
+  "id": "st-seatac",
+  "title": "SeaTac/Airport Station",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/seatac-airport-station",
+  "read": "2026-12-11T23:41:40-08:00",
+  "via": "both",
+  "quote": "The pedestrian bridge located at SeaTac/Airport Station is open 24 hours a day.",
+  "finding": "Sound Transit says the bridge is open around the clock, with no alerts for the station tonight; platform, escalators and restrooms close when trains stop.",
+  "flag": "clash",
+  "clashesWith": "port-bridge-closed",
+  "archive": "evidence/st-seatac-airport-station.html",
+  "pinAt": [
+   -122.2971824,
+   47.4453102
+  ]
+ },
+ {
+  "id": "port-bridge-closed",
+  "title": "Bicycle Resources",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/services-amenities/bicycle-resources",
+  "read": "2026-12-11T23:49:54-08:00",
+  "via": "both",
+  "quote": "Be aware that the pedestrian bridge across Pacific Highway South is closed between midnight and 4 a.m.",
+  "finding": "The same Port page says both 'The bridge is open 24/7' and that the bridge over Pacific Highway South is closed midnight to 4 a.m., which is the bridge to the night bus stop.",
+  "flag": "clash",
+  "clashesWith": "st-seatac",
+  "archive": "evidence/www_portseattle_org_services-amenities_bicycle-resources.html",
+  "pinAt": [
+   -122.2960019,
+   47.445694
+  ]
+ },
+ {
+  "id": "port-bus-west",
+  "title": "Public Transit: Bus Service",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/sea/ground-transportation/public-transit",
+  "read": "2026-12-11T23:49:55-08:00",
+  "via": "both",
+  "quote": "You can exit to International Boulevard via the elevator or stairs on the west side of the station.",
+  "finding": "This Port page sends people to a street elevator on the west side; the bicycle page sends them to one northeast of the junction, and OpenStreetMap maps only the east one.",
+  "flag": "clash",
+  "clashesWith": "port-bridge-closed",
+  "archive": "evidence/www_portseattle_org_sea_ground-transportation_public-transit.html",
+  "pinAt": [
+   -122.2971824,
+   47.4453102
+  ]
+ },
+ {
+  "id": "port-597",
+  "title": "Public Transit: Bus Service (Night Bus 597)",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/sea/ground-transportation/public-transit",
+  "read": "2026-12-11T23:49:55-08:00",
+  "via": "both",
+  "quote": "The 597 only stops at International Boulevard and S. 176th Street, below the SeaTac/Airport Light Rail Station.",
+  "finding": "The overnight bus does not come to the terminal; it stops on the street below the station.",
+  "flag": "ok",
+  "archive": "evidence/www_portseattle_org_sea_ground-transportation_public-transit.html",
+  "pinAt": [
+   -122.29608,
+   47.4456176
+  ]
+ },
+ {
+  "id": "st-597",
+  "title": "597 - Lakewood - Downtown Seattle (Night Bus)",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/597",
+  "read": "2026-12-11T23:48:58-08:00",
+  "via": "direct",
+  "quote": "12:26 a.m. This trip arrives International Blvd & S 176th St - Bay 2 at 12:26 a.m.",
+  "finding": "On the page tonight, the first Night Bus towards Seattle stops at Bay 2 at 12:26 a.m., then every 30 minutes, reaching 3rd Ave & Pine St (next to Westlake exit C) at 12:59 a.m.",
+  "flag": "ok",
+  "archive": "evidence/st-route-597.html",
+  "pinAt": [
+   -122.29608,
+   47.4456176
+  ]
+ },
+ {
+  "id": "st-nightbus-blog",
+  "title": "New Night Bus routes offer regional connections 24/7",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/blog/platform/new-night-bus-routes-offer-regional-connections-24-7",
+  "read": "2026-12-11T23:48:52-08:00",
+  "via": "both",
+  "quote": "Both Night Bus routes start shortly after the last Link trains leave and operate every 30 minutes throughout the night until Link service resumes.",
+  "finding": "Route 597 (Lakewood - Seattle via SeaTac) has run overnight since the fall 2026 service change, posted Oct. 6, 2026.",
+  "flag": "ok",
+  "archive": "evidence/www_soundtransit_org_blog_platform_new-night-bus-routes-offer-regional-connections-24-7.html"
+ },
+ {
+  "id": "port-taxi",
+  "title": "Accessible Parking and Transportation (accessible taxis)",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/services-amenities/accessible-transportation-and-wheelchair-services",
+  "read": "2026-12-11T23:43:29-08:00",
+  "via": "both",
+  "quote": "To request a wheelchair taxi, please contact SP Plus Taxi Service at (206) 708-6504.",
+  "finding": "Wheelchair-accessible taxis can pick up at the Baggage Claim kerb by Skybridge 2 (Door 10) or Skybridge 5 (Door 22); no wait time is given.",
+  "flag": "ok",
+  "archive": "evidence/www_portseattle_org_services-amenities_accessible-transportation-and-wheelchair-services.html"
+ },
+ {
+  "id": "port-distance",
+  "title": "All You Ever Wanted to Know about Link Light Rail to SEA Airport (Oct. 7, 2019)",
+  "publisher": "Port of Seattle",
+  "url": "https://portseattle.org/blog/all-you-ever-wanted-know-about-link-light-rail-sea-airport",
+  "read": "2026-12-11T23:41:03-08:00",
+  "via": "both",
+  "quote": "The distance from the station to the terminal is 950 feet or 316 yards.",
+  "finding": "The Port gives 950 feet (OpenStreetMap: 293 m from the Skybridge 6 door to the station entrance); this 2019 post places the cart stop somewhere else again, by the blue elevators next to the terminal.",
+  "flag": "ok",
+  "archive": "evidence/portseattle_org_blog_all-you-ever-wanted-know-about-link-light-rail-sea-airport.html",
+  "pinAt": [
+   -122.30041,
+   47.4447816
+  ]
+ },
+ {
+  "id": "port-directions",
+  "title": "Public Transit: Link Light Rail",
+  "publisher": "Port of Seattle (SEA Airport)",
+  "url": "https://www.portseattle.org/page/public-transit-link-light-rail",
+  "read": "2026-12-11T23:41:00-08:00",
+  "via": "both",
+  "quote": "To get to the Airport/SeaTac Link light rail station from baggage claim, just head up to the fourth floor and cross the skybridge to the parking garage level.",
+  "finding": "From baggage claim the way to the train is up by lift to the skybridge level, across a skybridge and along the garage walkway.",
+  "flag": "ok",
+  "archive": "evidence/www_portseattle_org_page_public-transit-link-light-rail.html",
+  "pinAt": [
+   -122.30041,
+   47.4447816
+  ]
+ },
+ {
+  "id": "ecfr-chair",
+  "title": "14 CFR 382.125 (Air Carrier Access Act rules)",
+  "publisher": "eCFR, U.S. Government",
+  "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-D/part-382/subpart-I/section-382.125",
+  "read": "2026-12-11T23:50:20-08:00",
+  "via": "direct",
+  "quote": "You must provide for the checking and timely return of passengers' wheelchairs, other mobility aids, and other assistive devices as close as possible to the door of the aircraft",
+  "finding": "The law says the power chair must come back 'timely', near the aircraft door and among the first items unloaded, but sets no number of minutes.",
+  "flag": "ok",
+  "archive": "evidence/ecfr-14-382-125.html"
+ },
+ {
+  "id": "st-alerts",
+  "title": "Sound Transit service alerts feed (live)",
+  "publisher": "Sound Transit",
+  "url": "https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json",
+  "read": "2026-12-11T23:40:45-08:00",
+  "via": "direct",
+  "quote": "Kent Des Moines Station - Elevator 1 unavailable until further notice due to maintenance.",
+  "finding": "At 11:40 p.m. the feed lists three elevator closures (Kent Des Moines, Lakewood, King Street) and none at SeaTac/Airport, Westlake or Symphony.",
+  "flag": "ok",
+  "archive": "evidence/st-alerts-feed.json"
+ },
+ {
+  "id": "st-westlake",
+  "title": "Westlake Station",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station",
+  "read": "2026-12-11T23:41:40-08:00",
+  "via": "direct",
+  "quote": "Accessible: Unknown",
+  "finding": "Westlake's page says 'Accessible: Yes' for the train stops with no date, no list of exits or elevators, and 'Accessible: Unknown' for the Monorail stop.",
+  "flag": "clash",
+  "clashesWith": "st-layout-claim",
+  "archive": "evidence/st-westlake-station.html",
+  "pinAt": [
+   -122.3361935,
+   47.6117729
+  ]
+ },
+ {
+  "id": "st-westlake-c2",
+  "title": "Elevator outage at Westlake Station, Exit C2 (expired alert, search copy)",
+  "publisher": "Sound Transit (via Tavily search)",
+  "url": "https://www.soundtransit.org/ride-with-us/service-alerts/elevator-outage-westlake-station-elevator-exit-c2-serving-street-21",
+  "read": "2026-12-11T23:44:44-08:00",
+  "via": "tavily",
+  "quote": "The elevator at Exit C2 serving the street (Pine St & 3rd Ave) and mezzanine is out of service.",
+  "finding": "An older alert, now gone from the site and with no year shown, confirms Exit C2 at 3rd Ave and Pine St has a street elevator.",
+  "flag": "ok",
+  "archive": "evidence/tavily/search-westlake-c2-elevator-alert.json",
+  "pinAt": [
+   -122.338154,
+   47.6108386
+  ]
+ },
+ {
+  "id": "st-symphony",
+  "title": "Symphony Station",
+  "publisher": "Sound Transit",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/symphony-station",
+  "read": "2026-12-11T23:41:40-08:00",
+  "via": "direct",
+  "quote": "There are no alerts for this station.",
+  "finding": "Symphony shows no alerts tonight and lists no elevators or exits.",
+  "flag": "ok",
+  "clashesWith": "urbanist-benaroya",
+  "archive": "evidence/st-symphony-station.html",
+  "pinAt": [
+   -122.33611,
+   47.60778
+  ]
+ },
+ {
+  "id": "urbanist-benaroya",
+  "title": "Benaroya Hall Closes Key 'Symphony Station' Elevator Outside Concert Hours (Oct. 19, 2023)",
+  "publisher": "The Urbanist (news)",
+  "url": "https://www.theurbanist.org/2023/10/19/benaroya-hall-closes-key-symphony-station-elevator-outside-concert-hours",
+  "read": "2026-12-11T23:43:30-08:00",
+  "via": "both",
+  "quote": "the elevator bank has mostly been closed to public use since at least summer 2022",
+  "finding": "A 2023 news report says Symphony's Exit A2 street elevators run through Benaroya Hall and open only around concert times, with no Sound Transit alert; whether this is still true in 2026 is not known.",
+  "flag": "clash",
+  "clashesWith": "st-symphony",
+  "archive": "evidence/www_theurbanist_org_2023_10_19_benaroya-hall-closes-key-symphony-station-elevator-outside-concert-hours.html",
+  "pinAt": [
+   -122.33611,
+   47.60778
+  ]
+ },
+ {
+  "id": "stb-seatac-elevator",
+  "title": "Sound Transit Elevator & Escalator Service Going Up (Aug. 20, 2024)",
+  "publisher": "Seattle Transit Blog (news)",
+  "url": "https://seattletransitblog.com/2024/08/20/sound-transit-elevator-escalator-service-going-up",
+  "read": "2026-12-11T23:44:03-08:00",
+  "via": "both",
+  "quote": "the existing elevator experienced frequent outages and requires bus bridges to accommodate passengers to and from Angle Lake station",
+  "finding": "The single street elevator east of International Blvd broke down often; a second one was contracted to open before the World Cup, and we could not confirm it opened.",
+  "flag": "ok",
+  "archive": "evidence/seattletransitblog_com_2024_08_20_sound-transit-elevator-escalator-service-going-up.html",
+  "pinAt": [
+   -122.2960019,
+   47.445694
+  ]
+ },
+ {
+  "id": "mayflower-room",
+  "title": "Accessible Guestroom",
+  "publisher": "Mayflower Park Hotel",
+  "url": "https://www.mayflowerpark.com/seattle-hotel-rooms/accessible-guestroom/",
+  "read": "2026-12-11T23:45:33-08:00",
+  "via": "direct",
+  "quote": "These rooms include 32\" wide doorways, a roll-in shower with grab bars, and closed captioning on the TV.",
+  "finding": "The hotel has accessible rooms with roll-in showers, and says its accessibility statement 'outlines all of our hotel's accessible features'.",
+  "flag": "ok",
+  "clashesWith": "mayflower-statement",
+  "archive": "evidence/mayflowerpark_seattle-hotel-rooms_accessible-guestroom.html",
+  "pinAt": [
+   -122.3381017,
+   47.6122694
+  ]
+ },
+ {
+  "id": "mayflower-statement",
+  "title": "Accessibility statement",
+  "publisher": "Mayflower Park Hotel",
+  "url": "https://www.mayflowerpark.com/statements-policies/accessibility",
+  "read": "2026-12-11T23:45:32-08:00",
+  "via": "direct",
+  "quote": "Please note that this accessibility statement applies to all content on the website.",
+  "finding": "The statement the room page points to covers the website only and says nothing about the front door, ramps or night entry.",
+  "flag": "clash",
+  "clashesWith": "mayflower-room",
+  "archive": "evidence/mayflowerpark_statements-policies_accessibility.html",
+  "pinAt": [
+   -122.3381017,
+   47.6122694
+  ]
+ }
+]

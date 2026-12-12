@@ -1,0 +1,23 @@
+# Evidence for case 'market'. Direct fetch with curl -sL (raw HTML, unchanged); .txt is a tag-stripped copy made locally.
+# tavily/extract-advanced.json: tvly extract --extract-depth advanced, read 2026-12-11 23:45 PST. st-alerts-feed.json: Sound Transit GTFS-rt alerts feed.
+file	bytes	fetched (PST)	sha256-12	url
+ppm-elevator-upgrade-2022.html	211710	2026-12-11 23:40:33	3a4e77a93ec8	https://www.pikeplacemarket.org/elevator-upgrade-begins-on-waterfront-expansion
+ppm-visit.html	245241	2026-12-11 23:40:34	154407beb6aa	https://www.pikeplacemarket.org/visit
+city-waterfront-accessibility.html	41466	2026-12-11 23:41:14	958548dda342	https://www.seattle.gov/waterfront/about-the-waterfront/accessibility
+fwp-accessibility.html	101937	2026-12-11 23:41:15	30a70c1fe656	https://waterfrontparkseattle.org/accessibility
+fwp-overlook-walk.html	131808	2026-12-11 23:41:15	474d58fdb7aa	https://waterfrontparkseattle.org/overlook-walk
+fwp-visit.html	90512	2026-12-11 23:41:15	43a5524041ac	https://waterfrontparkseattle.org/visit-waterfront-park
+fwp-home.html	218293	2026-12-11 23:41:14	cba1ac526a2e	https://waterfrontparkseattle.org
+aquarium-accessibility.html	198310	2026-12-11 23:41:15	38b99abd12a8	https://www.seattleaquarium.org/accessibility
+aquarium-plan-visit.html	235887	2026-12-11 23:41:14	0c19bceeb466	https://www.seattleaquarium.org/visit/plan-your-visit
+aquarium-diving-santa.html	191218	2026-12-11 23:41:15	3a245780b22e	https://www.seattleaquarium.org/?p=4756
+ppm-parking.html	209056	2026-12-11 23:41:15	3ae6a184278f	https://www.pikeplacemarket.org/parking-directions
+ppm-faq-walk-waterfront.html	184769	2026-12-11 23:41:16	039d203b8d14	https://www.pikeplacemarket.org/ufaq/can-i-walk-to-the-seattle-waterfront
+ppm-visitor-faq.html	262524	2026-12-11 23:41:16	0947403f4373	https://www.pikeplacemarket.org/about-pike-place-market/market-visitor-faq
+seattlecenter-waterfront.html	60525	2026-12-11 23:41:15	c6582881bbea	https://www.seattlecenter.com/explore/waterfront-park
+city-overlook-walk.html	48698	2026-12-11 23:41:14	8f458cf76484	https://www.seattle.gov/waterfront/projects/overlook-walk
+fwp-visitor-updates.html	85314	2026-12-11 23:41:37	c47ad540293f	https://waterfrontparkseattle.org/waterfront-park-visitor-updates/
+sdot-blog-overlook-opening.html	129718	2026-12-11 23:41:37	19e1087449b5	https://sdotblog.seattle.gov/2024/10/03/waterfront-seattle-overlook-walk-a-new-landmark-and-grand-connection-between-the-waterfront-and-downtown-opens-october-4-hope-to-see-you-there-at-430-pm/
+city-visitor-info.html	44022	2026-12-11 23:41:37	027a737523df	https://www.seattle.gov/waterfront/visitor-information
+st-westlake-station.html	160194	2026-12-11 23:46:30	92e7c41bf5ab	https://www.soundtransit.org/ride-with-us/stops-stations/westlake-station
+st-alerts-feed.json	15869	2026-12-11 23:42:01	760e0e85e7c8	https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Whistle · 最终样子</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+
+<header class="board-head">
+  <h1>最终会长这样（暖色版）</h1>
+  <p>格局和上一版一样，色调换成了雨后傍晚的暖光。地图是真的 3D 地图。除第一个案例外，其余案例的人物和问题是占位，事实今晚逐个核实后才会放进去。</p>
+</header>
+
+<section class="shot">
+  <h2>画面一：打开是傍晚的西雅图，地图上站着的是一个个要出门的人</h2>
+  <div class="frame" id="f1">
+    <div class="canvas">
+      <div class="fmap" id="map-city"></div>
+      <div class="glow"></div>
+      <div class="fade fade-left"></div><div class="fade fade-bottom"></div>
+      <div class="f-top">
+        <span class="wordmark"><i></i>After the Whistle</span>
+        <span class="f-chips">
+          <span class="chip chip-live"><i></i>1 lift out downtown, read 10:23 pm</span>
+          <span class="chip">Motion: full</span>
+        </span>
+      </div>
+      <div class="city-copy">
+        <p class="city-when">Seattle, this weekend</p>
+        <h3>Every trip has a stretch nobody is responsible for.</h3>
+        <p>Pick a trip. We read every official page for it, find that stretch, and tell you what to settle before you leave home.</p>
+      </div>
+      <div class="legend">
+        <span><i class="lg lg-rail"></i>Light rail, streetcar, monorail</span>
+        <span><i class="lg lg-ferry"></i>Ferries</span>
+        <span><i class="lg lg-lift"></i>Mapped lifts</span>
+        <span><i class="lg lg-out"></i>Lift out</span>
+      </div>
+      <ol class="tcards" id="tcards"></ol>
+    </div>
+  </div>
+  <p class="note">地图上每个圆形头像是一次出行。鼠标移到底部卡片上，对应的人会放大；点进去镜头飞到那里。最右是“输入任意目的地”（能做就做）。</p>
+</section>
+
+<section class="shot">
+  <h2>画面二：进入案例，先看助手把官方页面一页页读完</h2>
+  <div class="frame" id="f2">
+    <div class="canvas">
+      <div class="fmap" id="map-read"></div>
+      <div class="glow"></div>
+      <div class="f-top">
+        <span class="wordmark"><i></i>After the Whistle</span>
+        <span class="f-chips"><span class="chip">All trips</span><span class="chip">Motion: full</span></span>
+      </div>
+      <div class="reading">
+        <div class="reading-head">
+          <img class="face" src="art/w/whistle.jpg" alt="">
+          <div><p class="reading-who">Dad uses a wheelchair</p><p class="reading-q">Can Dad and I stay until the final whistle?</p></div>
+        </div>
+        <p class="reading-k">Reading the official pages for this trip</p>
+        <ol class="reads">
+          <li class="ok"><b>Seahawks Accessibility Services Guide</b><span>seahawks.com</span><em>Escort runs from seat to exit, no further</em></li>
+          <li class="ok"><b>Sound Transit game-day schedule</b><span>soundtransit.org</span><em>Trains leave about 10, 20 and 45 minutes after the game</em></li>
+          <li class="clash"><b>King Street Station listing</b><span>soundtransit.org</span><em>Says “Accessible: Yes”, no date</em></li>
+          <li class="clash"><b>Sound Transit service alerts</b><span>soundtransit.org</span><em>Elevator 1 out since Fri 6:59 pm</em></li>
+          <li class="ok"><b>Tacoma Dome Station listing</b><span>soundtransit.org</span><em>Says both “Yes” and “Unknown”</em></li>
+          <li class="ok"><b>Route 594 Sunday timetable</b><span>soundtransit.org, PDF</span><em>Every 30 minutes until 11:22 pm</em></li>
+          <li class="now"><b>OpenStreetMap sidewalks</b><span>openstreetmap.org</span><em>Tracing a step-free way to the station…</em></li>
+        </ol>
+        <div class="found">
+          <div><strong>246 m</strong><span>nobody is responsible for</span></div>
+          <div><strong>2 pages</strong><span>that disagree</span></div>
+          <div><strong>1 number</strong><span>nobody publishes</span></div>
+        </div>
+        <div class="reading-go">
+          <span class="btn btn-go">▶ Play the 45 minutes</span>
+          <span class="reading-by">Pages read with Tavily, then checked against the page itself.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">每读完一页，地图上对应的位置落下一个标记；互相矛盾的两页标成黄色。这里是评委看到 Tavily 在干活的地方。</p>
+</section>
+
+<section class="shot">
+  <h2>画面三：可以播放和拖动的现场</h2>
+  <div class="frame" id="f3">
+    <div class="canvas">
+      <div class="fmap" id="map-stage"></div>
+      <div class="glow"></div>
+      <div class="f-top">
+        <span class="wordmark"><i></i>After the Whistle</span>
+        <span class="f-chips"><span class="chip">All trips</span><span class="chip">7 sources, read Friday night</span></span>
+      </div>
+      <aside class="panel is-gap">
+        <img src="art/w/gap.jpg" alt="">
+        <div class="panel-body">
+          <p class="owner owner-none">No one</p>
+          <h3>No one is responsible for the next 246 metres.</h3>
+          <p>Stadium staff stopped at the exit. Station staff start at the depot. In between it is the two of you and the crowd.</p>
+          <div class="facts">
+            <div><b>246 m</b><span>on mapped sidewalks, no steps</span></div>
+            <div><b>2 kerbs</b><span>mapped as lowered</span></div>
+            <div><b>2 kerbs</b><span>with no record either way</span></div>
+            <div><b>1</b><span>marked crossing</span></div>
+          </div>
+          <p class="fine">From OpenStreetMap. Nobody has walked it for this page.</p>
+        </div>
+      </aside>
+      <div class="verdict">
+        <p class="verdict-k">Makes the last train</p>
+        <p class="verdict-n">10 min to spare</p>
+        <p class="verdict-s">On the platform 35 minutes after the whistle. The two earlier trains will have left.</p>
+      </div>
+      <div class="rail">
+        <div class="rail-clock"><span class="play">❚❚</span><div><b>+21:00</b><small>last train in 24:00</small></div></div>
+        <div class="rail-track">
+          <div class="flags"><span style="--at:16.67%" class="gone"><b>+10</b>leaves when full</span><span style="--at:33.33%" class="gone"><b>+20</b>leaves when full</span><span style="--at:75%" class="last"><b>+45</b>last train to Tacoma</span></div>
+          <div class="track"><i class="seg seg-host" style="--w:16.67%">Wait for escort</i><i class="seg seg-host" style="--w:13.33%">Seat to exit</i><i class="seg seg-none" style="--w:11.67%">No one’s</i><i class="seg seg-transit" style="--w:16.67%">Staff detour</i><i class="seg seg-wait" style="--w:16.66%">On the platform</i><i class="seg seg-after" style="--w:25%">no more trains</i><u style="--at:35%"></u></div>
+        </div>
+        <div class="rail-dials">
+          <p>Dad’s pace <span class="seg2"><b>Steady</b><i>Unhurried</i></span></p>
+          <p>Staff detour takes <b class="num">10 min</b></p>
+          <div class="slider"><i></i></div>
+          <small>Your guesses. Nobody publishes these numbers.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">走到“没人负责”的这一段时，左边的卡片整块变成黄色。拖底部的“Staff detour takes”，右上角的结论当场改变。</p>
+</section>
+
+<section class="shot">
+  <h2>画面四：带走的东西，手机上的大字卡片和电话话术</h2>
+  <div class="frame frame-phones" id="f4">
+    <div class="canvas phones">
+      <div class="phone">
+        <div class="screen">
+          <img src="art/w/hero.jpg" alt="">
+          <div class="screen-body">
+            <h3>Sunday’s plan, Dad</h3>
+            <ol class="steps">
+              <li class="s-host">At the gate we ask for a wheelchair escort, and a pick-up at the final whistle.</li>
+              <li class="s-host">We stay to the end.</li>
+              <li class="s-none">The escort takes us to the northeast exit. From there I push, about 250 metres.</li>
+              <li class="s-transit">At the corner of the depot, station staff walk us to the platform. The lift is out.</li>
+              <li class="s-transit">We take the last train, 45 minutes after the game ends.</li>
+            </ol>
+            <span class="call">Call station help<b>206-398-5268</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-body screen-script">
+            <p class="owner owner-transit">Sound Transit Security</p>
+            <h3>What to say on the phone</h3>
+            <p class="say">“I’m bringing my father, who uses a wheelchair, to the Seahawks game on Sunday. Your alert says Elevator 1 at King Street Station is out.”</p>
+            <ul class="asks">
+              <li>How long does the staff detour to the Sounder platform take?<span>Tap to write the answer</span></li>
+              <li>Will someone be at the southwest corner of the depot after the game?<span>Tap to write the answer</span></li>
+              <li>Is Tacoma Dome Station fully accessible on Sunday?<span>Tap to write the answer</span></li>
+            </ul>
+            <span class="call">Call now<b>206-398-5268</b></span>
+            <div class="langs"><span class="on">English</span><span>Español</span><span>中文</span><span>Tiếng Việt</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="phones-note">
+        <h3>Made to hand to someone</h3>
+        <p>Large type, one step per line, one big button. The colour bar beside each step says who is looking after you there.</p>
+        <p>Write down what they tell you on the phone and the plan updates itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shot card-sheet">
+  <h2>色卡和样式</h2>
+  <div class="sw-rule">整体是雨后傍晚的暖光：奶油色的纸、沙色的城市、可可色的字。颜色只说一件事：<b>这一段路归谁负责。</b>黄色只留给三种情况：没人负责、有警报、没人公布的数字。</div>
+
+  <h3>底色</h3>
+  <div class="sws">
+    <div class="sw" style="--c:#fff7e8;--t:#3a2a22"><b>Cream</b><span>#FFF7E8</span><em>卡片、面板、页面</em></div>
+    <div class="sw" style="--c:#f7e9d0;--t:#3a2a22"><b>Sand</b><span>#F7E9D0</span><em>城市地面、次级底色</em></div>
+    <div class="sw" style="--c:#ffe6c4;--t:#3a2a22"><b>Peach sky</b><span>#FFE6C4</span><em>天边、光晕</em></div>
+    <div class="sw" style="--c:#a9d8de;--t:#1f4a50"><b>Bay</b><span>#A9D8DE</span><em>海湾和水面</em></div>
+    <div class="sw" style="--c:#3a2a22;--t:#fff7e8"><b>Cocoa</b><span>#3A2A22</span><em>所有文字</em></div>
+  </div>
+
+  <h3>谁负责</h3>
+  <div class="sws">
+    <div class="sw sw-pair" style="--c:#2f8f5b;--d:#d3ecd9;--t:#fff"><b>Host</b><span>#2F8F5B</span><em>场馆工作人员负责</em></div>
+    <div class="sw sw-pair" style="--c:#2f74d0;--d:#d8e7fb;--t:#fff"><b>Transit</b><span>#2F74D0</span><em>交通公司负责</em></div>
+    <div class="sw sw-pair" style="--c:#7b5cc9;--d:#e6defa;--t:#fff"><b>City</b><span>#7B5CC9</span><em>市政、港口负责</em></div>
+    <div class="sw sw-hazard" style="--c:#ffc233;--t:#3a2a22"><b>Nobody</b><span>#FFC233</span><em>没人负责、警报、未知数字</em></div>
+    <div class="sw" style="--c:#e2562f;--t:#fff"><b>Persimmon</b><span>#E2562F</span><em>主按钮、地图上的“我们”</em></div>
+  </div>
+
+  <h3>字体</h3>
+  <div class="types">
+    <div><p class="t1">Can Dad and I stay until the final whistle?</p><p class="t2">Atkinson Hyperlegible Next：盲文研究所为低视力读者设计的字体，所有文字都用它。字号整体偏大。</p></div>
+    <div><p class="t3">+21:00</p><p class="t2">Atkinson Hyperlegible Mono：只用于时间和数字。</p></div>
+  </div>
+
+  <h3>插画</h3>
+  <p class="sw-note">水粉绘本风格，雨后的金色傍晚，人物温和、放松。画里没有字、没有标志、没有真人肖像。每个案例一位主人公，出现在地图头像、卡片和手机卡片上。</p>
+  <div class="arts" id="arts"></div>
+
+  <h3>动效</h3>
+  <ul class="motion-rules">
+    <li><b>地图永远在动。</b>镜头缓慢环绕，列车和渡轮在线上移动，光线随时间从金色变到暮色。</li>
+    <li><b>人一碰就有回应。</b>拖时间轴、拖数字、点头像，画面和结论立刻跟着变。</li>
+    <li><b>只有一处用力。</b>走进“没人负责”那一段时，卡片整块变黄，警报像盖章一样落下。其余都安静。</li>
+  </ul>
+</section>
+
+<script type="module" src="look.js"></script>
+</body>
+</html>

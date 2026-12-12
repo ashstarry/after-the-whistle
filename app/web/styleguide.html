@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" class="motion-calm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · After the Whistle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="base.css">
+  <style>
+    .wrap { width: min(92%, 76rem); margin-inline: auto; }
+    .row { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+    .stack { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .bar { background: var(--cream); border-bottom: var(--border); padding-block: var(--space-4); }
+    .bar > div { justify-content: space-between; }
+    .brand { font-size: var(--text-lg); letter-spacing: -0.02em; font-weight: 800; }
+    .brand::before { content: ""; width: 16px; height: 16px; background: var(--persimmon); border-radius: 50%; }
+    .bar .chip { box-shadow: none; }
+    .bar .chip[aria-pressed=true]::before { content: "✓"; }
+    .bar .chip[aria-pressed=false]::before { content: ""; width: 0.75em; }
+    .skip:focus { display: block; margin: var(--space-3); }
+    .intro, .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--space-8); }
+    .intro { align-items: center; padding-block: var(--space-8); }
+    .intro h2 { font-weight: 800; letter-spacing: -0.025em; font-size: clamp(var(--text-2xl), 4.4vw, var(--text-display)); line-height: 1.05; }
+    .intro p { max-width: 42ch; }
+    .note, h1 { color: var(--cocoa-soft); font-size: var(--text-sm); }
+    .map-frame { position: relative; min-width: 0; background: var(--sand); border: var(--border); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow); }
+    #map { height: 25rem; }
+    #map-status { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); text-align: center; padding: var(--space-4); }
+    .band { background: var(--sand); border-block: var(--border); }
+    .band > div, .tokens { padding-block: var(--space-12); }
+    .groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+    .people { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+    .pairs { display: grid; gap: var(--space-2); }
+    .pairs > div { justify-content: space-between; gap: var(--space-2); }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-2); }
+    .quote a { display: inline-flex; align-items: center; min-height: 44px; }
+    .phone { margin-inline: auto; }
+    .phone ol { list-style: none; padding: 0; }
+    .phone li { padding: var(--space-3); background: var(--white); border: var(--border); border-left: 7px solid var(--owner); border-radius: var(--radius-md); line-height: 1.3; }
+    .phone li[data-owner="none"] { background: var(--sun); border-color: var(--cocoa); }
+    .phone li b { display: block; font-size: var(--text-sm); margin-bottom: var(--space-1); }
+    .phone .btn { flex-wrap: wrap; padding-inline: var(--space-3); }
+    .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-3); }
+    .sample { min-width: 0; }
+    .sample code, .type-row code { font-size: var(--text-xs); font-weight: 500; }
+    .sample > div { display: grid; align-content: end; gap: var(--space-1); min-height: 7rem; padding: var(--space-3); border-radius: var(--radius-md); border: var(--border); }
+    .sample > div + div { margin-top: var(--space-2); }
+    .sample > i { display: block; background: var(--white); min-height: 5rem; border: var(--border); margin-bottom: var(--space-2); }
+    .ruler { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+    .ruler i { display: block; background: var(--cocoa); height: var(--space-3); border-radius: var(--radius-pill); }
+    .ruler code { font-size: var(--text-xs); }
+    .type-row { justify-content: space-between; padding-block: var(--space-3); border-bottom: var(--border); }
+    .type-row span { line-height: 1.12; }
+    .token-detail { border-top: var(--border); padding-block: var(--space-4); }
+    .token-detail code { font-size: var(--text-xs); }
+    summary { font-weight: 700; font-size: var(--text-lg); }
+    .return { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-8); }
+    @media (max-width: 36rem) {
+      .bar .chip { padding-inline: var(--space-2); }
+      .card, .phone .screen-body { padding: var(--space-3); }
+      .intro .btn { padding-inline: var(--space-4); }
+      .bar .row { gap: var(--space-2); }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="sr-only skip" href="#guide">Skip to the guide</a>
+  <header class="bar">
+    <div class="wrap row">
+      <strong class="row brand">After the Whistle</strong>
+      <div class="row" role="group" aria-label="Preview settings">
+        <div class="row" role="group" aria-label="Text size">
+          <button type="button" class="chip" data-size="" aria-pressed="true">100%</button>
+          <button type="button" class="chip" data-size="text-lg" aria-pressed="false">125%</button>
+          <button type="button" class="chip" data-size="text-xl" aria-pressed="false">150%</button>
+        </div>
+        <button type="button" class="chip" id="contrast" aria-pressed="false">High contrast</button>
+        <button type="button" class="chip" id="calm" aria-pressed="true">Calm motion</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="guide">
+  <div class="wrap intro">
+    <div class="stack">
+      <h1>Style guide</h1>
+      <h2>Can Dad and I stay until the final whistle?</h2>
+      <p>My dad has been a Seahawks fan for 40 years. He can no longer climb stairs. Tomorrow, I want to take him to his first game in years.</p>
+      <div class="row">
+        <a class="btn btn-primary btn-lg" href="#card">See Dad’s card</a>
+        <a class="btn btn-quiet" href="#colours">See the colours</a>
+      </div>
+      <p class="note">Dad and I are fictional travellers.</p>
+    </div>
+    <figure class="map-frame">
+      <div id="map" role="region" aria-label="Lumen Field and King Street Station"></div>
+      <p id="map-status" role="status" aria-live="polite">Opening the map…</p>
+      <figcaption class="sr-only">Dad and me at Lumen Field. Elevator 1 out at King Street Station.</figcaption>
+    </figure>
+  </div>
+
+  <section class="band" aria-labelledby="pieces">
+    <div class="wrap groups">
+      <h2 id="pieces">The trip in pieces</h2>
+      <div class="examples">
+        <div class="groups">
+          <div class="stack">
+            <h3>Portraits and status</h3>
+            <div class="people">
+              <img class="avatar s" src="art/whistle/portrait.jpg" alt="Dad, small portrait">
+              <img class="avatar m" src="art/whistle/portrait.jpg" alt="Dad, medium portrait">
+              <img class="avatar l" src="art/whistle/portrait.jpg" alt="Dad, large portrait">
+              <img class="avatar l is-hero" src="art/whistle/portrait.jpg" alt="Dad, selected portrait">
+            </div>
+            <div class="row">
+              <span class="pill">Draft</span>
+              <span class="pill is-ready">Ready to play</span>
+              <span class="pill is-alert">Lift out</span>
+              <span class="chip">Dad uses a wheelchair</span>
+            </div>
+          </div>
+          <div class="card stack">
+            <h3>Who’s responsible?</h3>
+            <div class="pairs" id="owners"></div>
+          </div>
+          <div class="stack">
+            <h3>On the way to the station</h3>
+            <div class="facts">
+              <div class="fact"><strong>246 m</strong><span>on mapped sidewalks, no steps</span></div>
+              <div class="fact"><strong>2 kerbs</strong><span>mapped as lowered</span></div>
+              <div class="fact"><strong>2 kerbs</strong><span>with no record either way</span></div>
+              <div class="fact"><strong>1</strong><span>marked crossing</span></div>
+            </div>
+            <p class="note">From OpenStreetMap. Nobody has walked it for this page.</p>
+          </div>
+          <div class="stack">
+            <h3>What the pages say</h3>
+            <figure class="quote">
+              <blockquote>Wheelchair escort services are only available from gate to seat, and seat to desired exit.</blockquote>
+              <figcaption><a href="https://www.seahawks.com/game-day/accessibility-services-guide">Seahawks Accessibility Services Guide</a></figcaption>
+            </figure>
+            <figure class="quote is-old">
+              <blockquote>Accessible: Yes</blockquote>
+              <figcaption><a href="https://www.soundtransit.org/ride-with-us/stops-stations/king-street-station">Station listing</a> · No date</figcaption>
+            </figure>
+            <figure class="quote is-alert">
+              <blockquote>King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage.</blockquote>
+              <figcaption><a href="https://www.soundtransit.org/ride-with-us/service-alerts">Service alert</a> · In effect since Fri 6:59 pm</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div id="card" class="stack">
+          <div class="phone">
+            <div class="screen">
+              <img src="art/whistle/hero.jpg" alt="">
+              <div class="screen-body stack">
+                <h3>Sunday’s plan, Dad</h3>
+                <ol class="stack" role="list">
+                  <li data-owner="host"><b>Stadium staff</b>At the gate we ask for a wheelchair escort, and a pick-up at the final whistle.</li>
+                  <li data-owner="host"><b>Stadium staff</b>We stay to the end.</li>
+                  <li data-owner="none"><b>No one</b>The escort takes us to the northeast exit. From there I push, about 250 metres.</li>
+                  <li data-owner="transit"><b>Sound Transit staff</b>At the corner of the depot, station staff walk us to the platform. The lift is out.</li>
+                  <li data-owner="transit"><b>Sound Transit staff</b>We take the last train, 45 minutes after the game ends.</li>
+                </ol>
+                <a class="btn" href="tel:+12063985268">Call station help <code>206-398-5268</code></a>
+                <p>Everyone deserves to stay until the final whistle.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="colours" class="wrap tokens groups" aria-labelledby="palette">
+    <h2 id="palette">Colours and type</h2>
+    <div class="stack">
+      <h3>Paper, water and ink</h3>
+      <div class="samples" id="surfaces"></div>
+    </div>
+    <div class="stack">
+      <h3>People and places</h3>
+      <div class="samples" id="palette-owners"></div>
+    </div>
+    <div class="stack">
+      <h3>Atkinson Hyperlegible Next and Mono</h3>
+      <div id="types"></div>
+      <div class="type-row row"><strong style="font: 700 var(--text-2xl) var(--mono)">206-398-5268</strong><code>--mono</code></div>
+    </div>
+    <div class="stack">
+      <h3>Spacing</h3>
+      <div id="spaces" class="ruler"></div>
+    </div>
+    <div class="stack">
+      <h3>Rounded corners</h3>
+      <div class="samples" id="radii"></div>
+    </div>
+    <div class="stack">
+      <h3>Shadows</h3>
+      <div class="samples" id="shadows"></div>
+    </div>
+    <details>
+      <summary>All shared styles</summary>
+      <div id="details"></div>
+    </details>
+  </section>
+  </main>
+  <footer class="wrap"><a class="return" href="#top">Back to preview settings</a></footer>
+  <script type="module">
+    import { createMap, addPerson, addPin } from './map.js';
+
+    const root = document.documentElement;
+    const byId = id => document.getElementById(id);
+    for (const picture of Array.from(document.images)) {
+      const fallback = () => {
+        const initial = document.createElement('span');
+        initial.className = (picture.className || 'avatar l') + ' avatar-initial';
+        initial.textContent = 'D';
+        if (picture.alt) {
+          initial.setAttribute('role', 'img');
+          initial.setAttribute('aria-label', picture.alt);
+        } else initial.setAttribute('aria-hidden', 'true');
+        picture.replaceWith(initial);
+      };
+      if (picture.complete && !picture.naturalWidth) fallback();
+      else picture.addEventListener('error', fallback, { once: true });
+    }
+    const element = (parent, tag, text, className) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      parent.append(node);
+      return node;
+    };
+
+    const roles = [
+      ['host', 'leaf', 'Stadium staff'],
+      ['transit', 'sky', 'Sound Transit staff'],
+      ['city', 'plum', 'City'],
+      ['none', 'sun', 'No one'],
+    ];
+    for (const [kind, , label] of roles) {
+      const pair = element(byId('owners'), 'div', '', 'row');
+      for (const variant of ['owner-tag', 'owner-tag is-solid']) {
+        const tag = element(pair, 'span', '', variant);
+        tag.dataset.owner = kind;
+        element(tag, 'span', label);
+      }
+    }
+
+    // Read token values from base.css, including changes made by the preview controls.
+    const sheet = document.querySelector('link[href="base.css"]').sheet;
+    const tokens = Array.from(Array.from(sheet.cssRules).find(rule => rule.selectorText === ':root').style)
+      .filter(key => key.startsWith('--'));
+    const samples = id => element(byId(id), 'div', '', 'sample');
+    const variable = key => 'var(--' + key + ')';
+    const swatch = (sample, colour, foreground, label) => {
+      const item = element(sample, 'div');
+      item.style.background = variable(colour);
+      item.style.color = variable(foreground);
+      element(item, 'b', label);
+      element(item, 'code').dataset.token = '--' + colour;
+    };
+    for (const key of ['cream', 'sand', 'peach', 'bay', 'white', 'line', 'cocoa', 'cocoa-soft', 'ink', 'persimmon']) {
+      const text = ['cocoa', 'cocoa-soft', 'ink'].includes(key) ? 'white' :
+        key === 'persimmon' ? 'on-persimmon' : key === 'line' ? 'on-line' : 'cocoa';
+      swatch(samples('surfaces'), key, text, key.replace('-', ' '));
+    }
+    for (const [kind, colour] of roles) {
+      const sample = samples('palette-owners');
+      swatch(sample, kind, 'on-' + kind, kind + ' · ' + colour);
+      swatch(sample, kind + '-soft', 'on-soft', colour + ' soft');
+    }
+
+    for (const key of tokens) {
+      const label = key.slice(2);
+      const value = variable(label);
+      if (label.startsWith('text-')) {
+        const row = element(byId('types'), 'div', '', 'type-row row');
+        const phrase = element(row, 'span', 'Dad and me');
+        phrase.style.fontSize = value;
+        phrase.style.fontWeight = ['text-xs', 'text-sm', 'text-base'].includes(label) ? 400 : 760;
+        element(row, 'code').dataset.token = key;
+      }
+      if (label.startsWith('space-')) {
+        const row = element(byId('spaces'), 'div', '', 'row');
+        element(row, 'i').style.width = value;
+        element(row, 'code').dataset.token = key;
+      }
+      if (label.startsWith('radius-') || label.startsWith('shadow')) {
+        const radius = label.startsWith('radius-');
+        const sample = samples(radius ? 'radii' : 'shadows');
+        const box = element(sample, 'i');
+        box.style.borderRadius = radius ? value : variable('radius-lg');
+        if (!radius) box.style.boxShadow = value;
+        if (radius) element(sample, 'code').dataset.token = key;
+        else element(sample, 'code', key);
+      }
+      const detail = element(byId('details'), 'div', '', 'token-detail');
+      element(detail, 'code').dataset.token = key;
+    }
+    function updateTokens() {
+      const styles = getComputedStyle(root);
+      for (const item of document.querySelectorAll('[data-token]')) {
+        const key = item.dataset.token;
+        item.textContent = key + ' · ' + styles.getPropertyValue(key).trim();
+      }
+    }
+    const sizes = document.querySelectorAll('[data-size]');
+    for (const button of sizes) {
+      button.onclick = () => {
+        root.classList.remove('text-lg', 'text-xl');
+        if (button.dataset.size) root.classList.add(button.dataset.size);
+        for (const other of sizes) other.setAttribute('aria-pressed', String(button === other));
+      };
+    }
+    byId('contrast').onclick = event => {
+      const enabled = root.classList.toggle('contrast-high');
+      event.currentTarget.setAttribute('aria-pressed', String(enabled));
+      updateTokens();
+    };
+    function setMotion(calm) {
+      root.classList.toggle('motion-calm', calm);
+      root.classList.toggle('motion-full', !calm);
+      byId('calm').setAttribute('aria-pressed', String(calm));
+    }
+    setMotion(matchMedia('(prefers-reduced-motion: reduce)').matches);
+    byId('calm').onclick = () => setMotion(!root.classList.contains('motion-calm'));
+    updateTokens();
+
+    const status = byId('map-status');
+    try {
+      // Line the two markers up along the street on a narrow screen.
+      const bearing = () => byId('map').clientWidth < 430 ? 24 : -15;
+      const map = await createMap('map', {
+        center: [-122.3299, 47.59692], zoom: 15.9, pitch: 35, bearing: bearing(), interactive: false,
+      });
+      map.on('resize', () => map.jumpTo({ bearing: bearing() }));
+      addPerson(map, {
+        at: [-122.33085, 47.59545], img: 'art/whistle/portrait.jpg', label: 'Dad and me', hero: true,
+      });
+      addPin(map, {
+        at: [-122.32946, 47.59757], label: 'Elevator 1 out', sub: 'alert, Fri 6:59 pm', owner: 'none',
+      });
+      status.hidden = true;
+    } catch {
+      status.textContent = 'The map couldn’t open. Lumen Field to the Sounder train.';
+    }
+  </script>
+</body>
+</html>

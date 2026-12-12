@@ -1,0 +1,155 @@
+[
+ {
+  "id": "uw-stroke-clinic",
+  "title": "Stroke Clinic at Harborview",
+  "publisher": "UW Medicine (uwmedicine.org)",
+  "url": "https://www.uwmedicine.org/locations/stroke-harborview",
+  "read": "2026-12-11T23:42:36-08:00",
+  "via": "tavily",
+  "quote": "For drop-off, a patient drop-off zone is located on Jefferson Street, between 9th Avenue and Terry Avenue.",
+  "finding": "The clinic is on floor 5 of the Ninth & Jefferson Building (908 Jefferson St), open weekdays 8:00 am to 4:30 pm, with its walk-in entrance and a drop-off zone on Jefferson Street.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/uw-stroke-clinic-harborview.tavily.txt",
+  "pinAt": [
+   -122.3237656,
+   47.6051591
+  ]
+ },
+ {
+  "id": "uw-harborview",
+  "title": "Harborview Medical Center",
+  "publisher": "UW Medicine (uwmedicine.org)",
+  "url": "https://www.uwmedicine.org/locations/harborview-medical-center",
+  "read": "2026-12-11T23:41:59-08:00",
+  "via": "tavily",
+  "quote": "Security personnel also are available to help people enter and leave facilities.",
+  "finding": "The hospital promises help at the door but gives no place to find it and no number to call ahead; its one address for every building (325 9th Ave) is not the clinic's door.",
+  "flag": "clash",
+  "clashesWith": "uw-stroke-clinic",
+  "archive": "evidence/uw-harborview.tavily.txt",
+  "pinAt": [
+   -122.323829,
+   47.60431
+  ]
+ },
+ {
+  "id": "st-capitol-hill",
+  "title": "Capitol Hill Station",
+  "publisher": "Sound Transit (soundtransit.org)",
+  "url": "https://www.soundtransit.org/ride-with-us/stops-stations/capitol-hill-station",
+  "read": "2026-12-11T23:41:28-08:00",
+  "via": "both",
+  "quote": "Accessible: No",
+  "finding": "Sound Transit's station page lists the First Hill Streetcar stop Broadway And Denny (Stop #11175) as not accessible, while the station itself is listed accessible with no alerts.",
+  "flag": "clash",
+  "clashesWith": "sdot-streetcar-access",
+  "archive": "evidence/st-capitol-hill.html",
+  "pinAt": [
+   -122.320971,
+   47.61806
+  ]
+ },
+ {
+  "id": "sdot-streetcar-access",
+  "title": "Seattle Streetcar: Accessibility",
+  "publisher": "Seattle Department of Transportation (seattle.gov)",
+  "url": "https://www.seattle.gov/transportation/getting-around/transit/streetcar/accessibility",
+  "read": "2026-12-11T23:41:28-08:00",
+  "via": "both",
+  "quote": "The Seattle Streetcar is accessible and easy to board for all users.",
+  "finding": "The city says every streetcar stop has a high platform and a ramp that deploys at the press of a blue button, inside or outside the car; the page has no date.",
+  "flag": "clash",
+  "clashesWith": "st-capitol-hill",
+  "archive": "evidence/sdot-streetcar-accessibility.html",
+  "pinAt": [
+   -122.320879,
+   47.605039
+  ]
+ },
+ {
+  "id": "sdot-first-hill-line",
+  "title": "Seattle Streetcar: First Hill Line",
+  "publisher": "Seattle Department of Transportation (seattle.gov)",
+  "url": "https://www.seattle.gov/transportation/getting-around/transit/streetcar/first-hill-line",
+  "read": "2026-12-11T23:41:28-08:00",
+  "via": "both",
+  "quote": "9 a.m. – 4 p.m. 15 minutes",
+  "finding": "On weekdays from 9 am to 4 pm a streetcar comes every 15 minutes; the page was last updated April 12, 2023.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/sdot-first-hill-streetcar.html",
+  "pinAt": [
+   -122.320757,
+   47.605485
+  ]
+ },
+ {
+  "id": "st-alerts",
+  "title": "Sound Transit service alerts feed",
+  "publisher": "Sound Transit (s3 alerts_pb.json)",
+  "url": "https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json",
+  "read": "2026-12-11T23:41:28-08:00",
+  "via": "direct",
+  "quote": "King Street Station - Elevator 1 unavailable until further notice due to unscheduled outage.",
+  "finding": "At 23:41 the feed's lift alerts were for King Street, Kent Des Moines and Lakewood only: nothing for Capitol Hill or Pioneer Square.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/st-alerts-feed.json",
+  "pinAt": [
+   -122.321094,
+   47.6183825
+  ]
+ },
+ {
+  "id": "kcm-access",
+  "title": "Access Transportation",
+  "publisher": "King County Metro (kingcounty.gov)",
+  "url": "https://kingcounty.gov/en/dept/metro/travel-options/accessible-services/access-transportation",
+  "read": "2026-12-11T23:41:28-08:00",
+  "via": "both",
+  "quote": "Schedule your ride by 5:00 pm on the day before you need to travel.",
+  "finding": "An Access van must be booked one to seven days ahead and by 5 pm the day before (phone 206-205-5000, 8 am to 5 pm daily); new riders wait up to 21 days for eligibility.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/kcm-access.html",
+  "pinAt": [
+   -122.3233,
+   47.60505
+  ]
+ },
+ {
+  "id": "kcm-access-rideguide",
+  "title": "Access RideGuide (revised May 2023)",
+  "publisher": "King County Metro (cdn.kingcounty.gov)",
+  "url": "https://cdn.kingcounty.gov/-/media/king-county/depts/metro/documents/travel-options/accessible-services/access-ride-guide.pdf?rev=db3ea210b2cf4d7096ac1a813e9a3cdd&hash=4E01317C23493CFA6B2C06F4A602FCF2",
+  "read": "2026-12-11T23:42:36-08:00",
+  "via": "both",
+  "quote": "If you need more help after you have entered the building, arrange to have someone to meet you.",
+  "finding": "Access help ends at the building door, the van may come any time in a 30-minute window, and the guide aims to deliver you up to half an hour before an appointment; the guide says it is printed once a year but is dated May 2023.",
+  "flag": "alert",
+  "clashesWith": "uw-harborview",
+  "archive": "evidence/kcm-access-rideguide.txt",
+  "pinAt": [
+   -122.3237656,
+   47.6051591
+  ]
+ },
+ {
+  "id": "kcm-alert-fhs",
+  "title": "Metro Transit Alert: First Hill Streetcar service suspended (Sep 9, 2026)",
+  "publisher": "King County Metro (govdelivery bulletin)",
+  "url": "https://content.govdelivery.com/accounts/WAKING/bulletins/429559f",
+  "read": "2026-12-11T23:49:07-08:00",
+  "via": "direct",
+  "quote": "Use Metro bus route 60 for service on Broadway.",
+  "finding": "When the streetcar stopped in September, Metro named route 60 as the bus along Broadway; route 60 stops at 9th Ave and Jefferson St, by the clinic.",
+  "flag": "ok",
+  "clashesWith": null,
+  "archive": "evidence/kcm-alert-fhs-20260909.html",
+  "pinAt": [
+   -122.324344,
+   47.604982
+  ]
+ }
+]

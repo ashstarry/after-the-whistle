@@ -1,0 +1,16 @@
+# 证据快照清单
+抓取时间: 2026-12-11 21:34:14 PST
+方式: 直接抓取原始 HTML，未改动
+
+文件	HTTP	字节	URL
+king-street-station.html	200	111709	https://www.soundtransit.org/ride-with-us/stops-stations/king-street-station
+service-alerts.html	200	189914	https://www.soundtransit.org/ride-with-us/service-alerts
+st-event-seahawks-1213.html	200	59709	https://www.soundtransit.org/get-to-know-us/news-events/calendar/seahawks-vs-new-york-2026-12-13
+st-seahawks.html	200	65543	https://www.soundtransit.org/seahawks
+seahawks-accessibility-guide.html	200	296764	https://www.seahawks.com/game-day/accessibility-services-guide
+lumen-wheelchair-service.html	200	36993	https://www.lumenfield.com/plan-your-visit-stadium-guide/wheelchair-service
+lumen-accessibility-guide.html	200	44045	https://www.lumenfield.com/plan-your-visit-stadium-guide/accessibility-services-guide
+seahawks-transportation.html	200	339003	https://www.seahawks.com/game-day/transportation/
+lakewood-station.html	200	128361	https://www.soundtransit.org/ride-with-us/stops-stations/lakewood-station
+tacoma-dome-station.html	200	163641	https://www.soundtransit.org/ride-with-us/stops-stations/tacoma-dome-station
+st-alerts-feed.json	200	15869	https://s3.amazonaws.com/st-service-alerts-prod/alerts_pb.json

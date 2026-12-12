@@ -316,20 +316,18 @@ html.motion-full .city-card:is(.is-on, :focus-visible, button:hover) { transform
   border: 1px solid var(--cocoa);
 }
 .city-draft { position: absolute; top: .4rem; left: .4rem; }
-/* Hand-off strip. On the map: one small bar per party, in the order they look after
-   the traveller and in the legend's colours; the gap is striped and carries its metres.
-   Bars show order, not distance. */
+/* Hand-off strip. On the map it is three things only: a block in the colour of
+   whoever has you before the gap, the gap in metres, a block for whoever has you after. */
 .city-gap.city-handoff { padding: .22rem .4rem; background: var(--white); }
 .city-gap.city-handoff::before { content: none; }
-.city-handoff .city-runs { display: flex; align-items: center; justify-content: center; gap: 2px; }
-.city-runs i { flex: none; width: .82rem; height: .72rem; border-radius: 3px; background: var(--owner, var(--cocoa)); }
-.city-runs i[data-owner=none] { background: var(--hazard); border: 1px solid var(--cocoa); }
+.city-handoff .city-runs { display: flex; align-items: center; justify-content: center; gap: 3px; }
+.city-runs i { flex: none; width: .95rem; height: .95rem; border-radius: 4px; background: var(--owner, var(--cocoa)); }
 .city-runs b {
   flex: none;
-  padding: 0 .62rem;
+  padding: 0 .4rem;
   border: 1px solid var(--cocoa);
   border-radius: 4px;
-  background: linear-gradient(var(--sun-soft) 0 0) center / calc(100% - .56rem) 100% no-repeat, var(--hazard);
+  background: var(--sun);
   font-weight: 780;
   white-space: nowrap;
 }

@@ -436,14 +436,17 @@ function overview(el, ctx, signal) {
         person.querySelector('.sr-only').before(tag);
         return;
       }
-      // On the map: one small bar per party in the order they look after the
-      // traveller, in the legend's colours, with the gap written out in metres.
+      // On the map, kept to three things: who has you before the gap, the gap in
+      // metres, who has you after it. The full chain is in the title and for screen readers.
+      const main = runs.findIndex(run => run.main);
+      const before = runs.slice(0, main).findLast(run => run.kind !== 'none');
+      const after = runs.slice(main + 1).find(run => run.kind !== 'none');
       const words = runs.map(run => run.kind !== 'none' ? run.label
         : run.main ? trip.gap.n + ' with no one responsible' : 'a stretch with no one responsible');
       const tag = node('span', 'city-gap city-handoff');
       tag.setAttribute('aria-hidden', 'true');
       const bars = node('span', 'city-runs');
-      for (const run of runs) {
+      for (const run of [before, runs[main], after].filter(Boolean)) {
         const bar = node(run.main ? 'b' : 'i', '', run.main ? trip.gap.n : '');
         bar.dataset.owner = run.kind;
         bars.append(bar);
@@ -455,9 +458,6 @@ function overview(el, ctx, signal) {
       spoken.before(tag);
       spoken.textContent += '. ' + words.join(', then ');
       // On the card: who hands the traveller to whom across that gap.
-      const main = runs.findIndex(run => run.main);
-      const before = runs.slice(0, main).findLast(run => run.kind !== 'none');
-      const after = runs.slice(main + 1).find(run => run.kind !== 'none');
       const line = node('span', 'city-handoff-line');
       for (const run of [before, runs[main], after].filter(Boolean)) {
         if (line.childElementCount) line.append(node('span', 'sr-only', ', then '));

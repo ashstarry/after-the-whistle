@@ -1,6 +1,6 @@
 import { node, pageLink, picture, readTime, mapComfort, mapLabels, fullMotion } from './main.js';
 
-function drawRoute(map, trip, { FC, line, ownerColor, W, measure, at }) {
+function drawRoute(map, trip, { FC, line, point, ownerColor, W, measure, at }) {
   const kind = owner => trip.owners[owner]?.kind || owner;
   const colors = () => ['match', ['get', 'kind'],
     ...['host', 'transit', 'city', 'none'].flatMap(k => [k, ownerColor(k)]), W.cocoa];
@@ -39,12 +39,37 @@ function drawRoute(map, trip, { FC, line, ownerColor, W, measure, at }) {
       if (map.getLayer(id)) map.setPaintProperty(id, 'line-color', colors());
     }
   }
+  // One small dot walks the stretch nobody covers, slowly, then starts again.
+  // It is the only thing that moves on this map, and the calm and plain-map settings stop it.
+  let walker, walking = false, began = 0;
+  if (gaps.length) {
+    map.addSource('read-walker', { type: 'geojson', data: FC([]) });
+    map.addLayer({ id: 'read-walker', type: 'circle', source: 'read-walker',
+      paint: { 'circle-radius': 6.5, 'circle-color': W.cream, 'circle-stroke-color': W.cocoa,
+        'circle-stroke-width': 3, 'circle-pitch-scale': 'viewport' } });
+  }
+  function step() {
+    const source = map.getSource('read-walker');
+    if (!source) return;
+    const still = !walking || !fullMotion() || document.documentElement.classList.contains('map-plain');
+    if (still) return source.setData(FC([]));
+    const gap = gaps[0];
+    const travel = Math.max(4.5, gap.len / 40), rest = 1.4;
+    const t = ((performance.now() - began) / 1000) % (travel + rest);
+    source.setData(FC(t > travel ? [] : [point(at(gap, gap.len * t / travel))]));
+  }
   function reveal(show) {
     if (!gaps.length) return;
     for (const id of ['read-gap-case', 'read-gap']) {
       map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none');
     }
+    walking = !!show;
+    began = performance.now();
+    clearInterval(walker);
+    if (show) walker = setInterval(step, 45);
+    step();
   }
+  const stop = () => clearInterval(walker);
   const tags = gaps.map((gap, index) => {
     const main = trip.gap?.n || trip.findings[0]?.n;
     const length = !index && /^\d+ m$/.test(main) ? main : Math.round(gap.len) + ' m';
@@ -55,7 +80,7 @@ function drawRoute(map, trip, { FC, line, ownerColor, W, measure, at }) {
   function nearGap(position) {
     return !gaps.length || measure([position, tags[0].at]).len < gaps[0].len * .7;
   }
-  return { recolor, reveal, tags, focus: gaps[0]?.line, nearGap };
+  return { recolor, reveal, stop, tags, focus: gaps[0]?.line, nearGap };
 }
 
 // Group in screen pixels, including transitive neighbors. Keep the selected
@@ -197,6 +222,7 @@ function readingMap(root, trip, signal) {
   signal.addEventListener('abort', () => {
     observer?.disconnect();
     labels?.remove();
+    route?.stop();
     map?.remove();
   });
   return {

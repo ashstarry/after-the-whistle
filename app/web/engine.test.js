@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { defaults, plan, decidingGuess, sceneAt, whereAt, tripTime, advancePlayback } from './engine.js';
+import { defaults, plan, decidingGuess, sceneAt, whereAt, tripTime, advancePlayback, playbackRate } from './engine.js';
 
 const file = new URL('../data/cases/whistle/case.json', import.meta.url);
 const whistle = JSON.parse(readFileSync(file, 'utf8'));
@@ -84,11 +84,25 @@ test('a frame crossing owners uses the remaining seconds at the new pace', () =>
   };
   const p = plan(data);
   const step = (t, dt) => advancePlayback(data, p, t, dt, 13);
-  assert.equal(step(1.5, 1), 3.5);
-  assert.equal(step(6.5, 1), 8.5);
-  assert.equal(step(1.5, 1), step(step(1.5, .25), .75));
+  const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} is not ${expected}`);
+  // Trip minutes per screen second for the three stretches: 3, 7 and 11 are where they end.
+  const [a, b, d] = p.legs.map(leg => playbackRate(data, leg));
+  near(step(2, 1), 3 + (1 - 1 / a) * b);
+  near(step(6.5, 1), 7 + (1 - .5 / b) * d);
+  near(step(2, 1), step(step(2, .25), .75));
   assert.equal(step(11, .5), 12.5);
   assert.equal(step(12, 1), 13);
+});
+
+test('no stretch flashes by or drags on screen', () => {
+  const data = { owners: { staff: { kind: 'transit' }, none: { kind: 'none' } } };
+  const seconds = (owner, minutes) => minutes / playbackRate(data, { owner, minutes });
+  assert.equal(seconds('staff', 2), 2.4);
+  assert.equal(seconds('staff', 9), 3);
+  assert.equal(seconds('staff', 50), 4.5);
+  assert.equal(seconds('none', 1), 2.4);
+  assert.equal(seconds('none', 5), 5);
+  assert.equal(seconds('none', 16), 7);
 });
 
 test('total trips, switches, boundaries and distance interpolation', () => {

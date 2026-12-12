@@ -97,8 +97,17 @@ export function sceneAt(plan, t) {
   return (plan.legs.find(leg => t < leg.end) ?? plan.legs.findLast(l => !l.preview))?.id;
 }
 
+// Trip minutes shown per second of screen time. A stretch nobody covers plays
+// slower than one with staff. No stretch flashes by or drags: each one is on
+// screen for at least SHORTEST seconds and at most LONGEST.
+const SHORTEST = 2.4, LONGEST = { none: 7, owned: 4.5 };
 export function playbackRate(data, leg) {
-  return data.owners[leg.owner].kind === 'none' ? 1 : 3;
+  const none = data.owners[leg.owner].kind === 'none';
+  const base = none ? 1 : 3;
+  const minutes = typeof leg.minutes === 'number' ? leg.minutes : leg.end - leg.start;
+  if (!(minutes > 0)) return base;
+  const seconds = Math.min(Math.max(minutes / base, SHORTEST), none ? LONGEST.none : LONGEST.owned);
+  return minutes / seconds;
 }
 
 // Spend real seconds up to each boundary, then use the next leg's pace.

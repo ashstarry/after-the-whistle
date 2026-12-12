@@ -325,22 +325,46 @@ function overview(el, ctx, signal) {
     const tags = liftTags(data?.stations || [], alerts, sources);
     labels.set([...tags, ...people]);
   }
-  async function checkAlerts() {
+  // Pressing "Check again" asks Sound Transit's live alert feed again and shows
+  // each step for long enough to read. The page's own first check stays quiet.
+  async function checkAlerts(event) {
     if (check.getAttribute('aria-disabled') === 'true') return;
     check.setAttribute('aria-disabled', 'true');
-    status.textContent = 'Checking lift alerts…';
+    const byHand = !!event;
+    const box = check.parentElement;
+    const beat = ms => byHand && fullMotion() && !signal.aborted ? new Promise(done => setTimeout(done, ms)) : null;
+    box.classList.remove('is-fresh');
+    box.classList.add('is-checking');
+    status.textContent = byHand ? 'Asking Sound Transit’s live alert feed…' : 'Checking lift alerts…';
     try {
-      const result = await ctx.api('/api/alerts', { signal });
+      const started = performance.now();
+      const result = await ctx.api('/api/alerts' + (byHand ? '?fresh=1' : ''), { signal });
       if (signal.aborted) return;
+      if (byHand) {
+        await beat(Math.max(0, 700 - (performance.now() - started)));
+        if (!result.archived && result.total) {
+          status.textContent = `${result.total} alerts in the feed. Looking for lifts and elevators…`;
+          await beat(850);
+        }
+        if (signal.aborted) return;
+      }
       alerts = result.alerts;
       alertRead = result.read;
-      status.textContent = (result.archived ? 'Saved lift alerts · ' : 'Lift alerts read at ') + readTime(result.read, result.archived);
+      status.textContent = (result.archived ? 'Saved lift alerts · ' : 'Lift alerts, live from Sound Transit · ')
+        + readTime(result.read, result.archived);
       alertList.hidden = !alerts.length;
       alertList.textContent = alerts.length === 1 ? '1 alert' : alerts.length + ' alerts';
       refresh();
+      if (byHand) {
+        box.classList.add('is-fresh');
+        setTimeout(() => box.classList.remove('is-fresh'), 1600);
+      }
     } catch {
       status.textContent = 'We couldn’t check lift alerts.';
-    } finally { check.removeAttribute('aria-disabled'); }
+    } finally {
+      box.classList.remove('is-checking');
+      check.removeAttribute('aria-disabled');
+    }
   }
   const frame = (duration = 0) => {
     if (!map) return;

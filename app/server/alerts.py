@@ -41,14 +41,16 @@ def parse(feed, archived):
         alerts.append({"stop": stop, "header": header, "since": since, "text": text,
                        "url": english(alert.get("url", {}))})
     read = iso(feed["header"]["timestamp"]) if archived else config.now()
-    return {"alerts": alerts, "read": read, "archived": archived}
+    return {"alerts": alerts, "read": read, "archived": archived, "total": len(feed["entity"])}
 
 
 @router.get("/api/alerts")
-async def alerts(request: Request):
+async def alerts(request: Request, fresh: bool = False):
     state = request.app.state
     async with state.alert_lock:
-        if time.monotonic() < state.alert_expiry:
+        now = time.monotonic()
+        # Pressing "Check again" asks the feed again, at most once every five seconds.
+        if now < state.alert_expiry and not (fresh and now > state.alert_expiry - 55):
             return state.alerts
         try:
             response = await state.http.get(FEED, timeout=8)
@@ -57,6 +59,7 @@ async def alerts(request: Request):
             stats.count("alerts")
         except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError, OverflowError, OSError):
             result = parse(json.loads(ARCHIVE.read_text()), True)
+        result["ms"] = round((time.monotonic() - now) * 1000)
         state.alerts = result
         state.alert_expiry = time.monotonic() + 60
         return result

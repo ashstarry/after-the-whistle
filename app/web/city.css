@@ -177,6 +177,26 @@ html.motion-full .city-travelers + h1 {
   box-shadow: var(--shadow-sm);
 }
 .city-check button { font-size: inherit; box-shadow: none; }
+/* While the live feed is being asked: a thin bar runs along the bottom of the pill. */
+.city-check { position: relative; overflow: hidden; transition: background-color .5s; }
+.city-check::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 38%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sky);
+  opacity: 0;
+}
+.city-check.is-checking::after { opacity: 1; }
+html.motion-full .city-check.is-checking::after { animation: city-checking 1s ease-in-out infinite alternate; }
+@keyframes city-checking {
+  from { transform: translateX(-20%); }
+  to { transform: translateX(185%); }
+}
+.city-check.is-fresh { background: var(--leaf-soft); }
 .city-alert-list { border: 0; background: transparent; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 .city .shell-dialog li { border-top: var(--border); padding-block: .8rem; }
 .city .shell-dialog h3 { margin-top: 0; }

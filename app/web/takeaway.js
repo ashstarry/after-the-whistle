@@ -85,10 +85,17 @@ async function availableLanguages(signal, staticFiles) {
 }
 
 export async function translatedTrip(id, lang, signal, message, label = languages[lang] ?? lang, dir) {
-  message.replaceChildren('Loading ', el('bdi', { lang, dir: dir ?? direction(lang) }, label), '…');
-  const response = await fetch('/api/cases/' + encodeURIComponent(id) + '/translate?' + new URLSearchParams({ lang }), { signal });
-  if (!response.ok) throw new Error();
-  const view = await response.json();
+  const name = () => el('bdi', { lang, dir: dir ?? direction(lang) }, label);
+  message.replaceChildren('Loading ', name(), '…');
+  // A saved translation comes back at once. The server only takes longer when
+  // it has to ask Claude for a new one, so say so while we wait.
+  const slow = setTimeout(() => message.replaceChildren('Claude is translating into ', name(), '…'), 700);
+  let response, view;
+  try {
+    response = await fetch('/api/cases/' + encodeURIComponent(id) + '/translate?' + new URLSearchParams({ lang }), { signal });
+    if (!response.ok) throw new Error();
+    view = await response.json();
+  } finally { clearTimeout(slow); }
   if (view.lang !== lang) throw new Error();
   return { ...view, dir: dir ?? (['ltr', 'rtl'].includes(view.dir) ? view.dir : direction(lang)) };
 }

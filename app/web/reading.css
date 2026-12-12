@@ -32,6 +32,84 @@
   box-shadow: var(--shadow-sm);
   z-index: 1;
 }
+/* The work panel holds the conclusion's place while pages are read. Each lane is
+   one line of fixed height, so the panel itself never changes size. */
+.reading-work {
+  display: grid;
+  gap: .5rem;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--cream);
+  padding: var(--inset);
+  border-bottom: var(--border);
+  box-shadow: var(--shadow-sm);
+  z-index: 1;
+}
+.reading-work[hidden] { display: none; }
+.reading-work-top { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .6rem; }
+.reading-work-top strong {
+  margin-right: auto;
+  font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.reading-work-mode {
+  padding: .2rem .6rem;
+  border: 1px solid var(--cocoa);
+  border-radius: var(--radius-pill);
+  background: var(--leaf-soft);
+  font-size: var(--text-xs);
+  font-weight: 750;
+}
+.reading-work[data-mode=saved] .reading-work-mode { background: var(--sand); }
+.reading-work ol { display: grid; gap: .3rem; }
+.reading-work li {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr) minmax(3.2rem, auto);
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.35rem;
+  padding: .3rem .65rem;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+}
+.reading-work li b { display: flex; align-items: center; gap: .5rem; font-weight: 780; white-space: nowrap; }
+.reading-work li b::before {
+  content: "";
+  flex: none;
+  width: .7rem;
+  height: .7rem;
+  border: 2px solid var(--cocoa-soft);
+  border-radius: 50%;
+}
+.reading-work li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reading-work li small { text-align: right; font-size: var(--text-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reading-work li[data-state=now] { background: var(--sky-soft); border-color: var(--sky); }
+.reading-work li[data-state=now] b::before { background: var(--sky); border-color: var(--sky); }
+.reading-work li[data-state=done] b::before { background: var(--leaf); border-color: var(--leaf); }
+@keyframes reading-working { 50% { opacity: .25; } }
+html.motion-full .reading-work li[data-state=now] b::before { animation: reading-working 1s ease-in-out infinite; }
+html.motion-full .reading-work li { transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out); }
+.reading-work-count { display: flex; flex-wrap: wrap; gap: .15rem 1.2rem; font-size: var(--text-xs); }
+.reading-work-count b { font-weight: 800; font-variant-numeric: tabular-nums; }
+:is(.text-lg, .text-xl, .dyslexia-spacing) .reading-work li { grid-template-columns: minmax(0, 1fr) auto; }
+:is(.text-lg, .text-xl, .dyslexia-spacing) .reading-work li span { grid-column: 1 / -1; grid-row: 2; }
+/* On wide screens the panel replaces the three small step chips above the list. */
+@media (min-width: 56.01rem) and (min-height: 540.01px) {
+  .reading-panel .reading-steps { display: none; }
+}
+@media (max-width: 56rem), (max-height: 540px) {
+  .reading-work { display: none; }
+}
+@media (max-height: 760px) and (min-width: 56.01rem) {
+  .reading-work { gap: .35rem; padding-block: .6rem; }
+  .reading-work li { min-height: 2rem; padding-block: .2rem; }
+}
 .reading-recenter {
   position: absolute;
   top: 12px;

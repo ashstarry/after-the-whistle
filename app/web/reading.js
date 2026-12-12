@@ -615,6 +615,9 @@ function watchTrip(root, trip, signal, check) {
   };
 }
 
+// Trips whose reading has already been shown, step by step, since the page loaded.
+const shown = new Set();
+
 export function mount(el, ctx, trip) {
   const life = new AbortController();
   const root = node('div', 'reading');
@@ -638,6 +641,20 @@ export function mount(el, ctx, trip) {
       </footer>
     </section>
     <div class="reading-scene">
+      <section class="reading-work" aria-label="Who is working on this trip right now" hidden>
+        <div class="reading-work-top">
+          <strong></strong><span class="reading-work-mode"></span>
+          <button type="button" class="chip reading-work-skip" hidden>Skip<span class="sr-only"> to the result</span></button>
+          <button type="button" class="chip reading-work-again" hidden>Read again live</button>
+        </div>
+        <ol role="list">
+          <li data-lane="tavily"><b>Tavily Extract</b><span></span><small></small></li>
+          <li data-lane="reader"><b>Claude Sonnet 5.5</b><span></span><small></small></li>
+          <li data-lane="quote"><b>Quote check</b><span></span><small></small></li>
+          <li data-lane="judge"><b>Claude Opus 5.5</b><span></span><small></small></li>
+        </ol>
+        <p class="reading-work-count"></p>
+      </section>
       <div class="reading-conclusion" hidden></div>
       <div class="reading-geography">
         <div class="shell-map"></div>
@@ -678,7 +695,75 @@ export function mount(el, ctx, trip) {
   const [fetched, read, checked] = find('.reading-steps').children;
   const rows = new Map();
   let stream, run, watchdog, timer, following, history, replay, restored, currentItem;
+  // showing: a saved reading is being played back step by step.
+  let showing = false, skip = null;
   bar.max = trip.sources.length;
+
+  // The work panel sits where the conclusion will appear. It names who is
+  // working on the current page: Tavily fetching it, Claude reading it, the
+  // quote check, then Claude comparing all the pages.
+  const workBox = find('.reading-work');
+  const lanes = Object.fromEntries([...workBox.querySelectorAll('[data-lane]')].map(li => [li.dataset.lane, li]));
+  const pageName = source => {
+    let host = '';
+    try { host = new URL(source.url).hostname.replace(/^www\./, ''); } catch { /* Title only. */ }
+    return [host, source.title].filter(Boolean).join(' · ');
+  };
+  const took = ms => Number.isFinite(ms) && ms > 0 ? (ms / 1000).toFixed(1) + ' s' : '';
+  function lane(name, state, text, time = '') {
+    const item = lanes[name];
+    item.dataset.state = state;
+    item.children[1].textContent = text;
+    item.children[2].textContent = time;
+  }
+  function workCount() {
+    const all = [...rows.values()];
+    const counts = [
+      [all.filter(row => row.page.fetch?.via === 'tavily').length, 'Tavily extracts'],
+      [history.filter(p => !p.result.archived).length, 'pages read by Claude'],
+      [history.reduce((sum, p) => sum + (quoteChecked(p.result) ? [p.result.quote, p.result.quote2].filter(Boolean).length : 0), 0),
+        'quotes found word for word'],
+      [all.filter(row => caught(row.page.crosscheck)).length, 'older copies caught']
+    ];
+    find('.reading-work-count').replaceChildren(...counts.map(([n, label]) => {
+      const part = node('span');
+      part.append(node('b', '', String(n)), ' ' + label);
+      return part;
+    }));
+  }
+  function workStart(mode, when = '') {
+    workBox.hidden = false;
+    workBox.dataset.mode = mode;
+    workBox.querySelector('strong').textContent = watchOnly ? 'Checking the alert pages again'
+      : 'Reading ' + trip.sources.length + ' official pages';
+    find('.reading-work-mode').textContent = mode === 'live' ? 'Live' : when ? 'Saved reading from ' + when : 'Saved reading';
+    find('.reading-work-again').hidden = mode === 'live';
+    find('.reading-work-skip').hidden = !showing;
+    lane('tavily', '', '');
+    lane('reader', '', '');
+    lane('quote', '', '');
+    lane('judge', '', 'Waits for all the pages');
+    workCount();
+  }
+  function workFetch(row, page) {
+    const viaTavily = page.fetch?.via === 'tavily';
+    lane('tavily', viaTavily ? 'done' : '', pageName(row.source), viaTavily ? took(page.fetch.ms) : 'saved copy');
+    lane('reader', viaTavily && !replay ? 'now' : '', viaTavily && !replay ? 'Reading the page…' : '');
+    lane('quote', '', '');
+    workCount();
+  }
+  function workFinding(row, page) {
+    const result = page.result;
+    const viaTavily = page.fetch?.via === 'tavily';
+    lane('tavily', viaTavily ? 'done' : '', pageName(row.source), viaTavily ? took(page.fetch.ms) : 'saved copy');
+    lane('reader', result.archived ? '' : 'done', result.finding || '');
+    lane('quote', quoteChecked(result) ? 'done' : '', quoteChecked(result) ? 'Found word for word in the page'
+      : result.archived ? 'Saved copy, no live check' : 'No quote on this page');
+    if (history.length === trip.sources.length) {
+      lane('judge', 'now', 'Comparing ' + history.length + ' pages for clashes and gaps…');
+    }
+    workCount();
+  }
 
   function stop() {
     stream?.close();
@@ -743,6 +828,8 @@ export function mount(el, ctx, trip) {
     }
     steps();
     totals();
+    if (instant && !showing) workBox.hidden = true;
+    else workStart(replay || instant ? 'saved' : 'live');
   }
   function reveal(row) {
     currentItem?.classList.remove('is-current');
@@ -775,7 +862,9 @@ export function mount(el, ctx, trip) {
       steps(page);
       reveal(row);
       live.textContent = [row.source.title, data.archived && 'Saved copy', data.finding].filter(Boolean).join('. ');
-    }
+    } else if (showing && !savedOnly(row.source)) reveal(row);
+    if (!workBox.hidden && !savedOnly(row.source) && !(watchOnly && !watched(row.source))) workFinding(row, page);
+    else if (!workBox.hidden) workCount();
   }
   function done(summary) {
     const fresh = history.filter(p => !p.result.archived);
@@ -795,6 +884,10 @@ export function mount(el, ctx, trip) {
     list.classList.remove('is-reading');
     list.scrollTop = 0;
     progress.hidden = true;
+    workBox.hidden = true;
+    showing = false;
+    skip = null;
+    shown.add(trip.id);
     results(box, trip, summary, run.signal, restored);
     const byline = fresh.length && !summary.archived && (summary.headline || !summary.note)
       ? comparison(summary, history.length) : '';
@@ -852,6 +945,7 @@ export function mount(el, ctx, trip) {
           page.fetch = data;
           row.step(replay ? 'Opening the saved copy…' : data.cached ?
             'Tavily Extract got the page' : 'Claude is reading it');
+          workFetch(row, page);
         } else if (type === 'crosscheck') {
           page.crosscheck = data;
           row.compare(data, !replay && page.fetch?.cached);
@@ -859,12 +953,15 @@ export function mount(el, ctx, trip) {
         } else if (type === 'fetch_failed') {
           page.failure = replay || savedOnly(row.source) ? '' : data.reason;
           row.step('Opening the saved copy…');
+          workFetch(row, page);
         } else if (type === 'finding') {
           page.result = data;
           finish(page);
         }
         if (!row.finished) { steps(page); reveal(row); }
-        const delay = type === 'finding' ? (row.source.pin && fullMotion() ? 1050 : 400) : type === 'crosscheck' ? 0 : 240;
+        // A saved stream moves a little faster, but every step still gets its turn.
+        const delay = type === 'finding' ? (replay ? 420 : row.source.pin && fullMotion() ? 1050 : 400)
+          : type === 'crosscheck' ? 0 : 240;
         if (delay) {
           timer = setTimeout(drain, delay);
           return;
@@ -880,6 +977,7 @@ export function mount(el, ctx, trip) {
           if (data.archived) {
             replay = true;
             saved.textContent = 'Opening the saved copy…';
+            workStart('saved');
           }
           return;
         }
@@ -913,11 +1011,46 @@ export function mount(el, ctx, trip) {
   const fromStory = ctx.query.get('live') === '1';
   if (fromStory) window.history.replaceState(window.history.state, '', '#/trip/' + trip.id);
   const last = !fromStory && ctx.lastRead(trip);
+  // A reading saved earlier is played back once, step by step and a little
+  // faster than a live one, with the panel saying it is saved. After that,
+  // and in the calm version, it simply opens.
+  function playSaved(entry) {
+    showing = true;
+    reset(entry.replay, true);
+    const times = entry.pages.map(p => p.result.read).filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a));
+    workStart('saved', readTime(times[0]));
+    const current = run.signal;
+    const pages = [...entry.pages];
+    const end = () => { clearTimeout(timer); timer = null; pages.forEach(finish); done(entry.summary); };
+    skip = end;
+    let index = 0;
+    const next = () => {
+      if (current.aborted) return;
+      if (index >= pages.length) { timer = setTimeout(() => { if (!current.aborted) end(); }, 700); return; }
+      const page = pages[index++];
+      const row = rows.get(page.result.id);
+      if (!row || savedOnly(row.source)) { finish(page); return next(); }
+      row.step('Opening the saved reading…');
+      reveal(row);
+      workFetch(row, page);
+      timer = setTimeout(() => {
+        if (current.aborted) return;
+        finish(page);
+        timer = setTimeout(next, 380);
+      }, 300);
+    };
+    next();
+  }
+  find('.reading-work-skip').addEventListener('click', () => skip?.(), { signal: life.signal });
+  find('.reading-work-again').addEventListener('click', () => { showing = false; connect(false); }, { signal: life.signal });
   if (last) {
     watchOnly = !!last.watchOnly;
-    reset(last.replay, true);
-    last.pages.forEach(finish);
-    done(last.summary);
+    if (fullMotion() && !shown.has(trip.id) && !watchOnly) playSaved(last);
+    else {
+      reset(last.replay, true);
+      last.pages.forEach(finish);
+      done(last.summary);
+    }
   } else connect(false);
   return () => { find('dialog').close(); life.abort(); stop(); };
 }

@@ -2,7 +2,7 @@
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const key = 'comfort';
-const standard = { text: 'standard', contrast: 'standard', motion: '', readAloud: false, easierTaps: false, plainMap: false, spacing: false };
+const standard = { text: 'standard', contrast: 'standard', motion: '', readAloud: false, pointRead: false, easierTaps: false, plainMap: false, spacing: false };
 const settings = { ...standard };
 const choices = {
   text: ['standard', 'lg', 'xl'],
@@ -17,7 +17,7 @@ if (comfortQuery !== null) {
     'text-lg': { text: 'lg' }, 'text-xl': { text: 'xl' }, 'contrast-high': { contrast: 'high' },
     'motion-full': { motion: 'full' }, 'motion-calm': { motion: 'calm' },
     'map-plain': { plainMap: true }, 'easy-taps': { easierTaps: true },
-    spacing: { spacing: true }, 'read-aloud': { readAloud: true },
+    spacing: { spacing: true }, 'read-aloud': { readAloud: true }, 'point-read': { pointRead: true },
   };
   for (const token of comfortQuery.split(',')) {
     const name = token.trim();
@@ -48,7 +48,7 @@ function apply() {
     'text-lg': settings.text === 'lg', 'text-xl': settings.text === 'xl',
     'contrast-high': settings.contrast === 'high',
     'motion-full': settings.motion === 'full', 'motion-calm': settings.motion === 'calm',
-    'map-plain': settings.plainMap, 'easier-taps': settings.easierTaps, 'read-aloud': settings.readAloud,
+    'map-plain': settings.plainMap, 'easier-taps': settings.easierTaps, 'read-aloud': settings.readAloud, 'point-read': settings.pointRead,
     'comfort-custom': changed, 'dyslexia-spacing': settings.spacing,
   })) root.classList.toggle(name, on);
 }
@@ -187,7 +187,7 @@ export function speak(text, lang = 'en', feedback = speechNotice, trigger) {
       highlighted.classList.add('care-reading');
     }
     const target = part.target || part.section;
-    if (target && target !== lastTarget) {
+    if (target && target !== lastTarget && !part.still) {
       lastTarget = target;
       const rect = target.getBoundingClientRect();
       const margin = player.offsetHeight + 24;
@@ -199,6 +199,99 @@ export function speak(text, lang = 'en', feedback = speechNotice, trigger) {
     try { synth.speak(utterance); } catch { utterance.onerror(); }
   }
   next();
+}
+
+// What a sighted reader would get from this piece of the page: skips hidden
+// parts and decoration, keeps text written for screen readers.
+function wordsIn(node) {
+  if (node.nodeType === 3) return node.nodeValue;
+  if (node.nodeType !== 1 || node.hidden || node.getAttribute('aria-hidden') === 'true') return '';
+  if (/^(SCRIPT|STYLE|SVG|CANVAS|TEXTAREA|SELECT)$/i.test(node.tagName)) return '';
+  const style = getComputedStyle(node);
+  if (style.display === 'none' || style.visibility === 'hidden') return '';
+  const text = [...node.childNodes].map(wordsIn).join('');
+  return /^(inline|contents)/.test(style.display) ? text : ' ' + text + ' ';
+}
+
+const POINTABLE = 'h1, h2, h3, h4, p, li, a, button, label, summary, figcaption, blockquote, dt, dd, td, th, legend, small, [role=status], .pill, .owner-tag';
+let pointed, pointTimer;
+function pointAt(target, wait) {
+  if (!settings.pointRead || !synth) return;
+  let el = target?.closest?.(POINTABLE);
+  // A whole card or link reads as one thing, not word by word.
+  el = el?.closest('a, button, label, summary') || el;
+  if (!el || el === pointed || el.closest('.comfort-player')) return;
+  clearTimeout(pointTimer);
+  pointTimer = setTimeout(() => {
+    if (!el.isConnected) return;
+    const field = el.matches('label') ? el.control || el.querySelector('input') : null;
+    let text = (el.getAttribute('aria-label') || wordsIn(el)).replace(/\s+/g, ' ').trim();
+    if (field?.type === 'checkbox' || field?.type === 'radio') text += field.checked ? '. On.' : '. Off.';
+    if (!text) return;
+    pointed = el;
+    speak([{ text: text.slice(0, 700), lang: el.closest('[lang]')?.lang || 'en', section: el, still: true }]);
+  }, wait);
+}
+
+// A microphone button for a text box, where the browser can turn speech into text.
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+export function voiceInput(input, status, signal) {
+  if (!Recognition || input.closest('.voice-field')) return null;
+  const button = element('button', { type: 'button', class: 'voice-input', 'aria-pressed': 'false',
+    'aria-label': 'Speak your trip', title: 'Speak your trip' });
+  button.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+  const field = element('span', { class: 'voice-field' });
+  input.replaceWith(field);
+  field.append(input, button);
+  if (!status) {
+    status = element('small', { class: 'voice-status', role: 'status' });
+    field.after(status);
+  }
+  let listening, heard, failed;
+  const say = text => { status.textContent = text; };
+  button.addEventListener('click', () => {
+    if (listening) return listening.stop();
+    stopSpeech();
+    const before = input.value.trim();
+    const limit = input.maxLength > 0 ? input.maxLength : 500;
+    const rec = new Recognition();
+    rec.lang = /^en\b/i.test(navigator.language) ? navigator.language : 'en-US';
+    rec.interimResults = true;
+    heard = failed = false;
+    rec.onresult = e => {
+      const said = [...e.results].map(result => result[0].transcript).join(' ').replace(/\s+/g, ' ').trim();
+      if (!said) return;
+      heard = true;
+      input.value = [before, said[0].toUpperCase() + said.slice(1)].filter(Boolean).join(' ').slice(0, limit);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    rec.onerror = e => {
+      failed = true;
+      say(e.error === 'not-allowed' || e.error === 'service-not-allowed'
+        ? 'The microphone is blocked. Allow it in your browser, or type your trip.'
+        : e.error === 'no-speech' ? 'We didn’t hear anything. Try again, or type your trip.'
+        : e.error === 'network' ? 'Voice input needs the internet. Type your trip instead.'
+        : e.error === 'aborted' ? '' : 'Voice input didn’t work here. Type your trip instead.');
+    };
+    rec.onend = () => {
+      listening = null;
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-label', 'Speak your trip');
+      if (!failed) say(heard ? 'Got it. Check the words, then read the pages.' : 'We didn’t hear anything. Try again, or type your trip.');
+      if (heard) input.focus();
+    };
+    try {
+      rec.start();
+    } catch {
+      return say('Voice input didn’t work here. Type your trip instead.');
+    }
+    listening = rec;
+    button.setAttribute('aria-pressed', 'true');
+    button.setAttribute('aria-label', 'Stop listening');
+    say('Listening… say where from, where to, and what is hard for you.');
+  });
+  signal?.addEventListener('abort', () => listening?.abort());
+  return button;
 }
 
 function readScreen() {
@@ -307,6 +400,13 @@ export function initComfort() {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && active) stopSpeech();
   });
+  // Point to hear: rest the pointer on a piece of text, or tab to it.
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') pointAt(e.target, 320); });
+  document.addEventListener('pointerout', e => {
+    clearTimeout(pointTimer);
+    if (pointed && !pointed.contains(e.relatedTarget)) pointed = null;
+  });
+  document.addEventListener('focusin', e => pointAt(e.target, 120));
   return settings;
 }
 
@@ -338,12 +438,13 @@ function buildDialog() {
   }
   for (const [name, title, hint] of [
     ['readAloud', 'Read aloud', synth ? 'Hear the result and each new step.' : 'Speech is unavailable on this device.'],
+    ['pointRead', 'Point to hear', synth ? 'Rest the pointer on any text, or tab to it, and hear it.' : 'Speech is unavailable on this device.'],
     ['easierTaps', 'Easier taps', 'Bigger buttons with more room between them.'],
     ['plainMap', 'Plain map', 'Hide tall buildings and moving decorations.'],
     ['spacing', 'Dyslexia-friendly spacing', 'More space between letters and lines. Text lines up on the left.'],
   ]) {
     const field = element('input', { name, type: 'checkbox', role: 'switch' });
-    if (name === 'readAloud' && !synth) field.disabled = true;
+    if ((name === 'readAloud' || name === 'pointRead') && !synth) field.disabled = true;
     fields.append(element('label', { class: 'comfort-toggle' }, field,
       element('span', {}, element('b', {}, title), element('small', {}, hint)),
       preview(name)));

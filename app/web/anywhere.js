@@ -28,6 +28,18 @@ const US = { towards: 'toward', traveller: 'traveler', travellers: 'travelers', 
   colour: 'color', colours: 'colors', favourite: 'favorite', organisation: 'organization',
   organisations: 'organizations', centre: 'center', centres: 'centers' };
 
+// Consecutive stretches with one owner become one run.
+function handoff(trip) {
+  const runs = [];
+  for (const stretch of trip.stretches || []) {
+    const who = stretch.owner === 'none' ? 'No one' : (stretch.who || '').replace(/ staff( and security)?$/, '') || 'Someone';
+    const last = runs.at(-1);
+    if (last && last.owner === stretch.owner && (stretch.owner === 'none' || last.who === who)) continue;
+    runs.push({ owner: stretch.owner, who });
+  }
+  return runs.some(run => run.owner === 'none') ? runs : [];
+}
+
 // Also handle older streams and copied drafts. Only put text in the DOM, never page HTML.
 function plain(value, quote = false) {
   const lines = String(value || '').split(/\r?\n|\\n/).filter(s => s.trim()).map(raw => {
@@ -206,7 +218,26 @@ function draftView(trip, run) {
   head.append(badge, title);
   if (trip.summary) head.append(node('p', 'anywhere-summary', trip.summary));
   if (trip.region_note) head.append(node('p', 'anywhere-region', trip.region_note));
+  // The same hand-off strip as the ready-made trips: who looks after you, in
+  // order, with the stretches nobody covers marked.
+  const runs = handoff(trip);
+  if (runs.length > 1) {
+    const strip = node('p', 'anywhere-handoff');
+    strip.append(node('span', 'sr-only', 'Who is responsible, in order: '));
+    for (const run of runs) {
+      if (strip.childElementCount > 1) strip.append(node('span', 'sr-only', ', then '));
+      const chip = node('span', 'anywhere-run', run.who);
+      chip.dataset.owner = run.owner;
+      strip.append(chip);
+    }
+    head.append(strip);
+  }
   view.append(head);
+  if (trip.gap) {
+    const part = section('Where help stops', 'anywhere-gap');
+    part.append(node('p', '', trip.gap));
+    view.append(part);
+  }
 
   if (trip.stretches.length) {
     const part = section('Stretch by stretch');
@@ -226,11 +257,6 @@ function draftView(trip, run) {
       list.append(item);
     }
     part.append(list);
-    view.append(part);
-  }
-  if (trip.gap) {
-    const part = section('Where help stops', 'anywhere-gap');
-    part.append(node('p', '', trip.gap));
     view.append(part);
   }
   if (trip.disagree.length) {
@@ -303,13 +329,15 @@ export function draftText(data) {
   const sources = new Map(trip.sources.map(s => [s.id, s]));
   const cite = ids => (ids || []).map(id => trip.facts[id]).filter(f => f?.quote)
     .map(f => `   “${f.quote.replace(/\s+/g, ' ')}” (${sources.get(f.source)?.url || ''})`);
+  const runs = handoff(trip);
+  if (runs.length > 1) lines.push('Who is responsible, in order: ' + runs.map(run => run.who).join(' → '), '');
+  if (trip.gap) lines.push('Where help stops', trip.gap, '');
   if (trip.stretches.length) lines.push('Stretch by stretch');
   trip.stretches.forEach((s, i) => {
     lines.push(`${i + 1}. ${s.label} · ${s.who || OWNER_WORDS[s.owner]}`);
     if (s.text) lines.push('   ' + s.text);
     lines.push(...cite(s.facts));
   });
-  if (trip.gap) lines.push('', 'Where help stops', trip.gap);
   if (trip.disagree.length) lines.push('', 'Pages that disagree or have no date', ...trip.disagree.map(d => '- ' + d.text));
   if (trip.unpublished.length) lines.push('', 'Numbers nobody publishes', ...trip.unpublished.map(t => '- ' + t));
   if (trip.before.length) {
@@ -459,6 +487,7 @@ function openPlanner(card, signal, preset = '', autostart = false) {
     </div>`;
   const $ = selector => dialog.querySelector(selector);
   const form = $('.anywhere-ask'), input = $('textarea'), submit = form.querySelector('[type=submit]');
+  import('./a11y.js').then(({ voiceInput }) => voiceInput(input, null, signal));
   const run = $('.anywhere-run'), stages = $('.anywhere-stages'), status = $('.anywhere-status');
   const understood = $('.anywhere-understood'), queries = $('.anywhere-queries'), pagesBox = $('.anywhere-pages');
   const problem = $('.anywhere-problem'), result = $('.anywhere-result'), actions = $('.anywhere-actions');

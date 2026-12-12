@@ -218,6 +218,7 @@ function tripForm(form, ctx, signal) {
   const input = form.querySelector('textarea');
   const status = form.querySelector('[role=status]');
   const button = form.querySelector('button');
+  import('./a11y.js').then(({ voiceInput }) => { if (!signal.aborted) voiceInput(input, status, signal); });
   async function open(query) {
     if (button.getAttribute('aria-disabled') === 'true') return;
     button.setAttribute('aria-disabled', 'true');

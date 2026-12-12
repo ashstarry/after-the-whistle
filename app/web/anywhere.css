@@ -164,6 +164,16 @@ html.motion-full :is(.anywhere-stages li, .anywhere-steps span)[data-state=now] 
 .anywhere-quote figcaption .shell-page { min-height: 44px; }
 .anywhere-quote small { color: var(--cocoa-soft); font-weight: 600; }
 .anywhere-feed-note { font-size: var(--text-sm); font-weight: 640; padding: .4rem .7rem; border-left: 4px solid var(--transit); }
+.anywhere-handoff { display: flex; flex-wrap: wrap; gap: .3rem 0; margin-top: .2rem; font-size: var(--text-sm); font-weight: 700; line-height: 1.3; }
+.anywhere-run {
+  padding: .22rem .6rem;
+  border: 1.5px solid var(--cocoa);
+  background: var(--owner-soft, var(--sand));
+}
+.anywhere-run + .sr-only + .anywhere-run { border-left: 0; }
+.anywhere-run:first-of-type { border-radius: 8px 0 0 8px; }
+.anywhere-run:last-of-type { border-radius: 0 8px 8px 0; }
+.anywhere-run[data-owner=none] { background: var(--sun); }
 .anywhere-gap {
   padding: .9rem 1rem;
   background: var(--sun);

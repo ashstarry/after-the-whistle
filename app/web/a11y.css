@@ -134,6 +134,8 @@ html.motion-full .comfort[open] .sample-full::before { animation: comfort-roll 1
 }
 .sample-readAloud::before { content: "♪"; font-size: 1.6rem; }
 :checked ~ .sample-readAloud::before { content: "♪ ))"; font-size: 1.1rem; }
+.sample-pointRead::before { content: "☝"; font-size: 1.5rem; }
+:checked ~ .sample-pointRead::before { content: "☝ ))"; font-size: 1.1rem; }
 .sample-easierTaps::before { content: ""; border: 2px solid; border-radius: var(--radius-pill); width: 1.5rem; height: .9rem; }
 :checked ~ .sample-easierTaps::before { width: 2.3rem; height: 1.5rem; background: var(--peach); }
 .sample-plainMap {
@@ -190,3 +192,30 @@ html.comfort-speaking body { padding-bottom: calc(80px + 2rem); }
   .care-reading { outline: none; }
   html.comfort-speaking body { padding: 0; }
 }
+
+/* Microphone button inside a text box. */
+.voice-field { position: relative; display: block; min-width: 0; }
+.voice-field textarea { padding-right: 3.5rem !important; }
+.voice-input {
+  position: absolute;
+  top: .4rem;
+  right: .45rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--cocoa);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--cocoa);
+  cursor: pointer;
+}
+.voice-input:hover { background: var(--peach); }
+.voice-input[aria-pressed=true] { background: var(--persimmon); color: var(--on-persimmon); }
+html.motion-full .voice-input[aria-pressed=true] { animation: voice-listening 1.2s ease-in-out infinite; }
+@keyframes voice-listening {
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--persimmon) 28%, transparent); }
+}
+.voice-status:empty { display: none; }
+@media print { .voice-input, .voice-status { display: none !important; } }

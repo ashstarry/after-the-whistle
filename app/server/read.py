@@ -4,10 +4,10 @@ import random
 from contextlib import aclosing, nullcontext, suppress
 from datetime import datetime
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from sse_starlette.sse import EventSourceResponse
 
-from . import cases, config, judge, reader, sources, stats
+from . import cases, config, judge, reader, replan, sources, stats
 
 router = APIRouter()
 SOURCE_BUDGET = 30  # every page, Claude's reading included; leaves the judge 14 s
@@ -72,9 +72,14 @@ async def check(question, source, emit, memo=None):
     owned = memo is None
     memo = {} if owned else memo
     direct = shared(memo, ("page", url), lambda: page_text(url))
+    extracted = None
+    route_check = sid in replan.SOURCE.values()
     try:
         try:
-            text, ms, cached = await shared(memo, ("tavily", url), lambda: sources.tavily_extract(url))
+            if route_check:
+                text, ms, cached = await shared(memo, ("fresh", url), lambda: sources.tavily_extract(url, fresh=True))
+            else:
+                text, ms, cached = await shared(memo, ("tavily", url), lambda: sources.tavily_extract(url))
         except Exception:
             # Tavily could not read it; the page itself may still be readable.
             page = await direct
@@ -91,7 +96,7 @@ async def check(question, source, emit, memo=None):
                 # A blocked or broken page must not cost us Tavily's copy.
                 page, why = None, "failed"
             check = sources.crosscheck(text, page, quote, cached, why=why)
-            if page is None and cached and not sources.contains(text, quote):
+            if page is None and cached and not route_check and not sources.contains(text, quote):
                 # Nothing to compare with and Tavily's stored copy lost the quote: it may
                 # just be old. Ask Tavily to read the page again now.
                 with suppress(Exception):
@@ -104,6 +109,7 @@ async def check(question, source, emit, memo=None):
             emit("crosscheck", {"id": sid, **check})
             # Tavily's copy is read when the page itself is unavailable or both agree on
             # the earlier quote; otherwise (older copy, quote missing) the page itself.
+            extracted = text
             if page is not None and not (check["same"] and sources.contains(text, quote)):
                 text = None
         finding = await reader.read_page(question, source, page if text is None else text)
@@ -113,6 +119,8 @@ async def check(question, source, emit, memo=None):
             emit("fetch_failed", {"id": sid, "reason": "We couldn’t verify the quote."})
         else:
             stats.count("pages")
+            if route_check:
+                finding["impact"] = replan.verified_value(sid, finding["quote"], extracted, page)
         emit("finding", finding)
     except Exception as exc:
         reason = "The check timed out." if isinstance(exc, TimeoutError) else "We couldn’t check this page."
@@ -319,3 +327,24 @@ async def read_case(id: str, replay: bool = False, only: str | None = None):
     path = config.CASES / id / "last_read.json"
     stream = replay_events if replay or not all(config.keys().values()) else live
     return EventSourceResponse(stream(case, path, only == "alerts"), ping=10)
+
+
+@router.post("/api/cases/{id}/recheck")
+async def recheck(id: str):
+    """Refresh a single route decision without replacing the full saved reading."""
+    case = cases.get_case(id)
+    source = next((s for s in case["sources"] if s["id"] == replan.SOURCE.get(id)), None)
+    if not source:
+        raise HTTPException(404, "No route check for this trip.")
+    if not all(config.keys().values()):
+        raise HTTPException(503, "Live checks are switched off.")
+    events = {}
+    try:
+        async with asyncio.timeout(SOURCE_BUDGET):
+            await check(case["title"], source, events.__setitem__)
+    except TimeoutError:
+        raise HTTPException(504, "The check timed out.")
+    finding = events["finding"]
+    if finding.get("archived"):
+        raise HTTPException(502, "The page could not be verified.")
+    return finding

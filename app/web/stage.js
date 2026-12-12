@@ -1,6 +1,7 @@
 import { defaults, plan, decidingGuess, whereAt, moverOffset, rideLeg, rideProgress, tripTime, advancePlayback, playbackRate } from './engine.js';
 import * as mapHelpers from './map.js';
 import { showChanges } from './takeaway.js';
+import { comparison as routeComparison, planLink } from './replan.js';
 
 const clamp = (v, max, min = 0) => Math.min(max, Math.max(min, v));
 const percent = f => clamp(f * 100, 100) + '%';
@@ -225,6 +226,75 @@ function renderResult(box, verdict) {
   box.closest('.st-outcome').dataset.state = state;
   box.dataset.speech = spoken([...spokenVerdict(k, n), s]);
   box.replaceChildren(title, node('p', 'st-number' + (n.length > 16 ? ' st-long' : ''), n), node('p', '', s));
+}
+
+function routeChecks(data, ctx, values, signal, pause, time) {
+  const { update } = data;
+  const panel = node('section', 'st-checks');
+  const summary = node('div', 'st-summary');
+  summary.setAttribute('role', 'status');
+  const controls = node('div', 'st-check-controls');
+  const mode = node('select');
+  mode.setAttribute('aria-label', 'Preview a service change');
+  mode.add(new Option(update.demo ? 'Exit demo' : 'Try a change', ''));
+  for (const [key, label] of Object.entries(update.options)) {
+    mode.add(new Option('Demo · ' + label, key));
+  }
+  mode.value = update.demo ?? '';
+  function apply(demo) {
+    const params = new URLSearchParams(values);
+    // Re-evaluate the route from the new check; keep the other personal estimates.
+    params.delete('lift');
+    if (demo) params.set('demo', demo);
+    params.set('t', String(time()));
+    ctx.go('#/trip/' + data.id + '/play?' + params);
+  }
+  mode.onchange = () => apply(mode.value);
+  const check = node('button', 'chip', 'Check now');
+  const status = node('p', 'st-check-note');
+  status.setAttribute('role', 'status');
+  const source = data.sources.find(s => s.id === update.source);
+  const citation = link(source.url, source.title);
+  citation.target = '_blank';
+  citation.rel = 'noopener noreferrer';
+  if (update.demo) status.textContent = data.id === 'whistle'
+    ? 'Simulated departure after the final whistle.' : 'Simulated status for the south elevator.';
+  else if (update.error) status.append(update.error, ' ', citation);
+  else if (update.checked) status.append(citation, ' · Checked ' + readTime.format(new Date(update.checked)));
+  else status.append(citation, ' · Saved plan');
+  check.onclick = async () => {
+    pause();
+    check.disabled = mode.disabled = true;
+    status.textContent = 'Checking Sound Transit with Tavily and Claude…';
+    let result;
+    try {
+      const response = await fetch('/api/cases/' + data.id + '/recheck', { method: 'POST', signal });
+      if (response.status === 503) result = { error: 'Live checks are off. Try a demo scenario.' };
+      else if (response.ok) result = await response.json();
+      else throw new Error('Check failed');
+    } catch {
+      result = { error: 'Couldn’t verify the update. Check the official page.' };
+    }
+    if (signal.aborted) return;
+    ctx.rechecks.set(data.id, result);
+    apply('');
+  };
+  controls.append(mode, check);
+  panel.append(summary, controls, status);
+  return {
+    panel,
+    render(result) {
+      const { rows, hint } = routeComparison(data, values, result);
+      summary.replaceChildren();
+      for (const row of rows) {
+        const line = node('div', 'st-check-row');
+        line.classList.toggle('is-selected', row.active);
+        line.append(node('span', '', row.label), node('b', '', row.value));
+        summary.append(line);
+      }
+      summary.append(node('p', '', hint));
+    },
+  };
 }
 
 // A native dialog supplies focus containment, Escape and inert background.
@@ -540,6 +610,11 @@ export function mount(el, ctx, data) {
     popover(root, before, beforeLeaving(data), suspend);
   }
   const outcome = $('.st-outcome');
+  const checks = data.update && routeChecks(data, ctx, values, signal, pause, () => t);
+  if (checks) {
+    verdict.after(checks.panel);
+    if (data.update.demo) verdict.before(node('b', 'pill is-alert', 'Demo scenario'));
+  }
   const fitOutcome = fitPanel(outcome, [...outcome.children], pause, 'result');
   showChanges(verdict, ctx, data, fitOutcome);
   const main = data.dials.filter(d => d.main === true);
@@ -632,7 +707,7 @@ export function mount(el, ctx, data) {
       replay.onclick = () => { play.focus(); start(); };
       const content = node('div', 'st-content');
       const actions = node('div', 'st-actions');
-      actions.append(link(base + '/card', 'Get the card', 'btn'), replay);
+      actions.append(link(planLink(data, 'card'), 'Get the card', 'btn'), replay);
       const links = node('div', 'st-end-links');
       links.append(actions);
       const title = miss ? k : data.card?.closing || k;
@@ -642,6 +717,16 @@ export function mount(el, ctx, data) {
       content.append(heading, node('strong', '', title === k ? n : [k, n].join(' · ')));
       const detail = node('p', '', sentence);
       content.append(detail);
+      if (checks) {
+        const prefix = data.update.demo ? 'Demo · ' : '';
+        content.append(node('p', 'st-route-note', prefix + routeComparison(data, values, p).hint));
+        const review = node('button', 'chip', 'Review changes');
+        review.onclick = () => {
+          seek(0);
+          checks.panel.querySelector('select').focus();
+        };
+        actions.append(review);
+      }
       const guess = miss ? comparison : decidingGuess(data, values);
       let condition;
       if (guess) {
@@ -736,6 +821,7 @@ export function mount(el, ctx, data) {
       clearHold();
     }
     p = plan(data, values);
+    checks?.render(p);
     gapLeg = playbackGap(data, p.legs);
     // A long estimate may extend past the original clock. Keep the playhead
     // where it is even if a later edit shortens the trip again.
@@ -756,7 +842,7 @@ export function mount(el, ctx, data) {
     // Only the ending announces a comparison. Refresh the side result on replay.
     if (!comparing) renderResult(verdict, p.verdict);
     fitOutcome();
-    textPlan.href = base + '/plan' + (data.dials.length ? '?' + new URLSearchParams(values) : '');
+    textPlan.href = planLink(data, 'plan', values);
     mapView?.route(p);
     draw();
   }

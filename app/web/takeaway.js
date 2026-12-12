@@ -1,4 +1,5 @@
 import { element as el, initComfort, setReading, speak, stopSpeech } from './a11y.js';
+import { cardForPlan, planLink } from './replan.js';
 
 const languages = {
   en: 'English', es: 'Español', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文',
@@ -25,6 +26,8 @@ export function showChanges(before, ctx, trip, refit) {
   const ids = live.length ? read.summary.changed ?? [] : [preview];
   const changes = [];
   for (const id of new Set(ids)) {
+    // Only suppress the old-plan warning when this finding actually drives the route.
+    if (id === trip.update?.source && trip.update.confirmed) continue;
     const source = trip.sources.find(s => s.id === id);
     const finding = live.length ? live.find(p => p.result.id === id)?.result.finding?.trim()
       : 'this page changed since the plan was made';
@@ -162,7 +165,7 @@ function answerField(data, ask, index, signal) {
       if (valid) {
         const query = new URLSearchParams({ go: '1', [dial.id]: input.value });
         note.append(saved ? 'Used in your plan' : 'Use this answer for this trip',
-          el('a', { class: 'btn btn-quiet', href: '#/trip/' + data.id + '/play?' + query }, 'Play the trip with this answer'));
+          el('a', { class: 'btn btn-quiet', href: planLink(data, 'play', query) }, 'Play the trip with this answer'));
       } else if (!input.validity.valid) {
         note.textContent = input.validationMessage;
       }
@@ -189,7 +192,6 @@ export function mount(container, ctx, data) {
   const { signal } = life;
   const settings = initComfort();
   const { persona, owners, origin } = data;
-  const path = '#/trip/' + data.id;
   let current = { ...english, card: data.card, script: data.script };
   let choice, pending;
   const title = el('h2', { id: 'take-title', 'data-read-result': '' });
@@ -255,7 +257,7 @@ export function mount(container, ctx, data) {
   const language = el('details', { class: 'take-languages' }, el('summary', {}, 'Card language'), pills);
   language.open = matchMedia('(min-width: 1150px)').matches && settings.text !== 'xl';
   const links = div('care-actions',
-    el('a', { href: path + '/plan' }, 'Read the full plan as text'),
+    el('a', { href: planLink(data, 'plan') }, 'Read the full plan as text'),
     el('a', { href: '#/closing?trip=' + encodeURIComponent(data.id) }, 'The last word'));
   const tools = div('take-tools', actions, feedback, message, language, links);
   tools.id = 'take-tools';
@@ -314,8 +316,8 @@ export function mount(container, ctx, data) {
 
   // Keep the same inputs alive across language changes, including unsaved notes.
   function render(view) {
-    current = view;
-    const { card, script, lang, dir, labels } = view;
+    current = { ...view, card: cardForPlan(data, view.card) };
+    const { card, script, lang, dir, labels } = current;
     // Older translations have no labels. Mark each fallback for English speech
     // and reading order, even when its enclosing panel is right-to-left.
     function localize(node, translated, fallback) {
@@ -335,7 +337,7 @@ export function mount(container, ctx, data) {
       localize(stepOwners[i], translated, ownerLabel(owner));
       return el('li', { 'data-owner': owner.kind },
         el('span', { 'aria-hidden': 'true' }, i + 1),
-        div('take-step', stepOwners[i], el('p', {}, step.text)));
+        div('take-step', stepOwners[i], el('p', step.lang === 'en' ? englishText : {}, step.text)));
     }));
     help.textContent = data.card.help?.tel ? card.help?.label || data.card.help.label : data.script.to;
     if (!data.card.help?.tel) Object.assign(help, englishText);
@@ -419,7 +421,7 @@ export function mount(container, ctx, data) {
     }
     card.steps.forEach((step, i) => {
       const owner = stepOwners[i];
-      result.push({ text: (i + 1) + '. ' + owner.textContent, lang: owner.lang }, { text: step.text, lang });
+      result.push({ text: (i + 1) + '. ' + owner.textContent, lang: owner.lang }, { text: step.text, lang: step.lang ?? lang });
     });
     numbers.forEach(({ tel, primary }, i) => {
       if (primary) result.push({ text: help.textContent + ' ' + tel, lang: help.lang || lang });

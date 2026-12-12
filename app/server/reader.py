@@ -2,7 +2,7 @@ import math
 import re
 from bisect import bisect_left, bisect_right
 
-from . import claude, config, sources, stats
+from . import claude, config, replan, sources, stats
 
 FINDING_WORDS = 14
 READ_TOKENS = 6000  # adaptive thinking counts against this; a timetable needs room
@@ -165,8 +165,15 @@ def clean(finding):
 async def read_page(question, source, text):
     previous = {key: source[key] for key in ("finding", "quote", "flag")}
     check = source["expect"]
+    # A standing disclaimer is not evidence about today's elevator. Prioritize
+    # the device's notice even when the general disclaimer is still present.
+    airport = source["id"] == replan.SOURCE["airport"]
+    notice = replan.SOUTH.search(text.replace("**", "")) if airport else None
+    if airport and not replan.SOUTH.search(previous["quote"]):
+        previous["quote"] = ""
+    anchor = notice.group() if notice else previous["quote"]
     page = excerpt(text, [(check, 2.0), (previous["quote"], 1.0), (previous["finding"], 1.0),
-                          (question, 0.5)], anchors=[previous["quote"]])
+                          (question, 0.5)], anchors=[anchor])
     data = {"check": check, "previous": previous,
             "previous_quote_on_page": sources.contains(text, previous["quote"]),
             "traveller_question": question, "page": page}

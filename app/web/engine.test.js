@@ -2,9 +2,74 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { defaults, plan, decidingGuess, sceneAt, whereAt, tripTime, advancePlayback, playbackRate } from './engine.js';
+import { tripForPlan, comparison, detourBudget, planLink, cardForPlan } from './replan.js';
 
 const file = new URL('../data/cases/whistle/case.json', import.meta.url);
 const whistle = JSON.parse(readFileSync(file, 'utf8'));
+const airport = JSON.parse(readFileSync(new URL('../airport/case.json', file), 'utf8'));
+
+function checkedTrip(trip, result, demo = '') {
+  const query = new URLSearchParams({ demo });
+  const lastRead = () => ({ pages: [{ result }], summary: {} });
+  return tripForPlan(trip, { query, lastRead, rechecks: new Map() }, Date.parse('2026-12-12T19:00:00Z'));
+}
+
+test('the detour budget depends on pace and seats, not the detour estimate', () => {
+  assert.equal(detourBudget(whistle, plan(whistle)), 20);
+  assert.equal(detourBudget(whistle, plan(whistle, { detour: 25 })), 20);
+  assert.equal(detourBudget(whistle, plan(whistle, { pace: 'unhurried' })), 8);
+  assert.equal(detourBudget(whistle, plan(whistle, { seat: true })), 24);
+});
+
+test('only recent verified airport facts switch routes, with both margins available', () => {
+  const outage = { id: 'st-seatac-lift', read: '2026-12-12T18:59:00Z', impact: false,
+    quote: 'SeaTac/Airport Station - South elevator closed.', finding: 'South elevator closed' };
+  const rerouted = checkedTrip(airport, outage);
+  assert.equal(plan(rerouted).slack, -1);
+  assert.ok(plan(rerouted).legs.some(leg => leg.id === 'detour'));
+  assert.equal(plan(airport).slack, 1);
+  const restored = { ...outage, impact: true, finding: 'South elevator open',
+    quote: 'SeaTac/Airport Station - South elevator back in service.' };
+  assert.equal(plan(checkedTrip(airport, restored)).slack, 1);
+  for (const other of [{ archived: true }, { read: '2026-12-12T18:40:00Z' }, { impact: 'false' }, { quote: '' },
+    { impact: null }, { id: 'other-station' }]) {
+    const trip = checkedTrip(airport, { ...outage, ...other });
+    assert.equal(trip.update.lift, null);
+    const { rows } = comparison(trip, defaults(trip), plan(trip));
+    assert.deepEqual(rows.map(r => r.value), ['1 min early', '1 min late']);
+  }
+  const demo = checkedTrip(airport, outage, 'restored');
+  assert.equal(demo.update.checked, null);
+  assert.equal(plan(demo).slack, 1);
+  assert.equal(planLink(demo, 'card'), '#/trip/airport/card?demo=restored');
+});
+
+test('a new S Line timetable changes the track, boarding, budget and card together', () => {
+  const reading = { id: 'st-gameday', read: '2026-12-12T18:59:00Z', impact: [10, 20, 30],
+    finding: 'Last train 30 minutes after the game',
+    quote: 'S Line trains depart King Street Station 10, 20 and 30 minutes after the game ends.' };
+  const updated = checkedTrip(whistle, reading);
+  const result = plan(updated);
+  assert.equal(result.slack, -5);
+  assert.equal(result.verdict.state, 'miss');
+  assert.equal(detourBudget(updated, result), 5);
+  assert.deepEqual(result.departures.map(d => d.t), reading.impact);
+  assert.deepEqual(updated.map.movers[0].departures, reading.impact);
+  assert.equal(updated.legs.at(-1).scene.plates[0].quote, reading.quote);
+  assert.match(cardForPlan(updated, whistle.card).steps[4].text, /30 minutes/);
+  assert.deepEqual(comparison(updated, defaults(updated), result).rows.map(row => row.value),
+    ['10 min early', '5 min late']);
+  assert.equal(plan(whistle).deadline, 45);
+  assert.equal(whistle.map.movers[0].departures.at(-1), 45);
+  assert.match(whistle.card.steps[4].text, /45 minutes/);
+  const demo = checkedTrip(whistle, reading, 'later');
+  assert.equal(plan(demo).slack, 20);
+  assert.match(cardForPlan(demo, whistle.card).steps[4].text, /Demo.*55 minutes/);
+  assert.ok(!demo.legs.at(-1).scene.plates.some(p => p.source === 'st-gameday'));
+  for (const impact of [null, '30', [20, 10, 30], [10, 20, 20], [5, 15], [10, 20, 151]]) {
+    assert.equal(plan(checkedTrip(whistle, { ...reading, impact })).deadline, 45);
+  }
+});
 
 test('stage times use completed minutes and keep the offset in words', () => {
   const clock = { zero: 'the start' };

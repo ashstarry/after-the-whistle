@@ -926,6 +926,20 @@
       "clashesWith": "port-link-hours"
     },
     {
+      "id": "st-seatac-lift",
+      "title": "SeaTac/Airport south elevator",
+      "publisher": "soundtransit.org",
+      "url": "https://www.soundtransit.org/ride-with-us/service-alerts",
+      "read": "2026-12-11T23:41:40-08:00",
+      "via": "direct",
+      "watch": true,
+      "quote": "Unexpected or last-minute changes to service may not be available on this page.",
+      "finding": "South elevator status unconfirmed at SeaTac/Airport Station",
+      "flag": "ok",
+      "archive": "evidence/st-service-alerts.html",
+      "expect": "Quote a current notice explicitly naming SeaTac/Airport Station and the south elevator together, including its status. A missing alert, elevator number alone, future work or another station cannot confirm service. If unclear, report unconfirmed."
+    },
+    {
       "id": "mayflower-room",
       "title": "Mayflower Park Hotel address",
       "publisher": "Mayflower Park Hotel",
@@ -1121,6 +1135,7 @@
       },
       {
         "owner": "transit",
+        "source": "st-seatac-lift",
         "text": "Take the elevator up to the 1 Line toward Lynnwood. The last train leaves at 12:06 am and reaches Westlake at 12:45 am."
       },
       {

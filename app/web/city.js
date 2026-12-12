@@ -89,6 +89,22 @@ function tripChoice(trip, isPin) {
   return link;
 }
 
+// Who looks after each stretch of a trip, in order. Consecutive legs with one
+// owner become one run; the run that holds the trip's named gap is marked.
+function handoff(trip) {
+  const runs = [];
+  for (const leg of trip.legs || []) {
+    const owner = trip.owners?.[leg.owner];
+    if (!owner) continue;
+    const last = runs.at(-1);
+    if (last?.id === leg.owner) last.main ||= leg.id === 'gap';
+    else runs.push({ id: leg.owner, kind: owner.kind, label: owner.label, main: leg.id === 'gap' });
+  }
+  const gaps = runs.filter(run => run.kind === 'none');
+  if (gaps.length && !gaps.some(run => run.main)) gaps[0].main = true;
+  return gaps.length ? runs : [];
+}
+
 // The first unowned path is always drawn. A trip can also have a short
 // transfer before the walk named in its gap (for example, the clinic).
 function gapPaths(trip) {
@@ -409,16 +425,47 @@ function overview(el, ctx, signal) {
       const walks = gapPaths(trip);
       paths.push(...walks);
       if (!trip.gap?.n) return;
-      const tag = node('span', 'city-gap', trip.gap.n);
-      tag.append(node('span', '', ' · No one'));
-      tag.title = [trip.gap.n, trip.gap.t].filter(Boolean).join(' · ');
-      if (trip.place.far && walks.length) tag.prepend(insetPath(walks[0]));
       const person = people[index].label;
-      person.querySelector('.sr-only').before(tag);
-      const portrait = strip.children[index].querySelector('.city-portrait');
-      const caption = node('span', 'city-distance', trip.gap.n);
-      caption.append(node('span', 'sr-only', ' · No one'));
-      portrait.append(caption);
+      const card = strip.children[index].querySelector('.city-card');
+      const runs = handoff(trip);
+      if (!runs.length) {
+        const tag = node('span', 'city-gap', trip.gap.n);
+        tag.append(node('span', '', ' · No one'));
+        tag.title = [trip.gap.n, trip.gap.t].filter(Boolean).join(' · ');
+        person.querySelector('.sr-only').before(tag);
+        return;
+      }
+      // On the map: one small bar per party in the order they look after the
+      // traveller, in the legend's colours, with the gap written out in metres.
+      const words = runs.map(run => run.kind !== 'none' ? run.label
+        : run.main ? trip.gap.n + ' with no one responsible' : 'a stretch with no one responsible');
+      const tag = node('span', 'city-gap city-handoff');
+      tag.setAttribute('aria-hidden', 'true');
+      const bars = node('span', 'city-runs');
+      for (const run of runs) {
+        const bar = node(run.main ? 'b' : 'i', '', run.main ? trip.gap.n : '');
+        bar.dataset.owner = run.kind;
+        bars.append(bar);
+      }
+      tag.append(bars);
+      if (trip.place.far && walks.length) tag.prepend(insetPath(walks[0]));
+      person.title = [trip.place.label, words.join(' → ')].join(' · ');
+      const spoken = person.querySelector('.sr-only');
+      spoken.before(tag);
+      spoken.textContent += '. ' + words.join(', then ');
+      // On the card: who hands the traveller to whom across that gap.
+      const main = runs.findIndex(run => run.main);
+      const before = runs.slice(0, main).findLast(run => run.kind !== 'none');
+      const after = runs.slice(main + 1).find(run => run.kind !== 'none');
+      const line = node('span', 'city-handoff-line');
+      for (const run of [before, runs[main], after].filter(Boolean)) {
+        if (line.childElementCount) line.append(node('span', 'sr-only', ', then '));
+        const part = node('span', 'city-run', run.main ? trip.gap.n + ' no one' : run.label.replace(/ staff$/, ''));
+        part.dataset.owner = run.kind;
+        line.append(part);
+      }
+      line.title = words.join(' → ');
+      card.append(line);
     });
     refresh();
   });
@@ -438,6 +485,8 @@ function overview(el, ctx, signal) {
       for (const event of ['dragstart', 'rotatestart', 'pitchstart', 'zoomstart']) {
         map.on(event, e => { if (e.originalEvent) { moved = true; labels?.loose(true); } });
       }
+      // A wheel or trackpad zoom does not always name the hand behind it.
+      canvas.addEventListener('wheel', () => { moved = true; labels?.loose(true); }, { signal, passive: true });
       map.setMinZoom(11.4);
       map.setMaxZoom(17.2);
       map.setMaxBounds([[-122.52, 47.48], [-122.18, 47.72]]);

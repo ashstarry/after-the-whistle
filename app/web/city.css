@@ -316,6 +316,51 @@ html.motion-full .city-card:is(.is-on, :focus-visible, button:hover) { transform
   border: 1px solid var(--cocoa);
 }
 .city-draft { position: absolute; top: .4rem; left: .4rem; }
+/* Hand-off strip. On the map: one small bar per party, in the order they look after
+   the traveller and in the legend's colours; the gap is striped and carries its metres.
+   Bars show order, not distance. */
+.city-gap.city-handoff { padding: .22rem .4rem; background: var(--white); }
+.city-gap.city-handoff::before { content: none; }
+.city-handoff .city-runs { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.city-runs i { flex: none; width: .82rem; height: .72rem; border-radius: 3px; background: var(--owner, var(--cocoa)); }
+.city-runs i[data-owner=none] { background: var(--hazard); border: 1px solid var(--cocoa); }
+.city-runs b {
+  flex: none;
+  padding: 0 .62rem;
+  border: 1px solid var(--cocoa);
+  border-radius: 4px;
+  background: linear-gradient(var(--sun-soft) 0 0) center / calc(100% - .56rem) 100% no-repeat, var(--hazard);
+  font-weight: 780;
+  white-space: nowrap;
+}
+/* On the card: who hands the traveller to whom across the gap. */
+.city-handoff-line {
+  grid-column: 1 / -1;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--cocoa);
+  border-radius: 7px;
+  overflow: hidden;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.city-handoff-line .city-run {
+  min-width: 0;
+  padding: .08rem .42rem;
+  background: var(--owner-soft, var(--sand));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.city-handoff-line .city-run[data-owner=none] { flex: none; background: var(--sun); }
+.city-handoff-line .city-run ~ .city-run { border-left: 1px solid var(--cocoa); }
+@media (max-width: 90rem) {
+  .city-handoff-line { font-size: .74rem; }
+  .city-handoff-line .city-run { padding-inline: .3rem; }
+}
+
 .city-trip {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 10rem;
@@ -411,6 +456,7 @@ html.motion-full .city-card:is(.is-on, :focus-visible, button:hover) { transform
   html:not(.text-lg, .text-xl, .dyslexia-spacing) {
     .city-copy h1 { font-size: 1.9rem; }
     .city-key { display: none; }
+    .city-who { display: none; }
     .city-card { padding-block: .35rem; }
     .city-card-body strong { font-size: 1rem; }
   }

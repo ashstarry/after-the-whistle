@@ -390,8 +390,10 @@ export function mapLabels(map, overlay, prepare = points => points) {
       }
       let best;
       function consider(a, b) {
-        const left = Math.max(8, Math.min(width - w - 8, a));
-        const top = Math.max(8, Math.min(height - h - 8, b));
+        // Once a hand has moved the map a label stays beside its point, even if
+        // the edge of the map cuts it, instead of being held inside the view.
+        const left = loose ? a : Math.max(8, Math.min(width - w - 8, a));
+        const top = loose ? b : Math.max(8, Math.min(height - h - 8, b));
         const right = left + w, bottom = top + h;
         const overlap = placed.some(r => left < r.right + 7 && right + 7 > r.left && top < r.bottom + 7 && bottom + 7 > r.top);
         const dx = left + w / 2 - x, dy = top + h / 2 - y;
@@ -406,6 +408,11 @@ export function mapLabels(map, overlay, prepare = points => points) {
           for (const top of [8, ...placed.map(r => r.bottom + 8)]) consider(left, top);
         }
       }
+      // On a hand-moved map a label that only fits far from its point is left
+      // out until the map is brought home, so no long guide line crosses the map.
+      if (loose && (best.score >= 10000 || Math.hypot(best.dx, best.dy) > Math.max(w, h) / 2 + 150)) {
+        return { left: -1e6, top: -1e6, right: -1e6, bottom: -1e6, dx: 0, dy: 0, score: 0, gone: true };
+      }
       return best;
     }
     // If an unusually wide tag won't fit between its neighbors, give it
@@ -419,13 +426,19 @@ export function mapLabels(map, overlay, prepare = points => points) {
     }
     points.forEach(({ label, stem, x, y }, i) => {
       const best = placed[i];
+      if (best.gone) {
+        label.style.visibility = 'hidden';
+        stem.hidden = true;
+        return;
+      }
       const compact = label.classList.contains('is-compact');
       stem.hidden = compact && Math.hypot(best.dx, best.dy) < 8;
       label.style.transform = `translate(${best.left}px, ${best.top}px)`;
       stem.style.transform = `translate(${x}px, ${y}px) rotate(${Math.atan2(best.dy, best.dx)}rad)`;
       stem.style.width = Math.hypot(best.dx, best.dy) + 'px';
     });
-    settled = points.map(({ label, stem, at, x, y }, i) => ({ label, stem, at, left: placed[i].left - x, top: placed[i].top - y }));
+    settled = points.map(({ label, stem, at, x, y }, i) => ({ label, stem, at,
+      left: placed[i].gone ? 0 : placed[i].left - x, top: placed[i].gone ? 0 : placed[i].top - y }));
   };
   // While a hand moves the map, every label rides along with its own point
   // and keeps its place beside it. Labels are sorted out again once, when
@@ -443,11 +456,11 @@ export function mapLabels(map, overlay, prepare = points => points) {
   };
   let settling;
   const onMove = event => {
-    if ((event?.originalEvent || event?.glide) && settled.length && settled.every(item => item.at)) follow();
+    if ((event?.originalEvent || event?.glide || loose) && settled.length && settled.every(item => item.at)) follow();
     else arrange();
   };
   const onRest = event => {
-    if (!event?.originalEvent && !event?.glide) return;
+    if (!event?.originalEvent && !event?.glide && !loose) return;
     overlay.classList.add('is-settling');
     arrange();
     clearTimeout(settling);

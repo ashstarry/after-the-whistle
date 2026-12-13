@@ -707,7 +707,8 @@ export async function addCard(container, ctx, signal) {
   const card = node(live ? 'button' : 'div', 'city-card city-any');
   container.replaceChildren(card);
   card.append(node('b', '', 'Going somewhere else?'), node('span', '',
-    live ? 'Type your trip. We read the official pages for it.' : available
+    live ? 'Type your trip. We read the official pages for it.' : health?.saved
+      ? 'This is a saved copy of the demo, so it can’t read the pages for a new trip. The eight trips here still work.' : available
       ? 'Live checks are switched off on this computer. The built-in trips still work.' : 'Coming soon'));
   if (live) {
     card.setAttribute('aria-haspopup', 'dialog');

@@ -18,8 +18,11 @@ def save(rel, data):
 
 shutil.copytree(os.path.join(SRC, "web"), OUT, dirs_exist_ok=True,
                 ignore=shutil.ignore_patterns(".DS_Store", "*.test.js", "*-dev.html", "styleguide.html", "candidates"))
-for name in ("cases", "sources", "health", "city", "stats", "languages"):
+for name in ("cases", "sources", "city", "stats", "languages"):
     save(f"api/{name}.json", get("/api/" + name))
+# The copy has no keys and no server: say so, and the trip box explains it.
+health = json.loads(get("/api/health")); health.update(tavily=False, claude=False, saved=True)
+save("api/health.json", json.dumps(health).encode())
 alerts = json.loads(get("/api/alerts")); alerts["archived"] = True   # shown as "Saved lift alerts"
 save("api/alerts.json", json.dumps(alerts).encode())
 for case in json.loads(get("/api/cases")):

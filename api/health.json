@@ -1,0 +1,1 @@
+{"tavily": false, "claude": false, "cases": 8, "models": {"reader": "claude-sonnet-5-5", "judge": "claude-opus-5-5"}, "last": {"tavily": "not yet", "claude": "not yet"}, "saved": true}

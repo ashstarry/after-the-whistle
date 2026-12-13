@@ -1,0 +1,280 @@
+.take-surface {
+  background: linear-gradient(165deg, var(--peach), var(--cream) 75%);
+  min-height: calc(100dvh - var(--shell-height, 0px));
+  padding: clamp(20px, 3vw, 50px) clamp(12px, 3.5vw, 72px) var(--space-12);
+}
+.take-surface > .trip-change {
+  max-width: 83rem;
+  margin: 0 auto var(--space-5);
+  padding: .75rem 1rem 0;
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+.take-surface > .trip-change p { margin-top: .25rem; }
+.take-surface > .trip-change a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 680; }
+.takeaway {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(265px, .78fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "card script tools" "card script origin";
+  align-items: start;
+  gap: clamp(20px, 3.2vw, 56px);
+  max-width: 83rem;
+  margin-inline: auto;
+}
+.takeaway > *, .takeaway .care-actions > *, .take-tools > *, .take-call > * { min-width: 0; max-width: 100%; }
+.takeaway .phone { width: 100%; }
+.takeaway .phone > .screen { overflow: visible; }
+.takeaway .phone .screen-body { padding: clamp(16px, 1.6vw, 28px); }
+.take-card { grid-area: card; }
+.take-script { grid-area: script; scroll-margin-top: 12px; }
+.take-skip, .take-share { display: none; }
+.take-toolbox { grid-area: tools; }
+.take-origin { grid-area: origin; }
+.take-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.95;
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  background: var(--peach);
+  border-radius: var(--radius-screen) var(--radius-screen) 0 0;
+  overflow: hidden;
+}
+.take-portrait { position: relative; overflow: hidden; --size: clamp(54px, 5vw, 72px); }
+.take-hero img, .take-portrait img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.take-portrait img { object-position: 50% 32%; }
+.takeaway h2 { font-size: var(--text-2xl); font-weight: 800; }
+.takeaway .owner-tag { margin-block: var(--space-2) var(--space-4); text-align: start; }
+.take-steps, .take-asks { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; margin-block: var(--space-4); }
+.take-steps li, .take-asks li, .take-station {
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--cocoa);
+  padding: .7rem .8rem;
+  line-height: 1.34;
+}
+.take-steps li {
+  display: grid;
+  grid-template-columns: min-content minmax(0, 1fr);
+  gap: .7rem;
+  border-inline-start: 8px solid var(--owner);
+  font-weight: 530;
+}
+.take-steps li[data-owner=none] { background: var(--sun); border-inline-start-color: var(--cocoa); }
+.take-steps li > span { font: 740 var(--text-lg)/1.15 var(--mono); }
+.take-step b { display: block; font-size: var(--text-sm); font-weight: 780; margin-bottom: .15rem; }
+.take-call.btn {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 58px;
+  padding-inline: var(--space-3);
+  gap: .3rem .7rem;
+}
+.take-call bdi { font: 740 var(--text-base)/1.2 var(--mono); }
+.takeaway a.take-other { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.take-script .care-actions { margin-block-start: var(--space-3); }
+.take-message { display: block; margin-block: var(--space-3); width: 100%; }
+.take-message textarea { display: block; margin-top: var(--space-2); }
+.take-closing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-6) var(--space-2);
+  padding-block: var(--space-6) var(--space-3);
+  border-top: var(--border);
+  font-size: var(--text-xl);
+  font-weight: 740;
+  text-align: start;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.take-closing:has(p:empty) { display: none; }
+.take-say {
+  margin-block: var(--space-4);
+  padding: 1rem;
+  background: var(--white);
+  font-size: 1.2rem;
+  line-height: 1.38;
+  border-radius: var(--radius-lg);
+  border-end-start-radius: 3px;
+}
+.take-say::before { content: open-quote; }
+.take-say::after { content: close-quote; }
+.take-asks li { background: var(--sand); font-weight: 700; }
+.take-asks li:has(input) { background: var(--sun-soft); }
+.take-asks label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+.take-hint, .take-note { font-size: var(--text-sm); font-weight: 500; line-height: 1.36; }
+.take-hint { text-align: start; }
+.take-note { margin-top: .65rem; }
+.take-note:empty, .take-print-only { display: none; }
+.take-asks .take-note { font-weight: 700; }
+.take-asks .take-note a[href] {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: .5rem;
+  padding-inline: .75rem;
+  border-radius: var(--radius-lg);
+  font-size: inherit;
+}
+.takeaway :is(input[type=number], textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  resize: vertical;
+  font-weight: 500;
+  font-size: var(--text-base);
+  padding: .55rem;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  border: 2px solid var(--cocoa-soft);
+}
+.take-asks input[aria-invalid=true] { border: 3px dashed var(--cocoa); }
+.take-tools { padding-top: var(--space-3); }
+.care-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.takeaway .chip { box-shadow: none; padding-inline: .85rem; }
+.take-languages .chip[aria-pressed=true]::before { content: "✓" / ""; }
+.take-tools > .care-actions .chip:first-child { background: var(--cocoa); color: var(--white); }
+.take-tools summary, .takeaway a:not(.btn) {
+  min-height: 44px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding-block: .55rem;
+}
+.takeaway a:not(.btn) { display: inline-flex; align-items: center; }
+.take-languages { margin-top: var(--space-4); border-top: var(--border); }
+.take-languages .care-actions { padding: .4rem 0 .75rem; }
+.take-origin { border: 0; min-inline-size: 0; }
+.take-origin legend { max-width: 100%; padding: 0; font-weight: 770; font-size: var(--text-xl); line-height: 1.2; }
+.take-origin p { margin-block: var(--space-2); }
+.take-origin label {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  margin-top: .65rem;
+  background: var(--white);
+  border: 2px solid var(--cocoa-soft);
+  border-radius: var(--radius-md);
+  padding: .75rem;
+  min-height: 54px;
+  font-weight: 660;
+  line-height: 1.28;
+  cursor: pointer;
+}
+.take-origin label:has(:checked) { border-color: var(--cocoa); background: var(--sand); }
+.take-origin input[type=radio] {
+  flex: none;
+  min-height: 0;
+  min-width: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  accent-color: var(--cocoa);
+  margin: 0;
+}
+.take-station { margin-top: var(--space-4); }
+.takeaway .take-station h3 { font-size: var(--text-lg); margin-bottom: .4rem; }
+.take-station li { margin-top: .4rem; }
+.contrast-high .takeaway :is(.take-steps li, .take-asks li, .take-say, .take-station) { border: 2px solid; }
+.contrast-high .takeaway .take-steps li { border-inline-start: 8px solid var(--owner); }
+.contrast-high .takeaway .take-steps li[data-owner=none] { border-inline-start-color: var(--ink); }
+
+@media (max-width: 1399px) and (min-width: 1150px) {
+  /* Keep both copy actions on the second row at 1280px. */
+  .take-tools .chip[aria-controls="take-message"] {
+    max-width: 10rem;
+    padding-block: 0;
+    text-wrap: balance;
+  }
+  html.text-xl .takeaway {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "tools tools" "card script" "origin origin";
+    grid-template-rows: auto auto auto;
+  }
+  html.text-xl .take-tools { padding: 0; }
+}
+@media (max-width: 1149px) {
+  .takeaway {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "tools tools" "card script" "origin origin";
+  }
+  .take-tools { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; padding: 0; }
+  .take-languages { border: 0; margin: 0; }
+  .take-languages[open] { flex-basis: 100%; }
+  .take-tools .take-note { margin: 0; }
+}
+@media (max-width: 800px) {
+  .take-surface > .trip-change { max-width: 30rem; }
+  .take-skip { display: inline-flex; }
+  .take-share { display: flex; width: 100%; justify-content: space-between; }
+  .take-share::after { content: "+" / ""; flex: none; font-size: 1.3em; }
+  .take-share[aria-expanded=true]::after { content: "−" / ""; }
+  .take-share[aria-expanded=false] + .take-tools { display: none; }
+  .takeaway {
+    max-width: 30rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "card" "tools" "origin" "script";
+    grid-template-rows: auto;
+  }
+  .takeaway .phone { padding: 8px; border-radius: 46px; }
+  .takeaway .phone .screen-body { padding: 16px; }
+  .take-tools { gap: .25rem .8rem; margin-top: var(--space-3); }
+  .takeaway .chip { padding-inline: .65rem; }
+  .take-origin { margin-block: var(--space-4); }
+  .takeaway h2 { font-size: 1.6rem; }
+  .take-steps li { gap: .45rem; padding: .6rem; }
+}
+@media (max-width: 500px) {
+  .takeaway .phone .screen-body { padding-bottom: 24px; }
+  .takeaway .take-call { border-radius: var(--radius-xl); padding-inline: 10px; }
+  .takeaway .take-call bdi { font-size: 1rem; }
+  .takeaway .take-asks li, .take-station, .take-say { padding: 12px; }
+  .takeaway .take-closing { gap: 12px; font-size: 1.35rem; }
+}
+@media print {
+  .takeaway:not(.print-script) > :not(.take-card),
+  .takeaway.print-script > :not(.take-script),
+  .take-hero, .take-portrait, .take-script .care-actions, .take-asks :is(.take-hint, input, textarea, .take-note) {
+    display: none !important;
+  }
+  .take-surface, .takeaway, .takeaway .phone, .takeaway .phone .screen, .takeaway .phone .screen-body {
+    display: block;
+    margin: 0;
+    max-width: none;
+    width: 100%;
+    min-height: 0;
+    border: 0 !important;
+    border-radius: 0;
+    padding: 0 !important;
+    overflow: visible;
+  }
+  .take-surface, .take-surface * { background: white !important; color: black !important; border-color: black !important; }
+  .takeaway .phone { font-size: 15pt; line-height: 1.2; }
+  .takeaway .phone h2 { font-size: 21pt; break-after: avoid; }
+  .takeaway .take-steps, .takeaway .take-asks { display: block; margin: 7pt 0; }
+  .takeaway .take-steps li, .takeaway .take-station, .takeaway .take-asks li, .takeaway .take-say {
+    border: 0 !important;
+    border-radius: 0;
+    padding: 5pt 0;
+    gap: 8pt;
+    line-height: 1.2;
+  }
+  .takeaway .take-steps li { border-top: 1pt solid !important; }
+  .take-card .take-step b, .take-card .take-step p { display: inline; font-size: inherit; }
+  .take-step b { margin-inline-end: 8pt; }
+  .takeaway .take-call.btn, .takeaway a.take-other { min-height: 0; font-size: 15pt; padding: 5pt 0; margin: 0; }
+  .takeaway .take-call.btn { border: 1.5pt solid; }
+  .takeaway .take-call bdi { font-size: inherit; }
+  .takeaway .take-closing { margin: 10pt 0 0; border: 0; padding: 0; font-size: 17pt; break-inside: avoid; }
+  .takeaway .take-note { font-size: 12pt; text-align: center; }
+  .take-print-only:not(:empty) { display: block; }
+  .take-script .owner-tag { padding: 0; border: 0; font-size: 15pt; }
+  .take-script .owner-tag::before { display: none; }
+  .take-script .take-say { margin: 5pt 0; }
+  .take-asks li::after { content: ""; display: block; height: 26pt; border-bottom: 1pt solid; }
+}

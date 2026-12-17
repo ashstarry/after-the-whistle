@@ -1,4 +1,5 @@
 import { defaults, plan, tripTime } from './engine.js';
+import { comparison, planLink } from './replan.js';
 import { element as el, speak, stopSpeech } from './a11y.js';
 import { ownerLabel, preferredLanguage, translatedTrip, translationNotice } from './takeaway.js';
 
@@ -340,7 +341,6 @@ export function mount(container, ctx, data) {
     }
   }
   const values = startingValues(data, ctx);
-  const base = '#/trip/' + data.id;
   const listen = el('button', { type: 'button', class: 'btn', 'aria-pressed': 'false' }, 'Listen to the plan');
   const speechStatus = el('p', { role: 'status', class: 'plan-note no-print' });
   const languageStatus = el('p', { role: 'status', class: 'plan-note' });
@@ -357,7 +357,7 @@ export function mount(container, ctx, data) {
       para(data.persona.line),
       data.persona.fictional && el('p', { class: 'plan-note' }, 'The travelers are fictional.'),
       el('nav', { class: 'care-actions', 'aria-label': 'Trip options' },
-        listen, el('a', { class: 'btn btn-quiet', href: base + '/card' }, 'Get the card and phone script'), play, print),
+        listen, el('a', { class: 'btn btn-quiet', href: planLink(data, 'card') }, 'Get the card and phone script'), play, print),
       speechStatus, languageStatus,
       el('dl', {}, data.trip.map(item => block('plan-detail', el('dt', {}, item.k), el('dd', {}, item.v))))),
     section('trip', 'Your trip', data.dials.length ? controls : null, paper, outcome),
@@ -396,9 +396,14 @@ export function mount(container, ctx, data) {
     outcome.dataset.state = state;
     outcome.replaceChildren(el('h3', {}, k), el('strong', {}, n),
       el('p', { class: 'plan-arrival' }, 'Arrival ', planTime(data.clock, result.arrive)), el('p', {}, s));
+    if (data.update) {
+      const { hint, rows } = comparison(data, values, result);
+      outcome.append(para((data.update.demo ? 'Demo · ' : '') + hint),
+        ...rows.map(row => para(row.label + ' · ' + row.value)));
+    }
     play.hidden = print.hidden = listen.hidden = false;
     const params = new URLSearchParams({ go: '1', ...values });
-    play.href = base + '/play?' + params;
+    play.href = planLink(data, 'play', params);
     paper.replaceChildren(...settingsList(data.dials, values));
     const stretches = section('journey', 'Along the way', el('p', {}, 'Start · ', data.clock.zero),
       result.legs.map((timing, i) => stretch(timing, data, sources, i + 1)));

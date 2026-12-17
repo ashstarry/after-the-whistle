@@ -430,6 +430,7 @@
     },
     {
       "id": "st-gameday",
+      "watch": true,
       "title": "Game-day trains",
       "publisher": "soundtransit.org",
       "url": "https://www.soundtransit.org/get-to-know-us/news-events/calendar/seahawks-vs-new-york-2026-12-13",
@@ -444,7 +445,7 @@
         "sub": "about 45 min after the game",
         "owner": "transit"
       },
-      "expect": "About how many minutes after the game ends do the three S Line trains leave King Street Station for Tacoma?",
+      "expect": "Quote the entire sentence starting with S Line trains depart King Street Station, including all three minutes after the game ends. Do not use the N Line.",
       "archive": "evidence/st-event-seahawks-1213.html"
     },
     {
@@ -636,6 +637,7 @@
       },
       {
         "owner": "transit",
+        "source": "st-gameday",
         "text": "The last train to Tacoma leaves about 45 minutes after the game ends."
       },
       {

@@ -1,3 +1,5 @@
+import { tripForPlan } from './replan.js';
+
 const screen = document.querySelector('#screen');
 const bar = document.querySelector('.shell-bar');
 const pages = document.querySelector('#shell-pages');
@@ -110,10 +112,11 @@ function lastRead(trip) {
   return reads.get(trip.id);
 }
 function saveRead(id, entry) {
+  ctx.rechecks.delete(id);
   reads.set(id, entry);
   try { sessionStorage.setItem(readKey(id), JSON.stringify(entry)); } catch { /* Memory only. */ }
 }
-const ctx = { cases: [], settings: {}, api, getCase, go, lastRead, saveRead };
+const ctx = { cases: [], settings: {}, api, getCase, go, lastRead, saveRead, rechecks: new Map() };
 let unmount, generation = 0;
 
 function message(title, ...content) {
@@ -289,7 +292,8 @@ async function render() {
     ctx.route = route;
     ctx.query = new URLSearchParams(location.hash.split('?')[1]);
     document.title = [title, trip?.title, 'After the Whistle'].filter(Boolean).join(' · ');
-    const cleanup = await module.mount(screen, ctx, trip);
+    const data = trip && route !== 'read' ? tripForPlan(trip, ctx) : trip;
+    const cleanup = await module.mount(screen, ctx, data);
     if (generation !== version) cleanup?.();
     else unmount = cleanup;
   } catch {
